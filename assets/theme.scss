@@ -2379,7 +2379,7 @@ select {
           appearance: none;
   background-position: right center;
   background: {
-    image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select.svg);
+    image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select.svg);
     repeat: no-repeat;
     position: right 10px center;
     color: transparent;
@@ -5876,13 +5876,13 @@ $color-blankstate-background: #e1e1e1;
   background-color: transparent;
   border: none;
   width: auto;
-  background-image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select.svg);
+  background-image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select.svg);
   background-size: 12px;
   font-style: normal;
 
   .toolbar__item & {
     color: $colorNavText;
-    background-image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select-menu.svg);
+    background-image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select-menu.svg);
 
     @include media-query($medium-up) {
       @include baseSmallFontStack;
@@ -5891,7 +5891,7 @@ $color-blankstate-background: #e1e1e1;
 
   .is-light & {
     color: $colorStickyNavLinks;
-    background-image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select-white.svg);
+    background-image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select-white.svg);
   }
 
   &:hover,
@@ -5901,18 +5901,18 @@ $color-blankstate-background: #e1e1e1;
 
   .header-item & {
     color: $colorNavText;
-    background-image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select-menu.svg);
+    background-image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select-menu.svg);
   }
 
   .is-light .header-item & {
     color: $colorStickyNavLinks;
-    background-image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select-white.svg);
+    background-image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select-white.svg);
   }
 
   .currency-picker--drawer & {
     padding-top: 5px;
     padding-bottom: 5px;
-    background-image: url(//freedomtree.in/cdn/shop/t/72/assets/ico-select-drawer.svg);
+    background-image: url(//freedomtree.in/cdn/shop/t/166/assets/ico-select-drawer.svg);
     border: 1px solid $colorDrawerBorder;
   }
 }
@@ -8342,7 +8342,7 @@ $collectionHeroSmall: 250px;
 
 .grid--collection.unload {
   min-height: 180px;
-  background: transparent url(//freedomtree.in/cdn/shop/t/72/assets/ajax-loader.gif) center 150px no-repeat;
+  background: transparent url(//freedomtree.in/cdn/shop/t/166/assets/ajax-loader.gif) center 150px no-repeat;
 
   .grid__item {
     opacity: 0;
@@ -12449,7 +12449,8 @@ span.close {
     margin-bototm:0px !important;
 	}
   .product-single__description{
-  	margin-top: 60px !important;
+  	/*margin-top: 65px !important;*/
+    margin-top: 60px !important;
     display: block;
   }
 .js-search-header::after {

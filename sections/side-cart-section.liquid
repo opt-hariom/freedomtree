@@ -76,7 +76,14 @@
             {% if block.type == 'services' %}
               <div class="image-text-wrapper">
                 {% if block.settings.service_img != blank %}
-                  <img src="{{ block.settings.service_img | img_url:"master" }}" width="" height="" class="service-image" />
+                  <img
+                    data-class="LazyLoad"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                    data-src="{{ block.settings.service_img | img_url:"800" }}" 
+                    data-mob-src="{{ block.settings.service_img | img_url:"480" }}" 
+                    width="" 
+                    height="" 
+                    class="service-image" />
                 {% endif %}
                 {% if block.settings.service_text != blank %}
                   <p class="service-text">{{ block.settings.service_text }}</p>

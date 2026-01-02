@@ -48,8 +48,10 @@
                   {%- assign img_url = image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
 
                   {% if is_featured %}
-                    <img class="photo-zoom-link__initial lazyload"
-                        data-src="{{ img_url }}"
+                    <img class="photo-zoom-link__initial lazyloaded"
+                        data-class="LazyLoad"
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                        data-src="{{ image | img_url: product_image_size }}"
                         data-widths="[360, 540, 720, 900, 1080]"
                         data-aspectratio="{{ image.aspect_ratio }}"
                         data-sizes="auto"
@@ -181,8 +183,10 @@
                 {% endif %}
 
                 {%- assign img_url = image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
-                <img class="animation-delay-{{ forloop.index | times: 3 }} lazyload"
-                    data-src="{{ img_url }}"
+                <img class="animation-delay-{{ forloop.index | times: 3 }} lazyloaded"
+                  data-class="LazyLoad"
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                    data-src="{{ image | img_url: product_thumb_size }}"
                     data-widths="[360, 540, 720, 900, 1080]"
                     data-aspectratio="{{ image.aspect_ratio }}"
                     data-sizes="auto"

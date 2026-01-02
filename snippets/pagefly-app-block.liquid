@@ -1,0 +1,104 @@
+<!-- BEGIN app block: shopify://apps/pagefly-page-builder/blocks/app-embed/83e179f7-59a0-4589-8c66-c0dddf959200 -->
+
+<!-- BEGIN app snippet: pagefly-cro-ab-testing-main -->
+
+<script>
+  ;(function () {
+    const url = new URL(window.location)
+    const viewParam = url.searchParams.get('view')
+    if (viewParam && viewParam.includes('variant-pf-')) {
+      url.searchParams.set('pf_v', viewParam)
+      url.searchParams.delete('view')
+      window.history.replaceState({}, '', url)
+    }
+  })()
+</script>
+
+<script type='module'>
+  
+  window.PAGEFLY_CRO = window.PAGEFLY_CRO || {}
+
+  window.PAGEFLY_CRO['data_debug'] = {
+    original_template_suffix: "home",
+    allow_ab_test: false,
+    ab_test_start_time: 0,
+    ab_test_end_time: 0,
+    today_date_time: 1764228789000,
+  }
+  window.PAGEFLY_CRO['GA4'] = { enabled: false}
+</script>
+
+<!-- END app snippet -->
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-helper.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-general-helper.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-snap-slider.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-slideshow-v3.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-slideshow-v4.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-glider.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-slideshow-v1-v2.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-product-media.js'></script>
+
+  <script type="lazyload_js" data-src='https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-product.js'></script>
+
+
+<script id='pagefly-helper-data' type='application/json'>
+  {
+    "page_optimization": {
+      "assets_prefetching": false
+    },
+    "elements_asset_mapper": {
+      "Accordion": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-accordion.js",
+      "Accordion3": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-accordion3.js",
+      "CountDown": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-countdown.js",
+      "GMap1": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-gmap.js",
+      "GMap2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-gmap.js",
+      "GMapBasicV2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-gmap.js",
+      "GMapAdvancedV2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-gmap.js",
+      "HTML.Video": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-htmlvideo.js",
+      "HTML.Video2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-htmlvideo2.js",
+      "HTML.Video3": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-htmlvideo2.js",
+      "BackgroundVideo": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-htmlvideo2.js",
+      "Instagram": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-instagram.js",
+      "Instagram2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-instagram.js",
+      "Insta3": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-instagram3.js",
+      "Tabs": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-tab.js",
+      "Tabs3": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-tab3.js",
+      "ProductBox": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-cart.js",
+      "FBPageBox2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-facebook.js",
+      "FBLikeButton2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-facebook.js",
+      "TwitterFeed2": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-twitter.js",
+      "Paragraph4": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-paragraph4.js",
+
+      "AliReviews": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "BackInStock": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "GloboBackInStock": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "GrowaveWishlist": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "InfiniteOptionsShopPad": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "InkybayProductPersonalizer": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "LimeSpot": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "Loox": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "Opinew": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "Powr": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "ProductReviews": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "PushOwl": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "ReCharge": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "Rivyo": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "TrackingMore": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "Vitals": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js",
+      "Wiser": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-3rd-elements.js"
+    },
+    "custom_elements_mapper": {
+      "pf-click-action-element": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-click-action-element.js",
+      "pf-dialog-element": "https://cdn.shopify.com/extensions/019ab8b7-b405-72b9-87ae-0de484e56781/pagefly-page-builder-200/assets/pagefly-dialog-element.js"
+    }
+  }
+</script>
+<!-- END app block -->

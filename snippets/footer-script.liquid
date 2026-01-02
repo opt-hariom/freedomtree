@@ -1,5 +1,5 @@
 <!-- Google Tag Manager -->
-<script defer>(function (w, d, s, l, i) {
+<script type="lazyload_js">(function (w, d, s, l, i) {
         w[l] = w[l] || []; w[l].push({
             'gtm.start':
                 new Date().getTime(), event: 'gtm.js'
@@ -10,21 +10,21 @@
 <!-- End Google Tag Manager -->
 
 
-<script src="{{ 'vendor-scripts.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+<script type="lazyload_js" data-src="{{ 'vendor-scripts.js' | asset_url | split: '?' | first }}"></script>
 
     {% if settings.enable_currencies %}
-    <script src="/services/javascripts/currencies.js" defer="defer"></script>
-    <script src="{{ 'currencies.jquery.min.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+    <script type="lazyload_js" data-src="/services/javascripts/currencies.js"></script>
+    <script type="lazyload_js" data-src="{{ 'currencies.jquery.min.js' | asset_url | split: '?' | first }}"></script>
     {% endif %}
 
-    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'search.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'simply-common.js' | asset_url }}" defer="defer"></script>
+    <script type="lazyload_js" data-src="{{ 'theme.js' | asset_url }}"></script>
+    <script type="lazyload_js" data-src="{{ 'search.js' | asset_url }}"></script>
+    <script type="lazyload_js" data-src="{{ 'simply-common.js' | asset_url }}"></script>
 
     {%- if template contains 'customers' -%}
     <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
     {%- endif -%}
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script type="lazyload_js" data-src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
     
     <!-- GSSTART Show variants. Do not change -->
@@ -44,7 +44,7 @@
     
         
         <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    <script type="lazyload_js">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -52,8 +52,8 @@
     <!-- End Google Tag Manager -->
 
         <!-- Google tag (gtag.js) -->
-<script defer src="https://www.googletagmanager.com/gtag/js?id=G-5XP17ZCMY8"></script>
-<script defer>
+<script type="lazyload_js" data-src="https://www.googletagmanager.com/gtag/js?id=G-5XP17ZCMY8"></script>
+<script type="lazyload_js">
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());

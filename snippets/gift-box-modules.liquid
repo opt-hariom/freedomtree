@@ -1,0 +1,251 @@
+<style>
+.gift-message-wrapper {
+  margin: 15px 0;
+}
+
+.gift-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.gift-message-output {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #000;
+}
+
+/* Overlay */
+.gift-popup-overlay {
+  position: fixed !important;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+}
+
+/* Popup box */
+.gift-popup {
+  background: #fff;
+  padding: 22px;
+  width: 90%;
+  max-width: 380px;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.gift-popup h3 {
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.gift-popup textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  resize: none;
+  font-size: 14px;
+}
+
+.gift-popup textarea:focus {
+  outline: none;
+  border-color: #000;
+}
+
+.gift-char-count {
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+  {% comment %} margin: 6px 0 14px; {% endcomment %}
+}
+
+.gift-popup button {
+  width: 100%;
+  padding: 12px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gift-inline-box {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+  margin-top: 10px;
+}
+
+.gift-inline-box.active {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.gift-inline-box textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.gift-inline-box button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gift-char-count {
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+}
+
+#giftCheckbox {
+  height: 18px;
+  width: 18px;
+  margin: 0;
+}
+
+.gift-text-main {
+  font-size: 16px;
+}
+
+.gift-inline-box.active {
+  {% comment %} padding: 30px; {% endcomment %}
+  background: #fff;
+  border-radius: 5px;
+}
+
+.gift-char-count {
+  color: #000;
+}
+
+.gift-inline-title {
+  font-size: 14px;
+  color: #000;
+}
+
+#giftMessageInput {
+  color: #000;
+}
+
+.gift-price-label {
+  font-size: 11px;
+  font-style: italic;
+}
+
+@media(max-width:767px){
+.gift-text-main {
+  font-size: 14px !important;
+}
+}
+
+</style>    
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const checkbox = document.getElementById("giftCheckbox");
+  const inlineBox = document.getElementById("giftInlineBox");
+  const input = document.getElementById("giftMessageInput");
+  const addBtn = document.getElementById("addGiftMessage");
+  const output = document.getElementById("giftMessageOutput");
+  const hiddenInput = document.getElementById("giftMessageHidden");
+  const charUsed = document.getElementById("giftCharUsed");
+  const wrapper = document.querySelector(".gift-message-wrapper");
+
+  if (!checkbox || !inlineBox || !wrapper) return;
+
+  const giftVariantId = wrapper.dataset.giftVariant;
+  let giftLineKey = null; // 🔑 store cart line key
+
+  /* -------------------------
+     Checkbox toggle
+  --------------------------*/
+  checkbox.addEventListener("change", async () => {
+
+    if (checkbox.checked) {
+      inlineBox.classList.add("active");
+      return;
+    }
+
+    // ❌ UNCHECK → CLEAN UI
+    inlineBox.classList.remove("active");
+    input.value = "";
+    charUsed.textContent = "0";
+    output.innerHTML = "";
+    hiddenInput.value = "";
+
+    // ❌ REMOVE gift product from cart
+    if (giftLineKey) {
+      await fetch("/cart/change.js", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: giftLineKey,
+          quantity: 0
+        })
+      });
+
+      giftLineKey = null;
+    }
+  });
+
+  /* -------------------------
+     Character count
+  --------------------------*/
+  input.addEventListener("input", () => {
+    charUsed.textContent = input.value.length;
+  });
+
+  /* -------------------------
+     Add gift message
+  --------------------------*/
+  addBtn.addEventListener("click", async () => {
+    const message = input.value.trim();
+    if (!message) return;
+
+    hiddenInput.value = message;
+    output.innerHTML = `<strong>Gift Message:</strong> ${message}`;
+    inlineBox.classList.remove("active");
+    checkbox.checked = true;
+
+    // Already added → don’t add again
+    if (giftLineKey || !giftVariantId) return;
+
+    // ✅ ADD gift product
+    const res = await fetch("/cart/add.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: giftVariantId,
+        quantity: 1
+      })
+    });
+
+    const data = await res.json();
+    giftLineKey = data.key; // 🔑 save for removal later
+  });
+
+});
+</script>
+

@@ -1,0 +1,169 @@
+<!-- BEGIN app block: shopify://apps/webengage/blocks/webengage-embed/1d458caf-1d70-4697-a570-55048d495614 --><div class="we-app-block"></div>
+<script type="text/javascript" id="we-variables-embedded">
+try {
+    var _webengage_phone_library = "https://cdn.shopify.com/extensions/019a8125-a23c-7dbc-baa0-373090c46dab/we-shopify-app-68/assets/webengagePhoneLibrary.js";
+    var _webengage_app_cdn_minified_events = "https://cdn.shopify.com/extensions/019a8125-a23c-7dbc-baa0-373090c46dab/we-shopify-app-68/assets/webengageEvents.min.js";
+    var _webengage_app_cdn_minified_events_nopolyfill = "https://cdn.shopify.com/extensions/019a8125-a23c-7dbc-baa0-373090c46dab/we-shopify-app-68/assets/webengageEventsNoPolyfill.min.js";
+    var _webengage_app_cdn_minified_sdk = "https://cdn.shopify.com/extensions/019a8125-a23c-7dbc-baa0-373090c46dab/we-shopify-app-68/assets/webengageSdk.min.js"
+    var _webengage_license_code = "82618a47";
+    var _webengage_id_type = "phone";
+	var _webengage_region = "US";
+    var _webengage_web_push_enabled = true;
+	var _webengage_version = "3.0";
+	var _webengage_env = "production";
+    var _webengage_app = "WebEngage";
+    var _webengage_is_embed = "true";
+    var _webengage_is_pixel = "false";
+    var __webengage_webhook_enabled = true;
+	var _webengage_shop_url = `https://freedomtree.in`;
+	var _webengage_shop_domain = `freedomtree.in`;
+	var _webengage_shop_email = `askFT@freedomtreedesign.com`;
+	var _webengage_shop_name =`Freedom Tree`;
+	var _webengage_charged_currency = `INR`;
+	var _webengage_customer_name = ``;
+	var _webengage_customer_identity = ``;
+	var _webengage_customer_email = ``;
+	var _webengage_customer_phone = ``;
+    var _webengage_page_type = `index`;
+    var _webengage_money_format = "Rs. {{amount_no_decimals}} ";
+    var _webengage_money_with_currency_format = "Rs. {{amount_no_decimals}} ";
+    var _webengage_currency_code_enabled = ``;
+    
+    var _webengage_currency_format = "Rs. {{amount_no_decimals}} ";
+    
+	
+	
+	
+window.webengageApp = {
+        sdk: {
+            licenseCode: _webengage_license_code,
+            idType: _webengage_id_type,
+            region: _webengage_region,
+            isWebpush: _webengage_web_push_enabled,
+            version: _webengage_version,
+            env: _webengage_env,
+            appType: _webengage_app,
+            isAppEmbed: _webengage_is_embed,
+            isPixelEmbed: _webengage_is_pixel
+        },
+        config: {
+          	currency: `INR`,
+            meta : {
+                title : `Luxury Furniture Online Shopping Store in India`,
+                template : `index`,
+                url : `https://freedomtree.in/`,
+                type : `index`,
+            },
+            routes: {
+                customer: {
+                    account: '/account',
+                    login: '/account/login',
+                    logout: '/account/logout',
+                    register: '/account/register'
+                },
+                cart: {
+                    list: '/cart',
+                    add: '/cart/add',
+                    clear: '/cart/clear',
+                    update: '/cart/change',
+                    change: '/cart/change',
+                }    
+            },
+            shop: {
+                url: _webengage_shop_url,
+                domain: _webengage_shop_domain,
+                email: _webengage_shop_email,
+                name: _webengage_shop_name
+            }
+        },
+        cart: {"note":"","attributes":{"WE_DATA":"N4IgkgcgKgogSgMQIIGEYH0wBEQC4B2ArgDbEA0IAMgKrZ4gAMAHAKYDsTAhgMYDMDAMyYAmXgBM23AQBYG3aQEYW87i2k8ARsoBsTDQu1jtICgGUYp02ADyETDlyNWHHvyGiJU2fKUq1mnT0DIwBaEW0FLmk2EIU2bWlhYSZpaOE2BhMQVABFWisoGwg8UAB1DEokCCxIAHF0AAUkWph6AAsAFw6ABwBnXAB6AYEAJxYWMQB7AFsOsZYAOgBLfAGs8vQ4GAR4Lbh0KABNBtbHMSWx7g6QAF8boAAA=="},"original_total_price":0,"total_price":0,"total_discount":0,"total_weight":0.0,"item_count":0,"items":[],"requires_shipping":false,"currency":"INR","items_subtotal_price":0,"cart_level_discount_applications":[],"checkout_charge_amount":0}
+    };
+    
+    
+     var _wise_cart_settings = {};
+    
+
+    var _wise_cart_asset_css_url = "";
+    var _wise_cart_asset_client_url = "";
+    var _wise_cart_asset_preview_url = "";
+    var _webengage_feature_map = {}
+
+    
+    if (localStorage) {
+        localStorage.setItem("WEBENGAGE_SHOP_INFO", "{ \"license_code\" : \"82618a47\" , \"region\" : \"US\" , \"webPushEnabled\" : true, \"id_type\" : \"phone\", \"webhookEnabled\" : true, \"webPixelEnabled\": \"false\", \"app\": \"WebEngage\"}");
+    }
+} catch(e){
+    const logger_base = 'c.webengage.com/e.jpg';
+    (function () {
+        function addParamsToURL (url, parameters) {
+            var _webengage_fragments = [];
+
+            for (var key in parameters) {
+                if (parameters.hasOwnProperty(key) && parameters[key] != undefined) {
+                    _webengage_fragments.push(encodeURIComponent(key) + '=' + encodeURIComponent(parameters[key]));
+                }
+            }
+
+            if (_webengage_fragments.length) {
+                if (url.indexOf('?') === -1) {
+                    url += '?';
+                } else if (url.indexOf('?') !== url.length - 1 && url.charAt(url.length - 1) !== '&') {
+                    url += '&';
+                }
+
+                url += _webengage_fragments.join('&');
+            }
+
+            return url;
+        };
+        fetch(
+            addParamsToURL(`https://${logger_base}`, {
+                event: 'Error in parsing liquid file',
+                category: '',
+                type: "exception.shopify.all",
+                data: JSON.stringify({  text: 'Failed to webengage-embed.liquid ' + location.origin + ' js parsing error ' , url: location.href, error: { stack: e.stack, message: e.message} }),
+                ts: (new Date()).getTime()
+            })
+        );
+    })();
+}
+</script>    
+<script type="lazyload_js" data-src="https://d157sasavg42st.cloudfront.net/libs/webengage-shopify-sdk.min.js"></script>
+
+<style>
+    .we-app-block {
+        display: none;
+    }
+</style>
+<!-- END app block -->
+
+
+<!-- BEGIN app block: shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea -->
+<script type="lazyload_js">
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i + "?ref=shopify";
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+
+    c.Shopify.loadFeatures([{ name: "consent-tracking-api", version: "0.1" }], error => {
+      if (error) {
+        console.error("Error loading Shopify features:", error);
+        return;
+      }
+
+      c[a]('consentv2', {
+        ad_Storage: c.Shopify.customerPrivacy.marketingAllowed() ? "granted" : "denied",
+        analytics_Storage: c.Shopify.customerPrivacy.analyticsProcessingAllowed() ? "granted" : "denied",
+      });
+    });
+
+    l.addEventListener("visitorConsentCollected", function (e) {
+      c[a]('consentv2', {
+        ad_Storage: e.detail.marketingAllowed ? "granted" : "denied",
+        analytics_Storage: e.detail.analyticsAllowed ? "granted" : "denied",
+      });
+    });
+  })(window, document, "clarity", "script", "t1rxwrf1vn");
+</script>
+
+<!-- END app block -->

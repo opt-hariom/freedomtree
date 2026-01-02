@@ -67,7 +67,12 @@
                         <div class="nav-img-wrap">                     
                           <a href="{{ block_data.first_image_link }}">
                             <div class="image-box-wrap">
-                              <img src="{{ block_data.first_menu_img | img_url: 'large' }}" alt="{{ block_data.first_menu_img.alt }}">
+                              <img 
+                                data-class="LazyLoad"
+                                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                                data-src="{{ block_data.first_menu_img | img_url: 'large' }}" 
+                                alt="{{ block_data.first_menu_img.alt }}
+                                ">
                             </div>
                             <p>{{ block_data.first_image_title }}</p>
                           </a>
@@ -83,7 +88,10 @@
                                   {%- if grandchild_link.object.metafields.custom.mega_menu_image -%}
                                     <a href="{{ grandchild_link.url }}" class="img-item {% if forloop.first %} active{% endif %}" data-img-id="{{ grandchild_link.title | handle }}">
                                       <div class="image-box-wrap">
-                                        <img src="{{ grandchild_link.object.metafields.custom.mega_menu_image | img_url: 'master' }}">
+                                        <img 
+                                          data-class="LazyLoad"
+                                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                                          data-src="{{ grandchild_link.object.metafields.custom.mega_menu_image | img_url: 'master' }}">
                                       </div>
                                       <p>{{ grandchild_link.title }}</p>
                                     </a>
@@ -93,7 +101,10 @@
                                 {%- if child_link.object.metafields.custom.mega_menu_image -%}
                                     <a href="{{ child_link.url }}" data-img-id="{{ child_link.id }}">
                                       <div class="image-box-wrap">
-                                        <img src="{{ child_link.object.metafields.custom.mega_menu_image | img_url: 'master' }}">
+                                        <img 
+                                          data-class="LazyLoad"
+                                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                                          data-src="{{ child_link.object.metafields.custom.mega_menu_image | img_url: 'master' }}">
                                       </div>
                                       <p>{{ child_link.title | replace:'<Space>','' }}</p>
                                     </a>
@@ -107,7 +118,10 @@
                         {% if block_data.second_menu_img  %}
                           <a href="{{ block_data.second_image_link }}">
                             <div class="image-box-wrap">
-                              <img src="{{ block_data.second_menu_img | img_url: 'large' }}" alt="{{ block_data.second_menu_img.alt }}">
+                              <img 
+                                  data-class="LazyLoad"
+                                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                                  data-src="{{ block_data.second_menu_img | img_url: 'large' }}" alt="{{ block_data.second_menu_img.alt }}">
                             </div>
                             <p>{{ block_data.second_image_title }}</p>
                           </a>

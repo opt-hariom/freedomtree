@@ -1,0 +1,324 @@
+<div id="shopify-block-AcFEydDlWMXFob2hme__9717370649079274736" class="shopify-block shopify-app-block">
+<link href="//cdn.shopify.com/extensions/5206b94b-4384-4ab6-9300-d091799b0b79/otp-login-notify-67/assets/otp-login.css" rel="stylesheet" type="text/css" media="all" />
+  <style>
+    /* Chrome, Safari, Edge, Opera */
+    .verify-box input::-webkit-outer-spin-button,
+    .verify-box input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Firefox */
+    .verify-box input[type='number'] {
+      -moz-appearance: textfield;
+    }
+    .simply-otp-wrapper {
+      display: block;
+    }
+    .otp-loader {
+      border: 8px solid #f3f3f3; /* Light grey */
+      border-top: 8px solid #3498db; /* Blue */
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 2s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <div id="otp-original-login" style="display:none">
+    <form method="post" action="/account/recover" id="sotp-fp-form" accept-charset="UTF-8" class="sotp-fp-form"><input type="hidden" name="form_type" value="recover_customer_password" /><input type="hidden" name="utf8" value="✓" />
+      
+      
+      <input
+        type="email"
+        id="otp-fp-original-email"
+        name="email"
+      >
+      <button type="submit" id="otp-fp-original-submit">Submit</button>
+    </form>
+<form method="post" action="/account/login" id="sotp-form" accept-charset="UTF-8" data-login-with-shop-sign-in="true" name="login" class="sotp-form"><input type="hidden" name="form_type" value="customer_login" /><input type="hidden" name="utf8" value="✓" />
+      
+      <input
+        type="email"
+        id="otp-original-email"
+        name="customer[email]"
+      >
+      <input
+        type="password"
+        id="otp-original-password"
+        name="customer[password]"
+      >
+      <input
+        type="hidden"
+        name="return_url"
+        id="otp-return_to"
+      >
+      <button type="submit" id="otp-original-submit">Login</button></form></div>
+  <div id="recaptcha-container"></div> 
+  
+    <div id="sotp">
+      <div class="sotp-popup-wrapper">
+        <div class="sotp-popup-bg"></div>
+        <div class="sotp-popup-inner">
+          <div class="sotp-popup-content">
+            <div class="sotp-popup-close-btn">
+              <span>
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16.7339 14.9984L25.5229 4.52187C25.6702 4.34776 25.5464 4.08325 25.3187 4.08325H22.6468C22.4894 4.08325 22.3388 4.15356 22.235 4.2741L14.9861 12.9158L7.73721 4.2741C7.63676 4.15356 7.48609 4.08325 7.32538 4.08325H4.6535C4.42582 4.08325 4.30194 4.34776 4.44926 4.52187L13.2383 14.9984L4.44926 25.475C4.41626 25.5138 4.39509 25.5613 4.38826 25.6117C4.38143 25.6622 4.38923 25.7136 4.41073 25.7598C4.43224 25.806 4.46654 25.845 4.50958 25.8723C4.55261 25.8995 4.60256 25.9139 4.6535 25.9136H7.32538C7.48274 25.9136 7.63341 25.8433 7.73721 25.7228L14.9861 17.081L22.235 25.7228C22.3354 25.8433 22.4861 25.9136 22.6468 25.9136H25.3187C25.5464 25.9136 25.6702 25.6491 25.5229 25.475L16.7339 14.9984Z" fill="white"/>
+                </svg>
+              </span>
+            </div>
+            <div class="sotp-popup-container">
+              <div class="sotp-popup-img-section desk-img-section">
+                <div class="img-container">
+                  <img
+                    class="desk-img"
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                    data-src="/assets/otp-desk-100.jpg"
+                    width="100"
+                    height="100"
+                    loading="lazy"
+                    alt="OTP graphic"
+                  >
+                </div>
+              </div>
+              <div class="sotp-popup-img-section mobile-img-section">
+                <div class="img-container">
+                  <img
+                    class="mobile-img"
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                    data-src="/assets/otp-desk-100.jpg"
+                    width="100"
+                    height="100"
+                    loading="lazy"
+                    alt="OTP graphic"
+                  >
+                </div>
+              </div>
+              <div id="sotp-widget" class="sotp-widget"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>  
+
+  <script>
+    window.simplyOtp = window.simplyOtp || {};
+    window.simplyOtp.designMode = 1;
+    window.simplyOtp.initializeCss = () => {
+      simplyOtp.cartJson = {"note":"","attributes":{"WE_DATA":"N4IgkgcgKgogSgMQIIGEYH0wBEQC4B2ArgDbEA0IAMgKrZ4gAMAHAKYDsTAhgMYDMDAMyYAmXgBM23AQBYG3aQEYW87i2k8ARsoBsTDQu1jtICgGUYp02ADyETDlyNWHHvyGiJU2fKUq1mnT0DIwBaEW0FLmk2EIU2bWlhYSZpaOE2BhMQVABFWisoGwg8UAB1DEokCCxIAHF0AAUkWph6AAsAFw6ABwBnXAB6AYEAJxYWMQB7AFsOsZYAOgBLfAGs8vQ4GAR4Lbh0KABNBtbHMSWx7g6QAF8boAAA=="},"original_total_price":0,"total_price":0,"total_discount":0,"total_weight":0.0,"item_count":0,"items":[],"requires_shipping":false,"currency":"INR","items_subtotal_price":0,"cart_level_discount_applications":[],"checkout_charge_amount":0};
+      window.olWrapper = document.querySelectorAll('.olWrapper');
+      olWrapper.forEach(ele => ele.style.display = "none")
+
+      /* Load css */
+      var cssId = 'myCss';
+      if (!document.getElementById(cssId)) {
+        var head = document.getElementsByTagName('head')[0];
+        var link = document.createElement('link');
+        link.id = cssId;
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        // local        
+
+        // staging        
+
+        // production
+         link.href = 'https://cdn.shopify.com/s/files/1/0591/9391/7612/files/otp-login.css?v=1757600830';
+
+        link.media = 'all';
+        head.appendChild(link);
+      }
+      if (Shopify.designMode) {
+        document.addEventListener("shopify:section:load", () => {
+          let olWrapperDiv = document.querySelectorAll('.olWrapper'); // Parent element
+          if (olWrapperDiv) { // To check css is available in the DOM or not
+            olWrapperDiv.forEach(ele => ele.style.display = "flex") // If available then change olWrapper display property
+          }
+        });
+      }
+    }
+    window.simplyOtp.signUpEvent = (data) => {
+      
+      console.log('signup', data);
+    }
+    window.simplyOtp.loginEvent = (data) => {
+      console.log('login', data);
+    }
+  </script>
+  <script>    
+      simplyOtp.otp_widgets = {"email_offer_enable":true,"btn_bg_color":"#009900","resend_otp_text":"Resend OTP","other_option_text":"Or Login Using","modal_logo_image_url":"https://freedomtree.in/cdn/shop/files/freedom_tree_name_black_compressed_170x.png?v=1694502579","email_placeholder":"Email Id","phone_enable":true,"sms_offer_enable":true,"whatsapp_placeholder":"Whatsapp number","login_sub_title":"Please login to join India's happiest creative community of home & lifestyle enthusiasts.","auto_login_enable":false,"whatsapp_enable":true,"em_text_error":"Please enter a valid email","login_title":"Easy-Secure Login via OTP","email_enable":false,"marketing_text":"keep me updated on new updates, exclusive offers","otp_title":"Enter OTP","lname_required":false,"modal_mobile_image_url":"https://cdn.shopify.com/s/files/1/0258/1394/2371/files/simply-otp-login-modal-desk.jpg?v=1726825260&t=1726825265606","otp_sub_title":"The OTP is sent on ","verify_otp_text":"Verify OTP","update_btn_text":"Update","lname_text_error":"Please enter Last Name","request_otp_text":"Request OTP","did_not_receive_otp_text":"Didn't Receive the OTP?","em_text":"Email","whatsapp_offer_enable":true,"image_url":"https://cdn.shopify.com/s/files/1/0589/1751/9521/files/Login-rafiki_1.png?v=1651486937","fname_required":false,"modal_desktop_image_url":"https://cdn.shopify.com/s/files/1/0258/1394/2371/files/simply-otp-login-modal-mobile.jpg?v=1726567216&t=1726567222693","account_title":"Enter Account Details","enable_countries":"IN","phone_placeholder":"Mobile Number","phone_required":true,"fraud_detection":true,"btn_text_color":"#ffffff","fname_text_error":"Please enter First Name","lname_text":"Last Name","fname_text":"First Name","ph_text":"Phone","login_screen_theme":"modal_view","ph_text_error":"Please enter a valid Phone Number","email_required":true,"wa_text":"WhatsApp"};
+        
+      simplyOtp.custom_fields = [];
+        
+      const siteKey = simplyOtp.otp_widgets?.challange_capcha_enabled ? "6LfMBmEqAAAAAIFY9r3vxRO3PVV5moIU5lCQ4NOi" : "6Lcf5mAqAAAAAHFr4iDq6SR_1CGKcRKZO5TpEudY";
+      simplyOtp.siteKeyConfig = {site_key : siteKey};
+    
+
+    simplyOtp.recaptchaSiteKey = simplyOtp.siteKeyConfig.site_key;
+
+    const otpConsentPrivacyLink = simplyOtp.otp_widgets.otp_consent_privacy_link || '/pages/privacy-policy';
+    const otpConsentTermsLink = simplyOtp.otp_widgets.otp_consent_terms_link || '/pages/terms-and-conditions';
+
+    simplyOtp.language = {
+      loginSubTitle: simplyOtp.otp_widgets.login_sub_title,
+      loginTitle: simplyOtp.otp_widgets.login_title,
+      phoneEnable: simplyOtp.otp_widgets.phone_enable,
+      emailEnable: simplyOtp.otp_widgets.email_enable,
+      whatsappEnable: simplyOtp.otp_widgets.whatsapp_enable,
+      phonePlaceholder: simplyOtp.otp_widgets.phone_placeholder,
+      emailPlaceholder: simplyOtp.otp_widgets.email_placeholder,
+      whatsappPlaceholder: simplyOtp.otp_widgets.whatsapp_placeholder,
+      otpTitle: simplyOtp.otp_widgets.otp_title,
+      otpSubTitle: simplyOtp.otp_widgets.otp_sub_title,
+      accountTitle: simplyOtp.otp_widgets.account_title,
+      marketingText: simplyOtp.otp_widgets.marketing_text,
+      emailOfferEnable: simplyOtp.otp_widgets.email_offer_enable,
+      phoneOfferEnable: simplyOtp.otp_widgets.sms_offer_enable,
+      whatsappOfferEnable: simplyOtp.otp_widgets.whatsapp_offer_enable,
+      enableCountries: simplyOtp.otp_widgets.enable_countries,
+      otherOptionText: simplyOtp.otp_widgets.other_option_text || "Or Login Using",
+      btn_bg_color: simplyOtp.otp_widgets.btn_bg_color,
+      btn_text_color: simplyOtp.otp_widgets.btn_text_color,
+      fname_required: simplyOtp.otp_widgets.fname_required !== false,
+      lname_required: simplyOtp.otp_widgets.lname_required !== false,
+      email_required: simplyOtp.otp_widgets.email_required !== false,
+      phone_required: simplyOtp.otp_widgets.phone_required !== false,
+      updateBtnText: simplyOtp.otp_widgets.update_btn_text || "Update",
+      requestOTP : simplyOtp.otp_widgets.request_otp_text || "Request OTP",
+      emText : simplyOtp.otp_widgets.em_text || "Email",
+      waText : simplyOtp.otp_widgets.wa_text || "WhatsApp",
+      phText : simplyOtp.otp_widgets.ph_text || "Phone",
+      emTextError : simplyOtp.otp_widgets.em_text_error || "Please enter a valid email",
+      phTextError : simplyOtp.otp_widgets.ph_text_error || "Please enter a valid Phone Number",
+      fnameTextError : simplyOtp.otp_widgets.fname_text_error || "Please enter First Name",
+      lnameTextError : simplyOtp.otp_widgets.lname_text_error || "Please enter Last Name",
+      fnameText : simplyOtp.otp_widgets.fname_text || "First Name",
+      lnameText : simplyOtp.otp_widgets.lname_text || "Last Name",
+      verifyOTPText : simplyOtp.otp_widgets.verify_otp_text || "Verify OTP",
+      resendOTPText : simplyOtp.otp_widgets.resend_otp_text || "Resend OTP",
+      didNotReceiveOTPText : simplyOtp.otp_widgets.did_not_receive_otp_text || "Didn't Receive the OTP?",
+      phoneInputMaxLength : simplyOtp.otp_widgets.phone_input_max_length || "10",
+
+      verifyOTPLabel : "OTP",
+      accountSubTitle: 'Enter below details and update your account',
+      firstNamePlaceholder: 'Enter your first name',
+      lastNamePlaceholder: 'Enter your last name',
+      countrySearchPlaceholder : "Search...",
+      phLabel : "Phone",
+      emLabel : "Email",
+      waLabel : "Whatsapp",
+      emptySearchMessage : "No results found..!",
+      successLoginTitle : "<span>🎉 Congratulations!</span> <span>Verification Successful</span>",
+      successLoginSubtitle : "Logging you in",
+      otpConsentPrivacyPolicy : simplyOtp.otp_widgets.otp_consent_privacy_link || '/pages/privacy-policy',
+      otpConsentTerms : simplyOtp.otp_widgets.otp_consent_terms_link || '/pages/terms-and-conditions',
+      otpConsentElement : `
+      <p class="consent-text">I accept that I have read &amp; understood</p>
+      <div class="consent-links-wrapper">
+          <a href="${otpConsentPrivacyLink}" target="_blank" class="consent-link">Privacy Policy</a>
+          <a href="${otpConsentTermsLink}" target="_blank" class="consent-link">and T&Cs.</a>
+      </div>`,
+    };
+    let ec = simplyOtp.language.enableCountries.split(',');
+    simplyOtp.settings = {
+      pageUrl: simplyOtp.otp_widgets.page_url || window.location.pathname,
+      resendTime: simplyOtp.otp_widgets.resend_time || 5,
+      forceUpdateProfile : simplyOtp.otp_widgets.force_update_profile ?? true,
+      defaultSelectedOption: simplyOtp.otp_widgets.default_selected_option || 'phone',
+      new_popup_design : simplyOtp.otp_widgets.login_screen_theme == 'modal_view',
+      onlyOTPNoLogin : false,
+      multipass_enabled : false,
+      skipPage3 : simplyOtp.otp_widgets.skip_page_3 ?? false,
+      goKwik:false,
+      onlyIndia: false,
+      selectedCountry: ec[0].toLowerCase(),
+      primaryColor: simplyOtp.otp_widgets.btn_bg_color,
+      image: simplyOtp.otp_widgets.image_url
+        ? simplyOtp.otp_widgets.image_url
+        : null,
+      modal_logo_image_url: simplyOtp.otp_widgets.modal_logo_image_url
+        ? simplyOtp.otp_widgets.modal_logo_image_url
+        : null,
+      modal_desktop_image_url: simplyOtp.otp_widgets.modal_desktop_image_url
+        ? simplyOtp.otp_widgets.modal_desktop_image_url
+        : null,
+      modal_mobile_image_url: simplyOtp.otp_widgets.modal_mobile_image_url
+        ? simplyOtp.otp_widgets.modal_mobile_image_url
+        : null,
+    };
+    simplyOtp.permanentDomain = "freedomtree-staging.myshopify.com";
+    simplyOtp.shopId = "25813942371";
+    
+  </script>  
+<script type="lazyload_js" data-src="https://cdn.shopify.com/s/files/1/0591/9391/7612/files/otp-login.js?v=1757600830"></script>
+ 
+    <script type="lazyload_js">
+      if (simplyOtp.settings.new_popup_design) {
+        document.addEventListener(
+          'click',
+          function (e) {
+            const link = e.target?.closest('a') || e.target?.closest('.show-sotp-popup');
+            if (!link) return;
+            if (link.href.includes('account/login') || link.classList.contains('show-sotp-popup')) {
+              if (!window.simplyOtp?.customer) {
+                e.stopImmediatePropagation();
+                e.preventDefault();
+                window.simplyOtp?.initializeSimplyOtp?.();
+                window.simplyOtp?.openPopup?.();
+              }
+            }
+          },
+          true
+        );
+      }
+    </script>
+  
+
+<script type="lazyload_js">
+  // Set site key
+  if (simplyOtp.otp_widgets && simplyOtp.otp_widgets.captcha_provider == 'hcaptcha') {
+    let captchaType = simplyOtp.otp_widgets.challange_capcha_enabled ? 'visible' : 'invisible';
+    window.onloadHCaptcha = function () {
+      window.widgetId = hcaptcha.render('hcaptcha-container', {
+        sitekey: simplyOtp.recaptchaSiteKey,
+        size: captchaType,
+        callback: window.simplyOtp.hcaptchaCallback,
+        'expired-callback': window.simplyOtp.hcaptchaExpire
+      });
+
+      window.widgetIdResend = hcaptcha.render('hcaptcha-container-resend', {
+        sitekey: simplyOtp.recaptchaSiteKey,
+        size: captchaType,
+        callback: window.simplyOtp.hcaptchaCallback,
+        'expired-callback': window.simplyOtp.hcaptchaExpire
+      });
+    };
+  } else {
+    var onloadCallback = function() {
+      grecaptcha.enterprise.render('hcaptcha-container', {
+        'sitekey' : simplyOtp.recaptchaSiteKey,
+        'callback' : window.simplyOtp.captchTokenCallback,
+        'action': 'simply_otp_login'
+      });
+
+      grecaptcha.enterprise.render('hcaptcha-container-resend', {
+        'sitekey' : simplyOtp.recaptchaSiteKey,
+        'callback' : window.simplyOtp.captchTokenCallback,
+        'action': 'simply_otp_login'
+      });
+    };
+  }
+
+  
+</script>
+
+</div>

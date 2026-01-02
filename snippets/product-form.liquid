@@ -49,7 +49,55 @@
     {% endif %}
   </div>
 	
-{% include 'giftwrap' %}
+  {% include 'giftwrap' %}
+
+  {% assign gift_variant = product.metafields.custom.gift_box_variant.value | append: '' %}
+
+    {% if product.metafields.custom.enable_gift_message.value %}
+    <div class="gift-message-wrapper"
+        data-gift-variant="{{ product.metafields.custom.gift_box_variant.value }}">
+
+      <label class="gift-checkbox">
+        <input type="checkbox" id="giftCheckbox">
+        <img class="gift-image" src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/images.png?v=1698750492" alt="gift-item" height="20" width="20" />
+        <span class="gift-text-main">
+          Is this the gift to someone?
+          <span class="gift-price-label">
+            {% if gift_variant == '48462090240224' %}
+              (Add gift wrap - Rs 150/-)
+            {% elsif gift_variant == '48462087782624' %}
+              
+            {% endif %}
+          </span>
+        </span>
+      </label>
+
+      <!-- SLIDE DOWN AREA -->
+      <div class="gift-inline-box" id="giftInlineBox">
+        {% comment %} <h3 class="gift-inline-title">Write your message here (max 250 characters)</h3> {% endcomment %}
+        <textarea id="giftMessageInput"
+                  maxlength="250"
+                  placeholder="Add a note here...."
+                 ></textarea>
+
+        <div class="gift-char-count">
+          <span id="giftCharUsed">0</span>/250
+        </div>
+
+        <button type="button" id="addGiftMessage">
+          Add
+        </button>
+      </div>
+
+      <div class="gift-message-output" id="giftMessageOutput"></div>
+
+      <input type="hidden"
+            name="properties[Gift Message]"
+            id="giftMessageHidden">
+
+    </div>
+    {% endif %}
+
   {%- assign enable_dynamic_buttons = false -%}
   {% if settings.enable_payment_button and template != 'product.preorder' %}
     {%- assign enable_dynamic_buttons = true -%}

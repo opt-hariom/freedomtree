@@ -161,332 +161,329 @@
               </div>
             </div>
           </div>
-  {% comment %} banner code {% endcomment %}
-    
-   <div class="collection-list list-js" data-id="{{ section.id }}">
-  {% paginate collection.products by section.settings.products_count %}
-    <div
-      class="collection-products-wrapper collection-products-wrapper-js"
-      data-view="{{ section.settings.products_count }}"
-      data-total-pages="{{ paginate.pages }}"
-    >
-      {% assign product_index = paginate.current_offset %}
-      {% for product in collection.products %}
-        {% include 'product-grid-item' %}
-        {% assign product_index = product_index | plus: 1 %}
+          {% comment %} banner code {% endcomment %}
 
-{%- comment -%} ======== 2-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
-{% assign banner_positions = collection.metafields.custom.banner_2img_position.value %}
-{% assign desktop_banner_link = collection.metafields.custom.banner_2img_link2.value %}
-{% assign mobile_banner_link = collection.metafields.custom.banner_2img_mobile2.value %}
-{% assign banners_link = collection.metafields.custom.banner_2img_link.value %}
+          <div class="collection-list list-js" data-id="{{ section.id }}">
+            {% paginate collection.products by section.settings.products_count %}
+              <div
+                class="collection-products-wrapper collection-products-wrapper-js"
+                data-view="{{ section.settings.products_count }}"
+                data-total-pages="{{ paginate.pages }}"
+              >
+                {% assign product_index = paginate.current_offset %}
+                {% for product in collection.products %}
+                  {% include 'product-grid-item' %}
+                  {% assign product_index = product_index | plus: 1 %}
 
-{% if banner_positions %}
-  {% for pos in banner_positions %}
-    {% assign pos_int = pos | plus: 0 %}
-    {% if product_index == pos_int %}
-      {% assign banner_index = forloop.index0 %}
+                  {%- comment -%} ======== 2-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
+                  {% assign banner_positions = collection.metafields.custom.banner_2img_position.value %}
+                  {% assign desktop_banner_link = collection.metafields.custom.banner_2img_link2.value %}
+                  {% assign mobile_banner_link = collection.metafields.custom.banner_2img_mobile2.value %}
+                  {% assign banners_link = collection.metafields.custom.banner_2img_link.value %}
 
-      {% assign desktop_banner = desktop_banner_link[banner_index] %}
-      {% assign mobile_banner = mobile_banner_link[banner_index] %}
-      {% assign link = banners_link[banner_index] %}
+                  {% if banner_positions %}
+                    {% for pos in banner_positions %}
+                      {% assign pos_int = pos | plus: 0 %}
+                      {% if product_index == pos_int %}
+                        {% assign banner_index = forloop.index0 %}
 
-      {%- comment -%}
-      Video detection — Liquid compatible
-      {%- endcomment -%}
+                        {% assign desktop_banner = desktop_banner_link[banner_index] %}
+                        {% assign mobile_banner = mobile_banner_link[banner_index] %}
+                        {% assign link = banners_link[banner_index] %}
 
-      {% assign is_video_desktop = false %}
-      {% if desktop_banner contains '.mp4' %}
-        {% assign is_video_desktop = true %}
-      {% elsif desktop_banner contains '.webm' %}
-        {% assign is_video_desktop = true %}
-      {% endif %}
+                        {%- comment -%}
+                          Video detection — Liquid compatible
+                        {%- endcomment -%}
 
-      {% assign is_video_mobile = false %}
-      {% if mobile_banner contains '.mp4' %}
-        {% assign is_video_mobile = true %}
-      {% elsif mobile_banner contains '.webm' %}
-        {% assign is_video_mobile = true %}
-      {% endif %}
+                        {% assign is_video_desktop = false %}
+                        {% if desktop_banner contains '.mp4' %}
+                          {% assign is_video_desktop = true %}
+                        {% elsif desktop_banner contains '.webm' %}
+                          {% assign is_video_desktop = true %}
+                        {% endif %}
 
-      <div class="banner banner-2img">
-        <a href="{{ link }}">
+                        {% assign is_video_mobile = false %}
+                        {% if mobile_banner contains '.mp4' %}
+                          {% assign is_video_mobile = true %}
+                        {% elsif mobile_banner contains '.webm' %}
+                          {% assign is_video_mobile = true %}
+                        {% endif %}
 
-          {% if is_video_mobile or is_video_desktop %}
-            <!-- VIDEO OUTPUT -->
-            <video autoplay muted loop playsinline
-              {% if is_video_mobile %}
-                src="{{ mobile_banner }}"
-              {% else %}
-                src="{{ desktop_banner }}"
-              {% endif %}>
-            </video>
+                        <div class="banner banner-2img">
+                          <a href="{{ link }}">
+                            {% if is_video_mobile or is_video_desktop %}
+                              <!-- VIDEO OUTPUT -->
+                              <video
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                {% if is_video_mobile %}
+                                  src="{{ mobile_banner }}"
+                                {% else %}
+                                  src="{{ desktop_banner }}"
+                                {% endif %}
+                              ></video>
 
-          {% else %}
-            <!-- IMAGE OUTPUT -->
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
-              <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
-            </picture>
-          {% endif %}
+                            {% else %}
+                              <!-- IMAGE OUTPUT -->
+                              <picture>
+                                <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
+                                <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
+                              </picture>
+                            {% endif %}
+                          </a>
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
 
-        </a>
-      </div>
+                  {%- comment -%} ======== END 2-Image Banner ======== {%- endcomment -%}
 
-    {% endif %}
-  {% endfor %}
-{% endif %}
+                  {%- comment -%} ======== 3-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
 
-{%- comment -%} ======== END 2-Image Banner ======== {%- endcomment -%}
+                  {% assign banner_positions = collection.metafields.custom.banner_3imgs_position.value %}
+                  {% assign desktop_banner_link = collection.metafields.custom.banner_3img_desktop2.value %}
+                  {% assign mobile_banner_link = collection.metafields.custom.banner_3img_mobile2.value %}
+                  {% assign banners_link = collection.metafields.custom.banner_3img_link.value %}
 
-{%- comment -%} ======== 3-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
+                  {% if banner_positions %}
+                    {% for pos in banner_positions %}
+                      {% assign pos_int = pos | plus: 0 %}
+                      {% if product_index == pos_int %}
+                        {% assign banner_index = forloop.index0 %}
+                        {% assign desktop_banner = desktop_banner_link[banner_index] %}
+                        {% assign mobile_banner = mobile_banner_link[banner_index] %}
+                        {% assign link = banners_link[banner_index] %}
 
-{% assign banner_positions = collection.metafields.custom.banner_3imgs_position.value %}
-{% assign desktop_banner_link = collection.metafields.custom.banner_3img_desktop2.value %}
-{% assign mobile_banner_link = collection.metafields.custom.banner_3img_mobile2.value %}
-{% assign banners_link = collection.metafields.custom.banner_3img_link.value %}
+                        {%- comment -%}
+                          Detect if the URL is a video file
+                        {%- endcomment -%}
 
-{% if banner_positions %}
-  {% for pos in banner_positions %}
-    {% assign pos_int = pos | plus: 0 %}
-    {% if product_index == pos_int %}
+                        {% assign is_video_desktop = false %}
+                        {% if desktop_banner contains '.mp4' %}
+                          {% assign is_video_desktop = true %}
+                        {% elsif desktop_banner contains '.webm' %}
+                          {% assign is_video_desktop = true %}
+                        {% endif %}
 
-      {% assign banner_index = forloop.index0 %}
-      {% assign desktop_banner = desktop_banner_link[banner_index] %}
-      {% assign mobile_banner = mobile_banner_link[banner_index] %}
-      {% assign link = banners_link[banner_index] %}
+                        {% assign is_video_mobile = false %}
+                        {% if mobile_banner contains '.mp4' %}
+                          {% assign is_video_mobile = true %}
+                        {% elsif mobile_banner contains '.webm' %}
+                          {% assign is_video_mobile = true %}
+                        {% endif %}
 
-      {%- comment -%}
-      Detect if the URL is a video file
-      {%- endcomment -%}
+                        <div class="banner banner-3img">
+                          <a href="{{ link }}">
+                            {% if is_video_desktop or is_video_mobile %}
+                              <!-- VIDEO VERSION -->
+                              <video
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                {% if is_video_mobile %}
+                                  src="{{ mobile_banner }}"
+                                {% else %}
+                                  src="{{ desktop_banner }}"
+                                {% endif %}
+                              ></video>
 
-      {% assign is_video_desktop = false %}
-      {% if desktop_banner contains '.mp4' %}
-        {% assign is_video_desktop = true %}
-      {% elsif desktop_banner contains '.webm' %}
-        {% assign is_video_desktop = true %}
-      {% endif %}
+                            {% else %}
+                              <!-- IMAGE VERSION -->
+                              <picture>
+                                <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
+                                <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
+                              </picture>
+                            {% endif %}
+                          </a>
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
 
-      {% assign is_video_mobile = false %}
-      {% if mobile_banner contains '.mp4' %}
-        {% assign is_video_mobile = true %}
-      {% elsif mobile_banner contains '.webm' %}
-        {% assign is_video_mobile = true %}
-      {% endif %}
+                  {%- comment -%} ======== 4-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
 
-      <div class="banner banner-3img">
-        <a href="{{ link }}">
+                  
+                    {% assign banner_positions = collection.metafields.custom.banner_4imgs_position.value %}
+                    {% assign desktop_banner_link = collection.metafields.custom.banner_4img_desktop2.value %}
+                    {% assign mobile_banner_link = collection.metafields.custom.banner_4img_mobile2.value %}
+                    {% assign banners_link = collection.metafields.custom.banner_4img_link.value %}
 
-          {% if is_video_desktop or is_video_mobile %}
-            <!-- VIDEO VERSION -->
-            <video autoplay muted loop playsinline
-              {% if is_video_mobile %}
-                src="{{ mobile_banner }}"
-              {% else %}
-                src="{{ desktop_banner }}"
-              {% endif %}>
-            </video>
+                    {% if banner_positions %}
+                      {% for pos in banner_positions %}
+                        {% assign pos_int = pos | plus: 0 %}
+                        {% if product_index == pos_int %}
 
-          {% else %}
-            <!-- IMAGE VERSION -->
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
-              <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
-            </picture>
-          {% endif %}
+                          {% assign banner_index = forloop.index0 %}
+                          {% assign desktop_banner = desktop_banner_link[banner_index] %}
+                          {% assign mobile_banner = mobile_banner_link[banner_index] %}
+                          {% assign link = banners_link[banner_index] %}
 
-        </a>
-      </div>
+                          {%- comment -%} Detect video or image {%- endcomment -%}
 
-    {% endif %}
-  {% endfor %}
-{% endif %}
+                          {% assign is_video_desktop = false %}
+                          {% if desktop_banner contains '.mp4' %}
+                            {% assign is_video_desktop = true %}
+                          {% elsif desktop_banner contains '.webm' %}
+                            {% assign is_video_desktop = true %}
+                          {% endif %}
 
+                          {% assign is_video_mobile = false %}
+                          {% if mobile_banner contains '.mp4' %}
+                            {% assign is_video_mobile = true %}
+                          {% elsif mobile_banner contains '.webm' %}
+                            {% assign is_video_mobile = true %}
+                          {% endif %}
 
-{%- comment -%} ======== 4-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
+                          <div class="banner banner-4img">
+                            <a href="{{ link }}">
 
-{% assign banner_positions = collection.metafields.custom.banner_4imgs_position.value %}
-{% assign desktop_banner_link = collection.metafields.custom.banner_4img_desktop2.value %}
-{% assign mobile_banner_link = collection.metafields.custom.banner_4img_mobile2.value %}
-{% assign banners_link = collection.metafields.custom.banner_4img_link.value %}
+                              {% if is_video_desktop or is_video_mobile %}
+                                <!-- VIDEO VERSION -->
+                                <video autoplay muted loop playsinline
+                                  {% if is_video_mobile %}
+                                    src="{{ mobile_banner }}"
+                                  {% else %}
+                                    src="{{ desktop_banner }}"
+                                  {% endif %}>
+                                </video>
 
-{% if banner_positions %}
-  {% for pos in banner_positions %}
-    {% assign pos_int = pos | plus: 0 %}
-    {% if product_index == pos_int %}
+                              {% else %}
+                                <!-- IMAGE VERSION -->
+                                <picture>
+                                  <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
+                                  <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
+                                </picture>
+                              {% endif %}
 
-      {% assign banner_index = forloop.index0 %}
-      {% assign desktop_banner = desktop_banner_link[banner_index] %}
-      {% assign mobile_banner = mobile_banner_link[banner_index] %}
-      {% assign link = banners_link[banner_index] %}
+                            </a>
+                          </div>
 
-      {%- comment -%} Detect video or image {%- endcomment -%}
+                        {% endif %}
+                      {% endfor %}
+                    {% endif %}
+                  
 
-      {% assign is_video_desktop = false %}
-      {% if desktop_banner contains '.mp4' %}
-        {% assign is_video_desktop = true %}
-      {% elsif desktop_banner contains '.webm' %}
-        {% assign is_video_desktop = true %}
-      {% endif %}
+                  {%- comment -%} ======== 4-Image Banner code end (Dynamic Position from Metafield) ======== {%- endcomment -%}
+                {% endfor %}
+              </div>
 
-      {% assign is_video_mobile = false %}
-      {% if mobile_banner contains '.mp4' %}
-        {% assign is_video_mobile = true %}
-      {% elsif mobile_banner contains '.webm' %}
-        {% assign is_video_mobile = true %}
-      {% endif %}
+              {% unless paginate.pages == 1 %}
+                <div class="load-more-btn">
+                  <img
+                    src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/loader.gif?v=1671687588"
+                    alt="load more"
+                  >
+                </div>
+              {% endunless %}
+            {% endpaginate %}
+          </div>
 
-      <div class="banner banner-4img">
-        <a href="{{ link }}">
+          <style>
+             @media (min-width:768px){
+            .banner video {
+                height: 430PX !important;
+                width: 100%;
+            }
+              .banner.banner-2img
+            {
+                width:48%;
+                margin-left: 20px;
+            }
 
-          {% if is_video_desktop or is_video_mobile %}
-            <!-- VIDEO VERSION -->
-            <video autoplay muted loop playsinline
-              {% if is_video_mobile %}
-                src="{{ mobile_banner }}"
-              {% else %}
-                src="{{ desktop_banner }}"
-              {% endif %}>
-            </video>
+            .banner.banner-2img img {
+               HEIGHT: 395PX;
+                WIDTH: 100%;
+            }
 
-          {% else %}
-            <!-- IMAGE VERSION -->
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
-              <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
-            </picture>
-          {% endif %}
+            .banner.banner-3img
+            {
+                width:73%;
+                margin-left: 20px;
+            }
+            .banner.banner-3img img {
+                HEIGHT: 395PX;
+                WIDTH: 100%;
+            }
 
-        </a>
-      </div>
+            .banner.banner-4img
+            {
+                width:100%;
+                margin-left: 20px;
+            }
+            .banner.banner-4img img {
+                HEIGHT: 395PX;
+                WIDTH: 100%;
+            }
+            .banner.banner-2img,
+            .banner.banner-3img,
+            .banner.banner-4img{
+                margin-bottom: 30px;
+                display: flex;
+            }
 
-    {% endif %}
-  {% endfor %}
-{% endif %}
+            .banner.banner-4img a img {
+                height: auto !important;
+                max-height: 100% !important;
+            }
+            .banner.banner-2img a,
+            .banner.banner-3img a,
+            .banner.banner-4img a{
+                width: 100%;
+                height: 100%;
+                display: flex;
+            }
 
-{%- comment -%} ======== 4-Image Banner code end (Dynamic Position from Metafield) ======== {%- endcomment -%}
-
-
-{% endfor %}
-</div>
-
-    {% unless paginate.pages == 1 %}
-      <div class="load-more-btn">
-        <img
-          src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/loader.gif?v=1671687588"
-          alt="load more"
-        >
-      </div>
-    {% endunless %}
-  {% endpaginate %}
-</div>
-
-<style>
- @media (min-width:768px){
-.banner video {
-    height: 430PX !important;
-    width: 100%;
-}
-  .banner.banner-2img 
-{
-    width:48%;
-    margin-left: 20px;
-}
-
-.banner.banner-2img img {
-   HEIGHT: 395PX;
-    WIDTH: 100%;
-}
-
-.banner.banner-3img 
-{
-    width:73%;
-    margin-left: 20px;
-}
-.banner.banner-3img img {
-    HEIGHT: 395PX;
-    WIDTH: 100%;
-}
-
-.banner.banner-4img 
-{
-    width:100%;
-    margin-left: 20px;
-}
-.banner.banner-4img img {
-    HEIGHT: 395PX;
-    WIDTH: 100%;
-}
-.banner.banner-2img,
-.banner.banner-3img,
-.banner.banner-4img{
-    margin-bottom: 30px;
-    display: flex;
-}
- 
-.banner.banner-4img a img {
-    height: auto !important;
-    max-height: 100% !important;
-}
-.banner.banner-2img a,
-.banner.banner-3img a,
-.banner.banner-4img a{
-    width: 100%;
-    height: 100%;
-    display: flex;
-}
- 
-.banner.banner-2img a *,
-.banner.banner-3img a *,
-.banner.banner-4img a *{
-    width: 100%;
-    height: 100%;
-    max-height: 540px;
-}
- 
- 
-.banner.banner-2img a img,
-.banner.banner-3img a img,
-.banner.banner-4img a img{
-    height:100%;
-    max-height:93%;
-    display: block;
-}
-.banner.banner-3img a img{
-  max-height:87% !important;
-}
-.banner  video {
-    width: 100%;
-    object-fit: cover;
-}
-}
-
-@media(max-width:768px){
-.banner video {
-  max-height: 540px;
-  width: 100%;
-}
-.banner.banner-3img {
-    padding-left: 10px;
-    padding-bottom: 3px;
-}
-
- .banner.banner-2img 
-{
-    padding-left: 10px;
-    padding-bottom: 3px;
-}
-.banner.banner-4img 
-{
-    padding-left: 10px;
-    padding-bottom: 3px;
-}
-}
-
-</style>
-     {% comment %} banner code end {% endcomment %}
+            .banner.banner-2img a *,
+            .banner.banner-3img a *,
+            .banner.banner-4img a *{
+                width: 100%;
+                height: 100%;
+                max-height: 540px;
+            }
 
 
+            .banner.banner-2img a img,
+            .banner.banner-3img a img,
+            .banner.banner-4img a img{
+                height:100%;
+                max-height:93%;
+                display: block;
+            }
+            .banner.banner-3img a img{
+              max-height:87% !important;
+            }
+            .banner  video {
+                width: 100%;
+                object-fit: cover;
+            }
+            }
+
+            @media(max-width:768px){
+            .banner video {
+              max-height: 540px;
+              width: 100%;
+            }
+            .banner.banner-3img {
+                padding-left: 10px;
+                padding-bottom: 3px;
+            }
+
+             .banner.banner-2img
+            {
+                padding-left: 10px;
+                padding-bottom: 3px;
+            }
+            .banner.banner-4img
+            {
+                padding-left: 10px;
+                padding-bottom: 3px;
+            }
+            }
+          </style>
+          {% comment %} banner code end {% endcomment %}
         </div>
       </div>
     </div>
@@ -502,7 +499,6 @@
 <div class="seo-copy">
   {{ collection.description }}
 </div>
-
 
 {% schema %}
 {
@@ -555,4 +551,3 @@
   ]
 }
 {% endschema %}
-

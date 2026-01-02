@@ -90,7 +90,12 @@
                   <div class="nav-img-wrap">
                     <a href="{{ block_data.mob_menu_link }}">
                       <div class="image-box-wrap">
-                        <img src="{{ block_data.mob_menu_img | img_url: 'large' }}" alt="{{ block_data.mob_menu_img.alt }}">
+                        <img 
+                          data-class="LazyLoad"
+                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                          data-src="{{ block_data.mob_menu_img | img_url: 'large' }}" 
+                          alt="{{ block_data.mob_menu_img.alt }}
+                          ">
                       </div>
                       <p>{{ block_data.mob_menu_title }}</p>
                     </a>

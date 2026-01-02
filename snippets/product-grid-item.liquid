@@ -117,8 +117,11 @@
             style="height: 0; padding-bottom: {{ 100 | divided_by: product.featured_image.aspect_ratio }}%;"
             >
             {%- assign img_url = product.featured_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
-            <img class="grid-product__image lazyload"
-                data-src="{{ img_url }}"
+            <img class="grid-product__image lazyloaded"
+                data-class="LazyLoad"
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                data-src="{{ product.featured_image | img_url: '720x' }}"
+                data-mob-src="{{ product.featured_image | img_url: '480x' }}"
                 data-widths="[180, 360, 540, 720, 900, 1080]"
                 data-aspectratio="{{ product.featured_image.aspect_ratio }}"
                 data-sizes="auto"
