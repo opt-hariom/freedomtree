@@ -1,0 +1,28 @@
+{% if collection.metafields.custom.info_tips_rectangle_image %}
+  <div class="inner-content">
+    <div class="info-tips-wrapper">
+      <div class="info-tips-inner">
+      {% if collection.metafields.custom.info_tips_title %}
+        <div class="info-tips-title">
+          <p>{{ collection.metafields.custom.info_tips_title }}</p>
+        </div>
+      {% endif %}
+        <div class="rectangle-images-wrapper">
+          {% for item in collection.metafields.custom.info_tips_rectangle_image.value %}
+            <div class="rectangle-image">
+              {% assign url = true %}
+              {% if collection.metafields.custom.info_tips_rectangle_image_link.value[forloop.index0] == 'blank'
+                or collection.metafields.custom.info_tips_rectangle_image_link.value[forloop.index0] == 'Blank'
+              %}
+                {% assign url = false %}
+              {% endif %}
+              <a href="{% if collection.metafields.custom.info_tips_rectangle_image_link != blank and url == true %}{{ collection.metafields.custom.info_tips_rectangle_image_link.value[forloop.index0] }}{% endif %}">
+                {% render 'srcset', src_name: item %}
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

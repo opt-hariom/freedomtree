@@ -1,0 +1,78 @@
+{%- if value.param_name contains 'availability' -%}
+  {%- if value.value == '1' -%}
+    <div class="filter-element availability">
+      <p class="available-title">Availability</p>
+      <div class="toggle-switch">
+        <input
+          id="switch"
+          name="filter.v.availability"
+          type="checkbox"
+          value="{{value.value}}"
+          {% if value.active %}
+          checked
+          {% endif %}
+          data-filter-label="{{ filter.label | escape | downcase }}" 
+          />
+        <label for="switch">
+          <div class="icon close-icon">
+            {%- render 'icons', icon: 'icon-toggle-close' -%}
+          </div>
+          <div class="icon check-icon">
+            {%- render 'icons', icon: 'icon-toggle-check' -%}
+          </div>
+        </label>
+      </div>
+    </div>
+  {%- endif -%}
+{% elsif value.param_name contains 'color' %}
+  <div class="swatch-color{% if value.active %} active{% endif %}">
+    {%- assign color_swatch_name = value.value | handle | append: '.png' -%}
+    {%- assign color_swatch_image = images[color_swatch_name] -%}
+    <label for="filter-{{ filter.label | escape }}-{{ forloop.index }}">
+    {% assign color = value.value | downcase %}
+      <span 
+        class="swatch" 
+        style="--backgroundColor:{{ value.value | replace: ' ', '' | downcase }};
+            {%- if color_swatch_image != blank -%}--backgroundImage: url({{ color_swatch_image | img_url: '64x64' }}){%- endif -%};
+            {%- if color == 'white' -%} border: 1px solid; {% endif %}
+            ">
+      </span>
+      <span>{{value.value}}</span>
+    </label>
+    <input 
+      type="checkbox" 
+      class="color-input" 
+      id="filter-{{ filter.label | escape }}-{{ forloop.index }}"
+      name="{{ value.param_name }}" 
+      value="{{ value.value }}" 
+      {% if value.active %}
+        checked
+      {% endif %}
+      data-filter-label="{{ filter.label | escape | downcase }}"
+      />
+  </div>
+{%- else -%}
+  <div class="checkbox-group">
+    <label
+      class="filter-element{% if value.count == 0 and value.active == false %} filter-element-disabled{% endif %}"
+      for="filter-{{ filter.label | escape }}-{{ forloop.index }}"
+      >
+      <input
+        type="checkbox"
+        class="check"
+        name="{{ value.param_name }}"
+        value="{{ value.value }}"
+        id="filter-{{ filter.label | escape }}-{{ forloop.index }}"
+        {% if value.active %}
+        checked
+        {% endif %}
+        data-filter-label="{{ filter.label | escape | downcase }}"
+        >
+      <span class="custom-check"></span>
+      <span class="checkbox-text filter-item-text">
+        {{ value.label | escape }}
+        ({{ value.count }})
+      </span>
+    </label>
+  </div>
+{%- endif -%}

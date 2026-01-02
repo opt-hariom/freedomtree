@@ -1,0 +1,199 @@
+{% include 'product-template',
+  description_style: section.settings.description_style,
+  image_position: section.settings.image_position,
+  image_container_width: section.settings.image_size,
+  section_id: product.id,
+  social: section.settings.social_enable,
+  thumbnail_position: section.settings.thumbnail_position
+%}
+
+<!-- For pulling blogs -->
+
+<!-- {% include 'article-grid-item' %} -->
+<!-- reviews -->
+<hr>
+  <div id="globoRelatedProductsCustom"></div>
+
+{% if settings.enable_product_reviews and settings.reviews_layout == 'full' %}
+  <hr id="Reviews-{{ product.id }}" class="hr--large">
+  <div class="index-section index-section--small product-reviews product-reviews--full">
+    <div class="page-width">
+      <div id="shopify-product-reviews" data-id="{{product.id}}">{{ product.metafields.spr.reviews }}</div>
+     
+    </div>
+  </div>
+{% endif %}
+
+<div class="page-width contatc-details text-center">
+      <header class="mb-10">
+        <h3 class="section-header__title">Any questions on this product?</h3>
+      </header>
+  		<div class="contact-content">
+          <div class="call-text grid-container">
+            <div class="grid-item">
+              <a href="tel:+917710973420" class="btn btn--small return-link"><span class="fa-stack">
+              <i class="fa fa-circle fa-stack-2x"></i>
+              <i class="fa fa-phone fa-stack-1x fa-inverse"></i>
+              </span> Call us</a>
+            </div>
+            <div class="grid-item">
+              <a class="btn btn--small return-link" href="https://api.whatsapp.com/send?phone=+917710973420&text=Hello%2C%20Freedomtree%20I%20have%20a%20query%20regarding%20a%20product!"><span class="fa-stack">
+              <i class="fa fa-circle fa-stack-2x"></i>
+              <i class="fab fa-whatsapp fa-stack-1x fa-inverse"></i>
+            </span> WhatsApp us</a></div>
+            
+            <div class="grid-item">
+              <a class="btn btn--small return-link" href="mailto:askft@freedomtreedesign.com"><span class="fa-stack">
+              <i class="fa fa-circle fa-stack-2x"></i>
+              <i class="fa fa-envelope fa-stack-1x fa-inverse"></i>
+            </span> Email us</a></div>
+          </div>
+          <h6><em>We'd love to chat and help you make the perfect selection</em></h6>
+  		</div>
+</div>
+{% if section.settings.recently_viewed_enable %}
+  {% unless isModal %}
+    {% include 'recently-viewed' %}
+  {% endunless %}
+{% endif %}{% if section.settings.recently_viewed_enable %}
+  {% unless isModal %}
+    {% include 'recently-viewed' %}
+  {% endunless %}
+{% endif %}
+
+
+{% if collection %}
+  {% unless isModal %}
+ {%- assign collection_image = collection.image -%}
+	{% if collection.image %}
+    <div class="text-center page-content page-content--bottom back-to--tp-custom" style="background-image: url('{{ collection_image | img_url: '540x' }}');">
+      <a href="{% if collection.handle == 'frontpage' %}/{% else %}{{ collection.url }}{% endif %}" class="btn btn--small return-link">
+        {% include 'icon-arrow-left' %} {{ 'products.general.collection_return' | t: collection: collection.title }}
+      </a>
+    </div>
+	{% else %}
+	<div class="text-center page-content page-content--bottom">
+		<a href="{% if collection.handle == 'frontpage' %}/{% else %}{{ collection.url }}{% endif %}" class="btn btn--small return-link">
+        {% include 'icon-arrow-left' %} {{ 'products.general.collection_return' | t: collection: collection.title }}
+     	</a>
+	</div>
+	{% endif %}
+  {% endunless %}
+{% endif %}
+
+
+
+<script>
+  theme.settings.recentlyViewedEnabled = {{ section.settings.recently_viewed_enable | default: 'false' }};
+</script>
+
+
+<script>
+  // Override default values of shop.strings for each template.
+  // Alternate product templates can change values of
+  // add to cart button, sold out, and unavailable states here.
+  theme.productStrings = {
+    addToCart: {{ 'products.product.add_to_cart' | t | json }},
+    soldOut: {{ 'products.product.sold_out' | t | json }},
+    offer: {{ 'products.product.offer' | t | json }},
+    unavailable: {{ 'products.product.unavailable' | t | json }}
+  };
+</script>
+
+{% schema %}
+  {
+    "name": "Product pages",
+    "settings": [
+      {
+        "type": "select",
+        "id": "image_position",
+        "label": "Images position",
+        "default": "right",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "image_size",
+        "label": "Image size",
+        "default": "medium",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "thumbnail_position",
+        "label": "Thumbnail position",
+        "default": "beside",
+        "options": [
+          {
+            "value": "beside",
+            "label": "Next to image"
+          },
+          {
+            "value": "below",
+            "label": "Below image"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "description_style",
+        "label": "Description position",
+        "default": "default",
+        "options": [
+          {
+            "value": "default",
+            "label": "Next to images"
+          },
+          {
+            "value": "full",
+            "label": "Below images"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "social_enable",
+        "label": "Enable social sharing",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "recently_viewed_enable",
+        "label": "Show recently viewed products",
+        "default": true,
+        "info": "Only visible outside of the Theme Editor"
+      },
+      {
+        "type": "range",
+        "id": "recent_count",
+        "label": "Number of recent products",
+        "default": 5,
+        "min": 2,
+        "max": 10,
+        "step": 1
+      }
+    ]
+  }
+{% endschema %}

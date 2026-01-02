@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "pf-adc64924": {
+      "type": "pf-adc64924",
+      "settings": {}
+    }
+  },
+  "order": [
+    "pf-adc64924"
+  ]
+}

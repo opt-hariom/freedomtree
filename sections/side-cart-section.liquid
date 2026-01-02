@@ -1,0 +1,240 @@
+<div class="side-cart-wrap" data-id="{{section.id}}" data-count="{{cart.item_count}}">
+  <div class="side-cart-panel">
+
+  <div class="header-and-announcement-wrapper">
+    {% render 'side-cart-header' %}
+
+    {% unless cart.items.size <= 0 %}
+      <div class="swiper announcement-container">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% if block.type == 'announcement' %}
+              <div class="swiper-slide">
+                <div class="text-wrapper">
+                  {% if block.settings.announcement_text != blank %}
+                    <div class="announcement-text">{{ block.settings.announcement_text }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>      
+    {% endunless %}
+  </div>
+
+    {% if cart.items.size <= 0 %}
+      <div class="no-items">
+        <svg class="upsell-cart__empty-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 83.5" style="enable-background:new 0 0 100 83.5;" xml:space="preserve"><path d="M97.7,14.3c-0.3-0.3-0.7-0.5-1.2-0.5h-78l-1.6-8.7c-0.1-0.7-0.7-1.2-1.3-1.3L3,2.2C2.2,2.1,1.4,2.7,1.3,3.6s0.5,1.7,1.4,1.8 l11.5,1.4l9.9,57c0.1,0.8,0.8,1.3,1.6,1.3h8.4v1.1c-4.1,0.9-6.8,4.9-5.9,9.1c0.9,4.1,4.9,6.8,9.1,5.9c4.1-0.9,6.8-4.9,5.9-9.1 c-0.6-3-3-5.3-5.9-5.9V65h41v1.1c-4.1,0.9-6.8,4.9-5.9,9.1c0.9,4.1,4.9,6.8,9.1,5.9c4.1-0.9,6.8-4.9,5.9-9.1c-0.6-3-3-5.3-5.9-5.9 V65H89c0.9,0,1.6-0.7,1.6-1.6s-0.7-1.6-1.6-1.6H26.9L26,56.7h64.6c0.8,0,1.5-0.6,1.6-1.3L98,15.6C98.1,15.1,97.9,14.7,97.7,14.3z   M40.1,73.6c0,2.5-2,4.5-4.5,4.5s-4.5-2-4.5-4.5c0-2.5,2-4.5,4.5-4.5l0,0C38.1,69.1,40.1,71.1,40.1,73.6z M84.3,73.6  c0,2.5-2,4.5-4.5,4.5c-2.5,0-4.5-2-4.5-4.5c0-2.5,2-4.5,4.5-4.5l0,0C82.3,69.1,84.3,71.1,84.3,73.6z M89.2,53.6H25.4L19,16.9h75.6 L89.2,53.6z M48.9,43.1c-0.9,0-1.6-0.7-1.6-1.6c0-0.2,0-0.4,0.1-0.6c2.1-5.2,8-7.8,13.2-5.8c2.6,1,4.7,3.1,5.8,5.8  c0.4,0.8,0,1.7-0.8,2.1c-0.8,0.4-1.7,0-2.1-0.8c0,0,0-0.1,0-0.1c-1.1-2.7-3.7-4.5-6.6-4.5c-2.9,0-5.5,1.8-6.5,4.5 C50.1,42.7,49.5,43.1,48.9,43.1z M51.8,29.9c0,1.4-1.2,2.5-2.6,2.4c-1.4,0-2.5-1.2-2.4-2.6c0-1.4,1.2-2.4,2.6-2.4 C50.7,27.3,51.8,28.5,51.8,29.9C51.8,29.9,51.8,29.9,51.8,29.9z M67.1,29.9c0,1.4-1.2,2.5-2.6,2.4s-2.5-1.2-2.4-2.6 c0-1.3,1.1-2.4,2.5-2.4C65.9,27.3,67,28.4,67.1,29.9C67.1,29.8,67.1,29.8,67.1,29.9z"></path></svg>
+        {% if section.settings.empty_cart_note != blank %}
+          <div class="upsell-cart__empty-label">
+            {{ section.settings.empty_cart_note }}
+          </div>          
+        {% endif %}
+        {% if section.settings.start_shopping != blank %}
+          <a {% if section.settings.shop_now_link != blank %}href="{{ section.settings.shop_now_link }}"{% endif %} class="btn button upsell-cart__empty-btn">
+            {{ section.settings.start_shopping }}
+          </a>          
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="side-cart-body">
+        {% render 'side-cart-items' %}
+
+        <div class="loader-wrapper hide">
+          <span class="checkout-result-loader result-loade"><i class="fa fa-circle-o-notch fa-spin"></i></span>
+        </div>
+
+        {% if section.settings.enable_order_note %}
+          <div class="note-wrapper">
+            <div class="note-text-icon-wrapper">
+              <p class="note-text">Add your order note</p>
+              <img src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/edit.png?v=1721210646" width="10px" height="10px" class="edit-icon" />
+            </div>
+            <input type="text" class="order-note-text" name="order-note" />
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_collection_detail %}
+          <div class="extra-product-wrapper">
+            <span class="extra-container-title">Pair with these</span>
+            {% render 'side-cart-extra-product' , collection: section.settings.collection %}
+          </div>
+        {% else %}
+          <div class="extra-product-wrapper side-cart-recommendations-js">
+            <span class="extra-container-title">Pair with these</span>
+            {% render 'side-cart-extra-product' , collection: section.settings.collection %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    <div class="checkout-wrapper{% if cart.items.size <= 0 %} hide{% endif %}">
+      <div class="side-cart-footer">
+        <div class="service-avaialble-wrapper">
+          {% for block in section.blocks %}
+            {% if block.type == 'services' %}
+              <div class="image-text-wrapper">
+                {% if block.settings.service_img != blank %}
+                  <img src="{{ block.settings.service_img | img_url:"master" }}" width="" height="" class="service-image" />
+                {% endif %}
+                {% if block.settings.service_text != blank %}
+                  <p class="service-text">{{ block.settings.service_text }}</p>
+                {% endif %}
+              </div>
+            {% endif %}            
+          {% endfor %}
+        </div>
+        <a class="need-help-wrapper" target="_blank" href="https://api.whatsapp.com/send?phone=+917710973420&text={% if section.settings.whats_app_text != blank %}{{ section.settings.whats_app_text }}{% endif %}%2C%20Freedomtree%20I%20have%20a%20query%20regarding%20a%20product!" >
+          <img src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/logo.png?v=1721197469" width="19px" height="19px" class="whatup-logo-img"  />
+          <p>Need Help?</p>
+        </a>
+
+        <div class="cart-summary-total">
+          <div class="cart-summary-left">Subtotal</div>
+          <div class="cart-summary-price">{{cart.total_price | money }}</div>
+        </div>
+        {% comment %}
+
+        <div class="pay-via-gift-box-text">
+          <div class="pay-via-gift-box">
+            <input type="checkbox"  class="hovertext magicCheckBox" data-hover="Click for paying via Gift Cards" id="giftCheck" onchange="checkGiftCard1()" >
+            {% comment %} <span class="hover-text">Click for paying via gift</span> {% endcomment %}
+            <label>Pay via gift cards</label>
+          </div>
+        </div>
+
+        <div class="pay-via-gift-box-text">
+          <div class="pay-via-gift-box">
+            <input type='checkbox' name='pay-via-gift-box'>
+            <span class="hover-text">Click for paying via gift</span>
+            <label for="pay-via-gift-box">Pay via gift cards</label>
+          </div>
+        </div>
+        {% endcomment %}
+        
+        <div class="side-cart-checkout">
+          <a href="/checkout" class="button checkout-btn">
+            <span class="checkout-text">CHECKOUT</span>
+            <span class="checkout-result-loader result-loader result-loader-js"><i class="fa fa-circle-o-notch fa-spin"></i></span>
+            <span class="image-wrapper">
+              <img src= "https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/upi_options.svg">
+            </span>
+          </a>
+          {% if section.settings.shipping_text != blank %}
+            <span class="shipping-text">{{ section.settings.shipping_text }}</span>
+          {% endif %}
+
+          {% comment %}
+          <div class="payment-mathod-wrapper">
+            {% for block in section.blocks %}
+              {% if block.type == 'payment-method' %}
+                <div class="image-text-wrapper">
+                  {% if block.settings.payment_method_img != blank %}
+                    <img src="{{ block.settings.payment_method_img | img_url:"master" }}" width="" height="" class="payment-method-img" />
+                  {% endif %}
+                </div>
+              {% endif %}            
+            {% endfor %}
+          </div>
+          {% endcomment %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="side-cart-overlay"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Side cart",
+  "settings": [
+    {
+      "type":"header",
+      "content":"Upsell"
+    },
+    {
+      "type":"checkbox",
+      "id":"show_collection_detail",
+      "label":"Show shopify collection"
+    },
+    {
+      "type":"collection",
+      "id":"collection",
+      "label":"Collection"
+    },
+    {
+      "type":"text",
+      "id":"shipping_text",
+      "label":"Shipping text"
+    },
+    {
+      "type":"checkbox",
+      "id":"enable_order_note",
+      "label":"Enable order note"
+    },
+    {
+      "type":"text",
+      "id":"empty_cart_note",
+      "label":"Empty cart text"
+    },
+    {
+      "type":"url",
+      "id":"shop_now_link",
+      "label":"Start shop link"
+    },
+    {
+      "type":"text",
+      "id":"whats_app_text",
+      "label":"Whats app text"
+    },
+    {
+      "type":"text",
+      "id":"start_shopping",
+      "label":"Start shopping text",
+      "default":"Start shopping"
+    }
+  ],
+  "blocks": [
+    {
+      "name":"Services available",
+      "type":"services",
+      "settings": [
+        {
+          "type":"image_picker",
+          "id":"service_img",
+          "label":"Image"
+        },
+        {
+          "type":"text",
+          "id":"service_text",
+          "label":"Text"
+        }
+      ]
+    },
+    {
+      "name":"Payment available",
+      "type":"payment-method",
+      "settings": [
+        {
+          "type":"image_picker",
+          "id":"payment_method_img",
+          "label":"Payment method img"
+        }
+      ]
+    },
+    {
+      "name":"Announcement Banner",
+      "limit": 3,
+      "type":"announcement",
+      "settings": [
+        {
+          "type":"richtext",
+          "id":"announcement_text",
+          "label":"Announcement text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

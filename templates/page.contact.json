@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-contact-template": {
+      "type": "page-contact-template",
+      "blocks": {
+        "1575272979801": {
+          "type": "rich-text",
+          "settings": {
+            "title": "Contact Information",
+            "text": "<p><strong>CORPORATE OFFICE </strong></p><p>Block 31, Laxmi Woolen Mill Compound,<br/>Shakti Mill Lane, Off E.Moses Road,<br/>Mahalaxmi(W),<br/>Mumbai 400011, India.</p>",
+            "align_text": "center",
+            "narrow_column": true,
+            "enlarge_text": false
+          }
+        },
+        "1582123657457": {
+          "type": "custom-html",
+          "settings": {
+            "full_width": false,
+            "space_around": true,
+            "code": "<div class=\"container contact-content\">\n   <div class=\"call-text grid-container contactUsButtons\">\n      <div class=\"grid-item\">\n         <a href=\"tel:+917710973420\" class=\"btn btn--small return-link\"><span class=\"fa-stack\">\n         <i class=\"fa fa-circle fa-stack-2x\"></i>\n         <i class=\"fa fa-phone fa-stack-1x fa-inverse\"></i>\n         </span> Call us</a>\n      </div>\n      <div class=\"grid-item\">\n         <a class=\"btn btn--small return-link\" href=\"https://api.whatsapp.com/send?phone=+917710973420&text=Hello%2C%20Freedomtree%20I%20have%20a%20query%20regarding%20a%20product!\"><span class=\"fa-stack\">\n         <i class=\"fa fa-circle fa-stack-2x\"></i>\n         <i class=\"fa fa-whatsapp fa-stack-1x fa-inverse\"></i>\n         </span> WhatsApp us</a>\n      </div>\n      <div class=\"grid-item\">\n         <a class=\"btn btn--small return-link\" href=\"mailto:askft@freedomtreedesign.com\"><span class=\"fa-stack\">\n         <i class=\"fa fa-circle fa-stack-2x\"></i>\n         <i class=\"fa fa-envelope fa-stack-1x fa-inverse\"></i>\n         </span> Email us</a>\n      </div>\n   </div>\n</div>"
+          }
+        },
+        "page-contact-template-0": {
+          "type": "contact-form",
+          "settings": {
+            "title": "",
+            "show_phone": false,
+            "narrow_column": true
+          }
+        }
+      },
+      "block_order": [
+        "1575272979801",
+        "1582123657457",
+        "page-contact-template-0"
+      ],
+      "settings": {
+        "page_title_enable": true,
+        "page_content_enable": true
+      }
+    }
+  },
+  "order": [
+    "page-contact-template"
+  ]
+}

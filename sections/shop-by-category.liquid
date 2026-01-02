@@ -1,0 +1,248 @@
+{%- style -%}
+  .shop-by-category-{{section.id}} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+
+    {%- if section.settings.image != blank %}
+      --image-ratio-percent: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+      --image-position: {{ section.settings.image_position }};
+    {% endif -%}
+  }
+  .shop-by-category-{{section.id}} .title .title-link{
+    color: {{section.settings.color}};
+    font-size: {{section.settings.font_size}}px;
+  }
+  @media(max-width:767px){
+    .shop-by-category-{{section.id}} .title .title-link{
+      font-size: {{section.settings.font_size_xs}}px;
+    } 
+  }
+{%- endstyle -%}
+
+<div class="shop-by-category-{{section.id}}">
+  <div class="page-width">
+    {% if section.settings.title != blank %}
+      <div class="section-header text-{{ section.settings.heading_alignment }}">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      </div>
+    {% endif %}
+    <div class="shop-by-category">
+      <div class="shop-by-category-grid">
+        <div class="xs-hide">
+          <div class="shop-by-category-main-item">
+            <div class="shop-item">
+            {% for block in section.blocks limit:1 %}
+              {% render 'shop-by-category-item' with block:block %}
+            {% endfor %}
+            </div>
+            {%  assign desk_mid_limit = section.blocks.size | minus:2 %}
+            {% for block in section.blocks offset:1 limit:desk_mid_limit %}
+              {% assign index = forloop.index | modulo: 2 %}
+                {% if index != 0 %}
+                <div class="shop-item">
+                {% endif %}
+                  {% render 'shop-by-category-item' with block:block %}
+                {% if index == 0 %}
+                </div>
+                {% endif %}
+            {% endfor %}
+            {%  assign desk_last_block = section.blocks.size | minus:1 %}
+            {% for block in section.blocks offset:desk_last_block %}
+              <div class="shop-item">
+                {% render 'shop-by-category-item' with block:block %}
+              </div>
+            {% endfor %}
+          </div>
+         
+        </div>
+
+
+
+        <div class="xs-show">
+            <div class="shop-by-category-main-item">
+              <div class="shop-item">
+                {% for block in section.blocks limit:1 %}
+                  {% render 'shop-by-category-item' with block:block %}
+                {% endfor %}
+              </div>
+              <div class="shop-item">
+                {% for block in section.blocks offset:1 limit:2 %}
+                  {% render 'shop-by-category-item' with block:block %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="shop-by-category-main-item xs-middle">
+              <div class="shop-item">
+                {% for block in section.blocks offset:3 limit:4 %}
+                  {% render 'shop-by-category-item' with block:block %}
+                {% endfor %}
+              </div>
+            </div>
+
+
+            <div class="shop-by-category-main-item">
+              <div class="shop-item">
+                {% for block in section.blocks offset:7 limit:2 %}
+                  {% render 'shop-by-category-item' with block:block %}
+                {% endfor %}
+              </div>
+              <div class="shop-item">
+                {% for block in section.blocks offset:9 %}
+                  {% render 'shop-by-category-item' with block:block %}
+                {% endfor %}
+              </div>
+            </div>
+
+        </div>
+  
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Shop by category",
+    "class": "shop-by-category-section",
+    "max_blocks": 10,
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Shop by category"
+      },
+      {
+        "type": "select",
+        "id": "heading_alignment",
+        "label": "Heading alignment",
+        "options": [
+          {
+            "label": "Left",
+            "value": "left"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Right",
+            "value": "right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Section Padding"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding bottom",
+        "default": 20
+      },
+      {
+        "type": "color",
+        "id": "color",
+        "label": "Text color",
+        "default": "#fff"
+      },
+      {
+        "type": "range",
+        "id": "font_size",
+        "min": 12,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Desktop font size",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "font_size_xs",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Mobile font size",
+        "default": 16
+      }
+    ],
+    "presets": [{
+      "name": "Shop by category",
+      "category": "Collection",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }],
+    "blocks": [
+      {
+        "type": "collection",
+        "name": "Collection",
+        "settings": [
+          {
+            "id": "collection",
+            "type": "collection",
+            "label": "Collection"
+          },
+          {
+            "id": "image",
+            "type": "image_picker",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

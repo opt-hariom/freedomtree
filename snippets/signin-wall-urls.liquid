@@ -1,0 +1,53 @@
+{% if page.url %}
+	 {% assign current_url = page.url %}
+{% endif %}
+
+{% if article.url %}
+	 {% assign current_url = article.url %}
+{% endif %}
+
+{% case template %}
+    {% when 'page' %}
+        {% assign current_url = page.url %}
+    {% when 'blog' %}
+        {% assign current_url = blog.url %}
+    {% when 'article' %}
+        {% assign current_url = blog.url %}
+    {% when 'collection' %}
+        {% assign current_url = collection.url %}
+    {% when 'product' %}
+        {% assign current_url = product.url %}
+{% endcase %}
+
+
+{% if
+        current_url =='/blogs/freedom-tree-journal/monsoon-musings' or
+        current_url =='/pages/wallpaper-catalog' or
+        current_url =='/blogs/freedom-tree-journal/monsoon-musings'  
+%}
+
+    {% include 'signin-wall' %}
+
+{% else %}
+{% endif %}
+
+{% if template contains 'product' %}
+{% assign meta = product.metafields.custom.lock_page %}
+    
+{% elsif template contains 'collection' %}
+{% assign meta = collection.metafields.custom.lock_page %}
+
+{% elsif template contains 'blog' %}
+{% assign meta = blog.metafields.custom.lock_page %}
+
+{% elsif template contains 'article' %}
+{% assign meta = article.metafields.custom.lock_page %}
+
+{% elsif template contains 'page' %}
+{% assign meta = page.metafields.custom.lock_page %}
+
+{% endif %}
+
+{% if meta == true %}
+        {% include 'signin-wall' %}
+{% endif %}

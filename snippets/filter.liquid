@@ -1,0 +1,107 @@
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign total_active_values = 0
+  if results.url
+  assign results_url = results.url
+  else 
+  assign terms = results.terms | escape
+  assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  endif
+  -%}
+
+{% comment %}:: Filter tag start ::{% endcomment %}
+{%- capture active_filters -%}
+  {%- for filter in results.filters -%}
+    {%- for value in filter.active_values -%}
+      <div class="filter-tag">
+        <span class="tag-text">{{ value.label | escape }}</span>
+        <a class="tag-icon" href="{{ value.url_to_remove }}">
+          {%- render 'icons', icon: 'icon-close' -%}
+        </a>
+      </div>
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="filter-tag-list">
+  {%- if active_filters != blank -%}
+    {{ active_filters }}
+    <div class="clear-filter clear-filter-js">
+      <a class="clear-text" href="{{results_url}}">Clear all{%- render 'icons', icon: 'icon-close' -%}</a>
+    </div>
+  {%- endif -%}
+</div>
+{% comment %}:: Filter tag end ::{% endcomment %}
+
+<div class="filter">
+  <form class="collection-filters collection-filters-js">
+    {%- for filter in results.filters -%}
+      {%- if results.terms -%}
+        <input
+          type="d-none"
+          name="q"
+          value="{{ results.terms | escape }}">
+        <input
+          name="options[prefix]"
+          type="d-none"
+          value="last">
+      {%- endif -%}
+
+      {%- capture filter_body-%}
+        {%- case filter.type -%}
+          {%- when 'list' -%}
+            {%- capture filter_content -%}
+              {%- for value in filter.values -%}
+                {%- unless value.count == 0 -%}
+                  <li class="filter-element-block">
+                    {% render 'filter-list-item', filter: filter, value: value, forloop: forloop %}
+                  </li>
+                {%- endunless -%}
+              {%- endfor -%}
+            {% endcapture %}
+            {%- if filter_content != blank -%}
+              <ul class="filter-content{% if is_color %} color-filter{% endif %}" role="list">
+                {{ filter_content }}
+              </ul>
+            {%- endif -%}
+          {%- when 'price_range' -%}
+            {% render 'filter-price-item', filter: filter, forloop: forloop %}
+        {%- endcase -%}
+      {%- endcapture -%}
+      
+      {% if filter_body != blank %}
+        <div class="filter-item type-{{filter.type | replace: '_', '-'}} filter-item-js" data-index="desktop-{{ forloop.index }}">
+          <button class="collapsible-toggle collapsible-toggle-js{% if filter.active or filter.active_values.size > 0 %} active{% endif %}" type="button">
+            <div class="filter-heading">
+              <h6 class="filter-title">{{ filter.label | escape }}</h6>
+            </div>
+            <div class="filter-icon">
+              <div class="icon icon-minus">
+                {%- render 'icons', icon: 'icon-down' -%}
+              </div>
+              <div class="icon icon-plus">
+                {%- render 'icons', icon: 'icon-down' -%}
+              </div>
+            </div>
+          </button>
+          <div class="collapsible-content collapsible-content-js{% if filter.active or filter.active_values.size > 0 %} active{% endif %}" {% if filter.type == 'price_range' %}data-range="true"{% endif %}>
+            {{ filter_body }}
+          </div>
+        </div>
+      {% endif %}
+    {%- endfor -%}
+    <div class="sort original-sort d-none d-none">
+      {% for option in collection.sort_options %}
+        <label>
+          <input
+            type="radio"
+            name="sort_by"
+            value="{{ option.value | escape }}"
+            {% if option.value == sort_by %}
+            checked="true"
+            {% endif %}>
+          {{ option.name | escape }}
+        </label>
+      {% endfor %}
+    </div>
+  </form>
+</div>

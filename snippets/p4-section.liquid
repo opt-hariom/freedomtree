@@ -1,0 +1,36 @@
+{% if collection.metafields.custom.p4_elements_images and collection.metafields.custom.p4_elements_images.value %}
+  <div class="inner-content">
+    <div class="p4-section-wrapper">
+      <div class="p4-section-inner">
+        {% if collection.metafields.custom.p4_elements_images %}
+          {% for item in collection.metafields.custom.p4_elements_images.value %}
+            <div class="image-and-text-wrapper">
+              <div class="image-wrapper">
+                {% assign url = true %}
+                {% if collection.metafields.custom.p4_elemets_links.value[forloop.index0] == 'blank'
+                  or collection.metafields.custom.p4_elemets_links.value[forloop.index0] == 'Blank'
+                %}
+                  {% assign url = false %}
+                {% endif %}
+                <a href="{% if collection.metafields.custom.p4_elemets_links != blank and url == true %}{{ collection.metafields.custom.p4_elemets_links.value[forloop.index0] }}{% endif %}">
+                  {% render 'srcset', src_name: item %}
+                </a>
+              </div>
+              {% assign text = true %}
+              {% if collection.metafields.custom.p4_elements_text.value[forloop.index0] == 'blank'
+                or collection.metafields.custom.p4_elements_text.value[forloop.index0] == 'Blank'
+              %}
+                {% assign text = false %}
+              {% endif %}
+              {% if collection.metafields.custom.p4_elements_text != blank and text == true %}
+                <p class="text-wrapper">
+                  {{ collection.metafields.custom.p4_elements_text.value[forloop.index0] }}
+                </p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

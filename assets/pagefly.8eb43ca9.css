@@ -1,0 +1,273 @@
+/* PageFly Element Styles */
+						.lcHmGL { word-break: break-word; }
+.lcHmGL span { font-weight: inherit; text-decoration: inherit; }
+.lcHmGL i { margin-right: 0.3em; }
+.jakOsZ { display: inline-block; vertical-align: middle; }
+.jakOsZ img { width: 100%; border-radius: inherit; }
+.jklmHY { padding: var(--pf-s-lg); }
+@media (max-width: 1199px) and (min-width: 992px) {
+  .jklmHY { padding: var(--pf-s-md); }
+}
+@media (max-width: 991px) and (min-width: 768px) {
+  .jklmHY { padding: var(--pf-s-sm); }
+}
+@media (max-width: 767px) {
+  .jklmHY { padding: var(--pf-s-xs); }
+}
+.fTyjzF { position: relative; }
+.eYzxUD { margin: 0 calc(-1 * var(--pf-s-lg)); }
+@media (max-width: 1199px) and (min-width: 992px) {
+  .eYzxUD { margin: 0 calc(-1 * var(--pf-s-md)); }
+}
+@media (max-width: 991px) and (min-width: 768px) {
+  .eYzxUD { margin: 0 calc(-1 * var(--pf-s-sm)); }
+}
+@media (max-width: 767px) {
+  .eYzxUD { margin: 0 calc(-1 * var(--pf-s-xs)); }
+}
+.bjKdkd__parallax { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.bjKdkd { padding: 15px 0px; position: relative; }
+.cbrLgP > span:last-child { line-height: inherit; display: block; margin-right: 0px !important; }
+#editor-dnd-wrapper .cbrLgP span + span[contenteditable] { display: block; }
+#editor-dnd-wrapper .cbrLgP span + span[contenteditable]:empty::after { display: inline; }
+.cbrLgP ol, .cbrLgP ul { list-style-position: inside; }
+.cbrLgP blockquote { font-size: inherit; }
+.hHSLcU > span:last-child { line-height: inherit; display: block; }
+#editor-dnd-wrapper .hHSLcU span + span[contenteditable] { display: block; }
+#editor-dnd-wrapper .hHSLcU span + span[contenteditable]:empty::after { display: inline; }
+.hHSLcU ol, .hHSLcU ul { list-style-position: inside; }
+.hHSLcU blockquote { font-size: inherit; }
+.fnmilh { display: inline-block; }
+.fnmilh[contenteditable="true"] { user-select: text; }
+.fnmilh { vertical-align: baseline; word-break: break-word; }
+.fnmilh:focus { outline: none; }
+.fnmilh::after { display: inline; }
+						/* PageFly Styles */
+						
+@media all {
+	.__pf .pf-fdcaaa39 {
+		font-size: 15px;
+		 margin-top: 0px;
+		 margin-bottom: 15px;
+	}
+	.__pf .pf-55ff32d5 {
+		font-weight: 600;
+		 margin-top: 0px;
+		 margin-bottom: 0px;
+	}
+	.__pf .pf-a7f9890e {
+		font-weight: 600;
+		 margin-top: 0px;
+		 padding-top: 10px;
+		 margin-bottom: 0px;
+		 line-height: 1.5em;
+		 color: rgb(3, 171, 132);
+	}
+	.__pf .pf-0ec0cbad {
+		text-align: center;
+		 padding-left: 100px;
+		 padding-right: 100px;
+		 margin-bottom: 0px;
+	}
+	.__pf .pf-f1611748 {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: left;
+		 padding: 0px 20px;
+		 font-size: 16px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-174804e0 {
+		text-align: center;
+	}
+	.__pf .pf-04e086c0 {
+		padding-left: 150px;
+		 padding-right: 150px;
+		 text-align: center;
+	}
+	.__pf .pf-f5164372 {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-43723fab {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-993811cd {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: center;
+		 padding-left: 20px;
+		 font-size: 16px;
+		 padding-right: 20px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-2d0e3f36 {
+		padding: 0px 250px;
+	}
+	.__pf .pf-79d68f01 {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: center;
+		 padding-left: 20px;
+		 font-size: 16px;
+		 padding-right: 20px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-d0131a9b {
+		padding: 0px 250px;
+	}
+	.__pf .pf-cc63d013 {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: center;
+		 padding-left: 20px;
+		 font-size: 16px;
+		 padding-right: 20px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-9ca913ac {
+		padding-left: 50px;
+		 padding-right: 50px;
+		 margin-left: 0px;
+		 margin-right: 50px;
+	}
+	.__pf .pf-13ac745c {
+		margin-left: 0px;
+		 margin-right: 50px;
+		 padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-2e84e25d {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: center;
+		 padding-left: 20px;
+		 font-size: 16px;
+		 padding-right: 20px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-36719b66 {
+		padding-top: 0px;
+		 padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-1df225f3 {
+		padding-top: 0px;
+		 padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-013fff95 {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: center;
+		 padding-left: 20px;
+		 font-size: 16px;
+		 padding-right: 20px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-35b872eb {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-72eb38da {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-0a4bb4a6 {
+		margin-top: 0px;
+		 font-weight: 400;
+		 line-height: 1.6em;
+		 text-align: center;
+		 padding-left: 20px;
+		 font-size: 16px;
+		 padding-right: 20px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-11cdcaf0 {
+		text-align: center;
+	}
+	.__pf .pf-caf0f225 {
+		padding: 0px 150px;
+		 text-align: center;
+	}
+	.__pf .pf-3fab8a10 {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-91f247a9 {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-b700d239 {
+		font-family: Raleway;
+	}
+	.__pf .pf-099f69d9 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-2d5d3330 {
+		margin-left: 0px;
+		 margin-right: 0px;
+		 padding-left: 150px;
+		 padding-right: 150px;
+	}
+	.__pf .pf-b8fabd7b {
+		padding-bottom: 0px;
+		 text-align: center;
+	}
+}
+@media only screen and (max-width: 767px) {
+	.__pf .pf-55ff32d5 {
+		font-size: 34px;
+	}
+	.__pf .pf-a7f9890e {
+		font-size: 34px;
+	}
+	.__pf .pf-0ec0cbad {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-04e086c0 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-caf0f225 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-099f69d9 {
+		padding-left: 0px;
+		 padding-right: 0px;
+		 font-family: Raleway;
+	}
+	.__pf .pf-2d5d3330 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-b8fabd7b {
+		padding-top: 40px;
+		 padding-bottom: 40px;
+	}
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+	.__pf .pf-0ec0cbad {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-04e086c0 {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+	.__pf .pf-caf0f225 {
+		padding-left: 50px;
+		 padding-right: 50px;
+	}
+}
+						

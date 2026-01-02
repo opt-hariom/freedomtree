@@ -1,0 +1,138 @@
+
+{% if section.settings.section_id.size > 0 %}
+  <!-- PageFlyGlobalSection -->
+  {% render 'pagefly-main-js' %}
+  {% render 'pagefly-main-css' %}
+  {% include section.settings.section_id %}
+{% else %}
+  
+    {% if request.design_mode %}
+      <style>.pf-ph{font-size:14px!important;background:#fafafa;padding:20px;text-align:center;border:1px solid #f0f0f0;border-radius:4px;margin:15px}.pf-ph span{display:block;background:#e6f7ff;padding:8px 15px;border:1px solid #91d5ff}</style>
+      <div class="pf-ph">
+        <h3>PageFly Section</h3>
+        <span>No section selected. Please select your section from the list</span>
+      </div>
+    {% endif %}
+  
+{% endif %}
+
+{% schema %}
+{
+  "name": "PageFly Section",
+  "settings": [
+    {
+      "id": "section_id",
+      "type": "select",
+      "label": "Sections",
+      "options": [
+        {
+          "label": "Select section",
+          "value": ""
+        },
+        {
+          "label": "Follow us Social",
+          "value": "pf-ec40ad9b"
+        },
+        {
+          "label": "our design stores",
+          "value": "pf-2cc3cf07"
+        },
+        {
+          "label": "Contact our team",
+          "value": "pf-1f109bfa"
+        },
+        {
+          "label": "Phases Section 2",
+          "value": "pf-5388d6ad"
+        },
+        {
+          "label": "explore our categories",
+          "value": "pf-77be8823"
+        },
+        {
+          "label": "sale section on store",
+          "value": "pf-277038d8"
+        },
+        {
+          "label": "Subscribe Section",
+          "value": "pf-12848e3c"
+        },
+        {
+          "label": "Contact form bottom",
+          "value": "pf-8dc690fb"
+        },
+        {
+          "label": "Contact form top",
+          "value": "pf-9755e7ae"
+        },
+        {
+          "label": "New Indiranagar",
+          "value": "pf-1e692e41"
+        },
+        {
+          "label": "Greetings card-new",
+          "value": "pf-fb9f333a"
+        },
+        {
+          "label": "a space transformed_mobile",
+          "value": "pf-5cd09089"
+        },
+        {
+          "label": "Bandra store 1st section",
+          "value": "pf-7ed4c6b7"
+        },
+        {
+          "label": "store page 1st section mobile",
+          "value": "pf-424193cb"
+        },
+        {
+          "label": "store page 1st section",
+          "value": "pf-e6cd7739"
+        },
+        {
+          "label": "store map",
+          "value": "pf-071aa884"
+        },
+        {
+          "label": "Follow Us",
+          "value": "pf-7be960ac"
+        },
+        {
+          "label": "Design Store section",
+          "value": "pf-adfce70c"
+        },
+        {
+          "label": "Text on Banner",
+          "value": "pf-c0886f2d"
+        },
+        {
+          "label": "for about us page_ who what why",
+          "value": "pf-ec2bdb33"
+        },
+        {
+          "label": "Q&A",
+          "value": "pf-51131b75"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Find and edit your section on the [section listing](https://freedomtree-staging.myshopify.com/admin/apps/pagefly/sections)"
+    },
+    {
+      "type": "paragraph",
+      "content": "To add block to a section, please use the App Block element on PageFly section editor."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PageFly Section"
+    }
+  ]
+}
+{% endschema %}

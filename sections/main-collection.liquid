@@ -1,0 +1,558 @@
+<!-- -------- main-collection -------- -->
+{% assign filter = false %}
+{% assign sort = true %}
+{% if collection.filters.size > 0 %}
+  {% assign filter = true %}
+{% endif %}
+
+<div class="main-collection main-collection-js" data-section-id="{{ section.id }}">
+  {% if collection.image %}
+    <div class="collection-banner">
+      <div class="collection-hero">
+        {% render 'srcset', src_name: collection.image %}
+      </div>
+      <h2 class="collection-header">{{ collection.title }}</h2>
+    </div>
+  {% endif %}
+  <div class="page-width">
+    <div class="collection-section">
+      <div class="overlay-bg overlay-bg-js"></div>
+      <div class="collection-filter-wrapper collection-details vertical-filter-js">
+        <div class="collection-left-content">
+          <div class="xs-hide">
+            {% include 'breadcrumbs' %}
+          </div>
+          <div class="filter-wrapper">
+            <header class="filters-header">
+              <h5 class="filter-heading">filters</h5>
+              <div class="close-mobile-filter-js close-mobile-filter xs-show">
+                {%- render 'icons': icon: 'icon-close' -%}
+              </div>
+            </header>
+            <div class="filter-data">
+              {% render 'filter', results: collection %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="collection-content-wrapper collection-data-js">
+        {% if collection.metafields.custom.section_sequence %}
+          {% for item in collection.metafields.custom.section_sequence.value %}
+            {% if item == 1 %}
+              {%- render 'p4-section', collection: collection -%}
+            {% elsif item == 2 %}
+              {%- render 'header-and-description', collection: collection -%}
+            {% elsif item == 3 %}
+              {%- render 'collection-contact-buttons', collection: collection -%}
+            {% elsif item == 4 %}
+              {%- render 'narrow-banner-collection', collection: collection -%}
+            {% elsif item == 5 %}
+              {%- render 'circles-section-collection', collection: collection -%}
+            {% elsif item == 6 %}
+              {%- render 'info-tips', collection: collection -%}
+            {% elsif item == 7 %}
+              {% assign show_div = false %}
+              {% for filter in collection.filters %}
+                {% assign filter_type = filter.label | downcase %}
+                {% if filter_type contains 'size' %}
+                  {% assign show_div = true %}
+                  {% capture filter_tags %}
+                    {% for value in filter.values %}
+                    {%- unless value.count == 0 -%}
+                      <div class="swiper-slide{% if value.active %} active-filter{% endif %}">
+                        <p 
+                          class="active-filter-tag" 
+                          data-val="{{value.label}}">
+                          <span>{{ value.label }}</span>
+                          <span class="remove-filter">X</span>
+                        </p>
+                      </div>
+                    {%- endunless -%}
+                    {% endfor %}
+                  {% endcapture %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+              <div class="inner-content{% if show_div == false %} d-none{% endif %}">
+                {%- render 'sizing-filter', collection: collection, filter_tags: filter_tags -%}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        <div class="inner-content">
+          <div class="mobile-filter-toolbar">
+            <div class="filter-toolbar-wrapper">
+              {% if filter %}
+                <div class="filter-toolbar-inner">
+                  {% for filter in collection.filters %}
+                    {% assign active_value = filter.active_values.size %}
+                  {% endfor %}
+                  <button class="mobile-toolbar-item mobile-filter-open-js cursor-pointer filter-items{% if active_value > 0 %} active-value{% endif %}">
+                    {%- render 'icons', icon: 'icon-filter' -%}
+                    <span class="mobile-toolbar-item-label"
+                      >Filters{% if active_value > 0 %} ({{ active_value }}){% endif -%}
+                    </span>
+                  </button>
+                </div>
+              {% endif %}
+              <div class="collection-filter-sort">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                {%- assign default_sorted = false -%}
+                {% if sort_by == collection.default_sort_by %}
+                  {%- assign default_sorted = true -%}
+                {% endif %}
+                <label for="SortBy" class="hidden-label">{{ 'collections.sorting.title' | t }}</label>
+                <select name="SortBy" id="SortBy">
+                  <option
+                    value="title-ascending"
+                    {% if sort_by == collection.default_sort_by %}
+                      selected="selected"
+                    {% endif %}
+                  >
+                    {{ 'collections.sorting.title' | t }}
+                  </option>
+                  {% for option in collection.sort_options %}
+                    <option
+                      value="{{ option.value }}"
+                      {% unless default_sorted %}
+                        {%- if option.value == sort_by %}selected="selected"{% endif -%}
+                      {% endunless %}
+                    >
+                      {{ option.name }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="product-facet-meta-bar">
+            <div class="product-bar-item-count">
+              <span class="count">{{ collection.products_count }}</span>
+              <span class="text">Products</span>
+            </div>
+            <div class="product-action-wrapper">
+              <div class="collection-filter-sort">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                {%- assign default_sorted = false -%}
+                {% if sort_by == collection.default_sort_by %}
+                  {%- assign default_sorted = true -%}
+                {% endif %}
+                <label for="SortBy" class="hidden-label">{{ 'collections.sorting.title' | t }}</label>
+                <select name="SortBy" id="SortBy">
+                  <option
+                    value="title-ascending"
+                    {% if sort_by == collection.default_sort_by %}
+                      selected="selected"
+                    {% endif %}
+                  >
+                    {{ 'collections.sorting.title' | t }}
+                  </option>
+                  {% for option in collection.sort_options %}
+                    <option
+                      value="{{ option.value }}"
+                      {% unless default_sorted %}
+                        {%- if option.value == sort_by %}selected="selected"{% endif -%}
+                      {% endunless %}
+                    >
+                      {{ option.name }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+  {% comment %} banner code {% endcomment %}
+    
+   <div class="collection-list list-js" data-id="{{ section.id }}">
+  {% paginate collection.products by section.settings.products_count %}
+    <div
+      class="collection-products-wrapper collection-products-wrapper-js"
+      data-view="{{ section.settings.products_count }}"
+      data-total-pages="{{ paginate.pages }}"
+    >
+      {% assign product_index = paginate.current_offset %}
+      {% for product in collection.products %}
+        {% include 'product-grid-item' %}
+        {% assign product_index = product_index | plus: 1 %}
+
+{%- comment -%} ======== 2-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
+{% assign banner_positions = collection.metafields.custom.banner_2img_position.value %}
+{% assign desktop_banner_link = collection.metafields.custom.banner_2img_link2.value %}
+{% assign mobile_banner_link = collection.metafields.custom.banner_2img_mobile2.value %}
+{% assign banners_link = collection.metafields.custom.banner_2img_link.value %}
+
+{% if banner_positions %}
+  {% for pos in banner_positions %}
+    {% assign pos_int = pos | plus: 0 %}
+    {% if product_index == pos_int %}
+      {% assign banner_index = forloop.index0 %}
+
+      {% assign desktop_banner = desktop_banner_link[banner_index] %}
+      {% assign mobile_banner = mobile_banner_link[banner_index] %}
+      {% assign link = banners_link[banner_index] %}
+
+      {%- comment -%}
+      Video detection — Liquid compatible
+      {%- endcomment -%}
+
+      {% assign is_video_desktop = false %}
+      {% if desktop_banner contains '.mp4' %}
+        {% assign is_video_desktop = true %}
+      {% elsif desktop_banner contains '.webm' %}
+        {% assign is_video_desktop = true %}
+      {% endif %}
+
+      {% assign is_video_mobile = false %}
+      {% if mobile_banner contains '.mp4' %}
+        {% assign is_video_mobile = true %}
+      {% elsif mobile_banner contains '.webm' %}
+        {% assign is_video_mobile = true %}
+      {% endif %}
+
+      <div class="banner banner-2img">
+        <a href="{{ link }}">
+
+          {% if is_video_mobile or is_video_desktop %}
+            <!-- VIDEO OUTPUT -->
+            <video autoplay muted loop playsinline
+              {% if is_video_mobile %}
+                src="{{ mobile_banner }}"
+              {% else %}
+                src="{{ desktop_banner }}"
+              {% endif %}>
+            </video>
+
+          {% else %}
+            <!-- IMAGE OUTPUT -->
+            <picture>
+              <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
+              <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
+            </picture>
+          {% endif %}
+
+        </a>
+      </div>
+
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{%- comment -%} ======== END 2-Image Banner ======== {%- endcomment -%}
+
+{%- comment -%} ======== 3-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
+
+{% assign banner_positions = collection.metafields.custom.banner_3imgs_position.value %}
+{% assign desktop_banner_link = collection.metafields.custom.banner_3img_desktop2.value %}
+{% assign mobile_banner_link = collection.metafields.custom.banner_3img_mobile2.value %}
+{% assign banners_link = collection.metafields.custom.banner_3img_link.value %}
+
+{% if banner_positions %}
+  {% for pos in banner_positions %}
+    {% assign pos_int = pos | plus: 0 %}
+    {% if product_index == pos_int %}
+
+      {% assign banner_index = forloop.index0 %}
+      {% assign desktop_banner = desktop_banner_link[banner_index] %}
+      {% assign mobile_banner = mobile_banner_link[banner_index] %}
+      {% assign link = banners_link[banner_index] %}
+
+      {%- comment -%}
+      Detect if the URL is a video file
+      {%- endcomment -%}
+
+      {% assign is_video_desktop = false %}
+      {% if desktop_banner contains '.mp4' %}
+        {% assign is_video_desktop = true %}
+      {% elsif desktop_banner contains '.webm' %}
+        {% assign is_video_desktop = true %}
+      {% endif %}
+
+      {% assign is_video_mobile = false %}
+      {% if mobile_banner contains '.mp4' %}
+        {% assign is_video_mobile = true %}
+      {% elsif mobile_banner contains '.webm' %}
+        {% assign is_video_mobile = true %}
+      {% endif %}
+
+      <div class="banner banner-3img">
+        <a href="{{ link }}">
+
+          {% if is_video_desktop or is_video_mobile %}
+            <!-- VIDEO VERSION -->
+            <video autoplay muted loop playsinline
+              {% if is_video_mobile %}
+                src="{{ mobile_banner }}"
+              {% else %}
+                src="{{ desktop_banner }}"
+              {% endif %}>
+            </video>
+
+          {% else %}
+            <!-- IMAGE VERSION -->
+            <picture>
+              <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
+              <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
+            </picture>
+          {% endif %}
+
+        </a>
+      </div>
+
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+
+{%- comment -%} ======== 4-Image Banner (Dynamic Position from Metafield) ======== {%- endcomment -%}
+
+{% assign banner_positions = collection.metafields.custom.banner_4imgs_position.value %}
+{% assign desktop_banner_link = collection.metafields.custom.banner_4img_desktop2.value %}
+{% assign mobile_banner_link = collection.metafields.custom.banner_4img_mobile2.value %}
+{% assign banners_link = collection.metafields.custom.banner_4img_link.value %}
+
+{% if banner_positions %}
+  {% for pos in banner_positions %}
+    {% assign pos_int = pos | plus: 0 %}
+    {% if product_index == pos_int %}
+
+      {% assign banner_index = forloop.index0 %}
+      {% assign desktop_banner = desktop_banner_link[banner_index] %}
+      {% assign mobile_banner = mobile_banner_link[banner_index] %}
+      {% assign link = banners_link[banner_index] %}
+
+      {%- comment -%} Detect video or image {%- endcomment -%}
+
+      {% assign is_video_desktop = false %}
+      {% if desktop_banner contains '.mp4' %}
+        {% assign is_video_desktop = true %}
+      {% elsif desktop_banner contains '.webm' %}
+        {% assign is_video_desktop = true %}
+      {% endif %}
+
+      {% assign is_video_mobile = false %}
+      {% if mobile_banner contains '.mp4' %}
+        {% assign is_video_mobile = true %}
+      {% elsif mobile_banner contains '.webm' %}
+        {% assign is_video_mobile = true %}
+      {% endif %}
+
+      <div class="banner banner-4img">
+        <a href="{{ link }}">
+
+          {% if is_video_desktop or is_video_mobile %}
+            <!-- VIDEO VERSION -->
+            <video autoplay muted loop playsinline
+              {% if is_video_mobile %}
+                src="{{ mobile_banner }}"
+              {% else %}
+                src="{{ desktop_banner }}"
+              {% endif %}>
+            </video>
+
+          {% else %}
+            <!-- IMAGE VERSION -->
+            <picture>
+              <source media="(max-width: 768px)" srcset="{{ mobile_banner }}">
+              <img src="{{ desktop_banner }}" alt="Collection Banner {{ banner_index | plus: 1 }}">
+            </picture>
+          {% endif %}
+
+        </a>
+      </div>
+
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{%- comment -%} ======== 4-Image Banner code end (Dynamic Position from Metafield) ======== {%- endcomment -%}
+
+
+{% endfor %}
+</div>
+
+    {% unless paginate.pages == 1 %}
+      <div class="load-more-btn">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/loader.gif?v=1671687588"
+          alt="load more"
+        >
+      </div>
+    {% endunless %}
+  {% endpaginate %}
+</div>
+
+<style>
+ @media (min-width:768px){
+.banner video {
+    height: 430PX !important;
+    width: 100%;
+}
+  .banner.banner-2img 
+{
+    width:48%;
+    margin-left: 20px;
+}
+
+.banner.banner-2img img {
+   HEIGHT: 395PX;
+    WIDTH: 100%;
+}
+
+.banner.banner-3img 
+{
+    width:73%;
+    margin-left: 20px;
+}
+.banner.banner-3img img {
+    HEIGHT: 395PX;
+    WIDTH: 100%;
+}
+
+.banner.banner-4img 
+{
+    width:100%;
+    margin-left: 20px;
+}
+.banner.banner-4img img {
+    HEIGHT: 395PX;
+    WIDTH: 100%;
+}
+.banner.banner-2img,
+.banner.banner-3img,
+.banner.banner-4img{
+    margin-bottom: 30px;
+    display: flex;
+}
+ 
+.banner.banner-4img a img {
+    height: auto !important;
+    max-height: 100% !important;
+}
+.banner.banner-2img a,
+.banner.banner-3img a,
+.banner.banner-4img a{
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+ 
+.banner.banner-2img a *,
+.banner.banner-3img a *,
+.banner.banner-4img a *{
+    width: 100%;
+    height: 100%;
+    max-height: 540px;
+}
+ 
+ 
+.banner.banner-2img a img,
+.banner.banner-3img a img,
+.banner.banner-4img a img{
+    height:100%;
+    max-height:93%;
+    display: block;
+}
+.banner.banner-3img a img{
+  max-height:87% !important;
+}
+.banner  video {
+    width: 100%;
+    object-fit: cover;
+}
+}
+
+@media(max-width:768px){
+.banner video {
+  max-height: 540px;
+  width: 100%;
+}
+.banner.banner-3img {
+    padding-left: 10px;
+    padding-bottom: 3px;
+}
+
+ .banner.banner-2img 
+{
+    padding-left: 10px;
+    padding-bottom: 3px;
+}
+.banner.banner-4img 
+{
+    padding-left: 10px;
+    padding-bottom: 3px;
+}
+}
+
+</style>
+     {% comment %} banner code end {% endcomment %}
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+  {% if settings.quick_shop_enable %}
+    {% for product in collection.products %}
+      {% if product.available %}
+        {% include 'quick-shop-modal' %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</div>
+<div class="seo-copy">
+  {{ collection.description }}
+</div>
+
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Products to show",
+      "min": 3,
+      "max": 50,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Contact button title"
+    },
+    {
+      "type": "text",
+      "id": "email_text",
+      "label": "Enter text for email button for desktop"
+    },
+    {
+      "type": "text",
+      "id": "email_text_mobile",
+      "label": "Enter text for email button for mobile"
+    },
+    {
+      "type": "text",
+      "id": "number_text",
+      "label": "Enter text for number button for desktop"
+    },
+    {
+      "type": "text",
+      "id": "number_text_mobile",
+      "label": "Enter text for number button for mobile"
+    },
+    {
+      "type": "text",
+      "id": "Whatsapp_text",
+      "label": "Enter text for whatsapp button for desktop"
+    },
+    {
+      "type": "text",
+      "id": "Whatsapp_text_mobile",
+      "label": "Enter text for whatsapp button for mobile"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,30 @@
+<!---------- filter-drawer-button ---------->
+<div class="sort-by-popover">
+  <div class="close-icon mobile-sort-close-js">
+    {%- render 'icons', icon: 'icon-down' -%}
+  </div>
+  <form class="sort-form-js">
+    <ul class="popover-wrapper">
+
+      {% for option in collection.sort_options %}
+        <li data-value="{{ option.value }}" class="{% if option.value == sort_by %}active{% endif %}">
+          <label>
+            <input
+              type="radio"
+              name="sort_by"
+              value="{{ option.value | escape }}"
+              {% if option.value == sort_by %}
+              checked="true"
+              {% endif %}>
+            {{ option.name | escape }}
+          </label>
+        </li>
+      {% endfor %}
+    </ul>
+    <noscript>
+      <button type="submit">
+        sort
+      </button>
+    </noscript>
+  </form>
+</div>

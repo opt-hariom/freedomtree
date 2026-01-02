@@ -1,0 +1,60 @@
+<div class="collection-template-new">
+    <div class="four-sections-wrapper">
+      
+   {% for block in section.blocks %}
+    {% if block.type == 'four-sections' %}
+      
+    <div class="four-sections-items">
+      <a href="{{ block.settings.four-sections-url }}">
+      <div class="four-sections-image">
+        <img src="{{ block.settings.four-sections-image |img_url:"master" }}">
+      </div>
+       <div class="four-sections-title">
+          <h1>{{ block.settings.four-sections-title }}</h1>
+      </div>
+           </a>
+      </div>
+     
+    {% endif %}
+   {% endfor %}
+
+    </div> 
+    </div>
+
+
+{% schema %}
+  {
+    "name": "four col images settings",
+    "settings": [
+    ],
+   "blocks": [
+      {
+        "type": "four-sections",
+        "name": "four sections",
+        "settings": [
+       {
+        "type": "image_picker",
+        "id": "four-sections-image",
+        "label": "image"
+        },
+       {
+        "type": "text",
+        "id": "four-sections-title",
+        "label": "title",
+        "default":"sections title"
+        },
+       {
+        "type": "url",
+        "id": "four-sections-url",
+        "label": "url"
+        }
+   ]
+}
+   ],
+    "presets": [{
+      "name": "four-sections",
+      "category": "four-sections"
+    }]
+
+  }
+{% endschema %}

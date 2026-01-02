@@ -1,0 +1,247 @@
+
+{% style %}
+.images-blocks--{{section.id}} .section-title-main .title {
+    font-size: {{ section.settings.main_title_size }}px;
+}
+{% for block in section.blocks %}
+    .images-blocks--{{section.id}} .inner-block--{{ block.id }} .block-title .title a{
+      font-size: {{ block.settings.title_size | times: 0.5 }}px;
+    }
+    @media only screen and (min-width: 769px) {
+      .images-blocks--{{section.id}} .inner-block--{{ block.id }} .block-title .title a {
+        font-size: {{ block.settings.title_size | times: 0.5 }}px;
+      }
+    }
+    .images-blocks--{{section.id}} .inner-block--{{ block.id }} .subtitle {
+      font-size: {{ block.settings.Sub_text_size | times: 0.5 }}px;
+    }
+    @media only screen and (min-width: 769px) {
+      .images-blocks--{{section.id}} .inner-block--{{ block.id }} .subtitle {
+        font-size: {{ block.settings.Sub_text_size }}px;
+      }
+    }
+    .images-blocks--{{section.id}} .inner-block--{{ block.id }} .block-title .title a,
+    .images-blocks--{{section.id}} .inner-block--{{ block.id }} .subtitle
+    {
+      color: {{ block.settings.font-color }};
+    }
+    .images-blocks--{{section.id}} .inner-block--{{ block.id }} .btn-wrapper .btn-link {
+      color: {{ block.settings.btn-text-color }};
+    }
+    
+    {% if block.settings.color_accent and block.settings.color_accent != 'rgba(0,0,0,0)' %}
+    .images-blocks--{{section.id}} .inner-block--{{ block.id }} .btn {
+        background: {{ block.settings.color_accent }} !important;
+        border-color: {{ block.settings.color_accent }} !important;
+
+        {%- assign accent_brightness = block.settings.color_accent | color_extract: 'lightness' -%}
+
+        {% if accent_brightness > 40 %}
+          color: #000 !important;
+        {% endif %}
+      }
+    {% endif %}
+{% endfor %}
+{% endstyle %}
+
+<div class="images-blocks-wrapper images-blocks--{{section.id}}">
+    <div class="page-width">
+        <div class="section-header">
+          {% unless section.settings.main_title == blank %}
+            <h2 class="section-header__title">{{ section.settings.main_title }}</h2>
+          {% endunless %}
+        </div>
+        <div class="block-inner-wrapper select-block--{{ section.settings.image_number}}">
+          {% for block in section.blocks %}
+            <div class="inner-content-wrapper inner-block--{{ block.id }}">
+              <div class="image-wrapper">
+                {% if block.settings.image != blank %}
+                  {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+
+                  <img class="image-fit hero__image hero__image--{{ block.id }} lazyload"
+                    src=""
+                    data-src="{{ img_url }}"
+                    data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                    data-sizes="auto"
+                    data-parent-fit="cover"
+                    alt="{{ block.settings.image.alt | escape }}">
+                  <noscript>
+                    <img class="image-fit hero__image hero__image--{{ block.id }}"
+                      src="{{ block.settings.image | img_url: '1400x' }}"
+                      alt="{{ block.settings.image.alt | escape }}">
+                  </noscript>
+                  {% else %}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </div>
+              <div class="content-wrapper content_alignment--{{ block.settings.content_alignment}}">
+                {% unless block.settings.title == blank %}
+                  <div class="block-title">
+                    <h2 class="title">
+                      <a href="{{ block.settings.title_link}}">{{ block.settings.title}}</a>
+                    </h2>
+                  </div>
+                {% endunless %}
+                {% unless block.settings.subheading == blank %}
+                  <div class="subtitle">
+                      {{ block.settings.subheading }}
+                  </div>
+                {% endunless %}
+                {% unless block.settings.btn_text == blank %}
+                  <div class="btn-wrapper">
+                    <a href="{{ block.settings.btn_link }}" class="btn btn-link">
+                          {{ block.settings.btn_text }}
+                    </a>
+                  </div>
+                {% endunless %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% schema %}
+  {
+    "name": "images blocks",
+    "class": "images-blocks-section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Main Title"
+      },
+      {
+        "type": "text",
+        "id": "main_title",
+        "label": "Title"
+      },
+      {
+        "type": "range",
+        "id": "main_title_size",
+        "label": "Title size",
+        "default": 80,
+        "min": 20,
+        "max": 100,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Images block section"
+      },
+      {
+        "type": "select",
+        "id": "image_number",
+        "label": "Select number for fix image in one line",
+        "options": [
+          {
+            "label": "Two",
+            "value": "two"
+          },
+          {
+            "label": "Three",
+            "value": "three"
+          },
+          {
+            "label": "Four",
+            "value": "four"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "image",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Content of block "
+          },
+          {
+            "type": "color",
+            "id": "font-color",
+            "label": "Font color",
+            "default": "rgba(0,0,0,0)"
+          },
+          {
+            "type": "textarea",
+            "id": "title",
+            "label": "Heading"
+          },
+          {
+            "type": "url",
+            "id": "title_link",
+            "label": "Title link"
+          },
+          {
+            "type": "range",
+            "id": "title_size",
+            "label": "Heading text size",
+            "default": 17,
+            "min": 10,
+            "max": 100,
+            "unit": "px"
+          },
+          {
+            "type": "text",
+            "id": "subheading",
+            "label": "Text"
+          },
+          {
+            "type": "range",
+            "id": "Sub_text_size",
+            "label": "Sub text size",
+            "default": 15,
+            "min": 10,
+            "max": 50,
+            "unit": "px"
+          },
+          {
+            "type": "url",
+            "id": "btn_link",
+            "label": "Button link"
+          },
+          {
+            "type": "text",
+            "id": "btn_text",
+            "label": "Button text"
+          },
+          {
+            "type": "color",
+            "id": "color_accent",
+            "label": "Buttons"
+          },
+          {
+            "type": "color",
+            "id": "btn-text-color",
+            "label": "Button text color"
+          },
+          {
+            "type": "select",
+            "id": "content_alignment",
+            "label": "Content alignment",
+            "default": "center",
+            "options": [
+              {
+                "label": "Left",
+                "value": "left"
+              },
+              {
+                "label": "Center",
+                "value": "center"
+              },
+              {
+                "label": "Right",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "presets": [{
+      "name": "images blocks",
+      "category": "Image"
+    }]
+  }
+{% endschema %}

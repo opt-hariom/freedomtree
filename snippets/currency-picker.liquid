@@ -1,0 +1,45 @@
+{% if settings.enable_currencies %}
+  <span
+    class="currency-picker__wrapper {{ currency_class }}">
+    <label for="CurrencyPicker-{{ picker_id }}" class="visually-hidden">Pick a currency</label>
+    <select class="currency-input" id="CurrencyPicker-{{ picker_id }}" name="currencies">
+    {%- assign country = ' ,INDIA,USA,Europe,UK,Hong Kong, Japan,Singapore,Australia ,New Zealand,Canada,UAE,South Korea,Sweden,Poland,Denmark,Qatar' | split: ',' -%}
+    {%- assign codes = 'INR,USD,EUR,GBP,HKD,JPY,SGD,AUD,NZD,CAD,AED,KRW,SEK,PLN,DKK,QAR' | split: ',' -%}
+    {%- assign supported_codes = settings.supported_currencies | split: ' ' -%}
+    {% for code in supported_codes %}
+      {% if code != shop.currency and codes contains code %}
+            <option value="{{ code }}">{{ country[forloop.index] }} - {{ code }}</option>
+
+      {% endif %}
+     
+      {% if  code == shop.currency %}
+          <option value="{{ shop.currency }}" selected="selected">{{ country[forloop.index] }} - {{ code }}</option>
+
+            {% endif %}
+
+    {% endfor %}
+      
+     
+    </select>
+  </span>
+{% endif %}
+
+<!-- 
+{% if settings.enable_currencies %}
+  <span
+    class="currency-picker__wrapper {{ currency_class }}">
+    <label for="CurrencyPicker-{{ picker_id }}" class="visually-hidden">Pick a currency</label>
+    <select class="currency-input" id="CurrencyPicker-{{ picker_id }}" name="currencies">
+    {%- assign country = 'USA,Europe,UK,Japan,Singapore,' | split: ',' -%}
+    {%- assign codes = 'USD,EUR,GBP,HKD,JPY,SGD,AUD,NZD,CAD,AED,KRW,SEK,PLN,DKK,QAR,INR' | split: ',' -%}
+    {%- assign supported_codes = settings.supported_currencies | split: ' ' -%}
+    <option value="{{ shop.currency }}" selected="selected">{{ shop.currency }}</option>
+    {% for code in supported_codes %}
+      {% if code != shop.currency and codes contains code %}
+      <option value="{{ code }}">{{ code }}</option>
+      {% endif %}
+    {% endfor %}
+    </select>
+  </span>
+{% endif %} -->
+

@@ -1,0 +1,673 @@
+{{ 'slick_slider.css' | asset_url | stylesheet_tag }}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script> 
+<script src="{{ 'slick_slider.js' | asset_url }}" defer="defer"></script>
+
+
+
+{%- assign per_row = section.settings.per_row -%}
+{%- assign paginate_by = per_row | times: section.settings.rows_per_page -%}
+
+{% paginate collection.products by paginate_by %}
+
+
+
+<div
+  id="CollectionSection"
+  data-section-id="{{ section.id }}"
+  data-section-type="collection-template">
+  
+
+  <div class="collection-template-new">
+    
+    <div class="four-sections-wrapper">
+      
+   {% for block in section.blocks %}
+    {% if block.type == 'four-sections' %}
+      
+    <div class="four-sections-items">
+      <a href="{{ block.settings.four-sections-url }}">
+      <div class="four-sections-image">
+        <img src="{{ block.settings.four-sections-image |img_url:"master" }}">
+      </div>
+       <div class="four-sections-title">
+          <h1>{{ block.settings.four-sections-title }}</h1>
+      </div>
+           </a>
+      </div>
+     
+    {% endif %}
+   {% endfor %}
+
+      
+    </div>
+   
+   <div class="banner-sections-wrapper">
+   {% for block in section.blocks %}
+    {% if block.type == 'banner-sections' %}
+      
+    <div class="banner-sections-items">
+      <div class="banner-sections-title-top">
+        <h1> {{ block.settings.banner-sections-title-top }} </h1> 
+        
+      </div>
+       <div class="banner-sections-description">
+         <p>{{ block.settings.banner-sections-des-top }}</p>
+      </div>
+      <div class="banner-sections-title">
+       <a href="javascript:avoid();" id="redmore">  <p id="redmoret">{{ block.settings.banner-sections-readmore-top }}</p> </a>
+      </div>
+      </div>
+     
+
+       
+    {% endif %}
+   {% endfor %}
+    </div>
+{% if collection.metafields.custom.show_help_div  %} 
+      {% if section.settings.c_help_text_title !=blank %}
+ <div class="collection_help_wrapper"> 
+  <p class="collection_help_h1">{{ section.settings.c_help_text_title }}</p>
+  <div class="collection_help_wrapper_inner">
+   <div class="collection_help_btn"><a href="{{- section.settings.c_help_url -}}">
+    <div class="desktop_ch">
+    <span id="icons_btn"><i class="fa fa-envelope-o" aria-hidden="true"></i></span><span id="text_btn">{{ section.settings.c_help_text }}</span>
+    </div>
+    <div class="mobile_ch">
+    <span id="text_btn">Email >></span>
+    </div>
+    </a> 
+    </div>
+   <div class="collection_help_btn"><a href="{{- section.settings.c_help_url_1 -}}">
+    <div class="desktop_ch">
+    <span id="icons_btn"><i class="fa fa-phone" aria-hidden="true"></i></span><span id="text_btn">{{ section.settings.c_help_text_1 }}</span>
+    </div>
+    <div class="mobile_ch">
+    <span id="text_btn">Call >></span>
+    </div>
+    </a>
+    </div>
+   <div class="collection_help_btn"><a href="{{ section.settings.c_help_url_2 }}">
+    <div class="desktop_ch">
+    <span id="icons_btn"><i class="fa fa-whatsapp" aria-hidden="true"></i></span><span id="text_btn">{{ section.settings.c_help_text_2 }}</span>
+    </div>
+    <div class="mobile_ch">
+    <span id="text_btn">Chat >></span>
+    </div>
+    </a>
+    </div>
+  </div>
+  </div>
+  {% endif %}
+{% endif %}
+
+     <div class="banner-sections-wrapper" id="f3-banner">
+   {% for block in section.blocks %}
+    {% if block.type == 'banner-sections' %}
+     {% if block.settings.banner-sections-image !=blank %} 
+    <div class="banner-sections-items">
+      <div class="banner-sections-items-image">
+       <div class="banner-sections-items-image-title">
+        <h1>{{ block.settings.banner-sections-title }}</h1> 
+      </div>
+      </div>
+      {% if block.settings.banner-sections-image !=blank %}
+      <div class="banner-sections-items-image-s">
+       <a href="{{ block.settings.banner-sections-url }}">  <img class="desktop" src="{{ block.settings.banner-sections-image |img_url:"master" }}"/> </a>
+        {% if block.settings.banner-sections-image-m !=blank %}
+       <a href="{{ block.settings.banner-sections-url }}">  <img class="mobile" src="{{ block.settings.banner-sections-image-m |img_url:"master" }}"/> </a>
+        {% endif %}
+      </div>
+      {% endif %}
+
+    </div>
+    {% endif %}   
+    {% endif %}
+   {% endfor %}
+    </div>
+  
+  
+     {% if section.settings.shopby-sections-title != blank %}
+   <div class="shopby-sections-wrapper">
+  {% if section.settings.shopby-sections-title !=blank %}
+   <div class="shopby-sections-title">
+      <h1>{{ section.settings.shopby-sections-title }}</h1>
+  </div>
+    {% endif %}
+   <div class="slick-slider-shopby slider-0"> 
+   {% for block in section.blocks %}
+    {% if block.type == 'shopby-sections' %}
+
+      
+    <div class="shopby-sections-items">
+      <a href="{{ block.settings.sshopby-sections-col.url }}">
+      <div class="shopby-sections-image">
+
+        
+<div class="circle">
+  <div class="circle__inner">
+    <div class="circle__wrapper">
+      <div class="circle__content" style="background:{{ block.settings.background }};">  
+        
+        <p style="color:{{ block.settings.text_cl }}">{% if block.settings.collection-title-short == blank %} {{ block.settings.sshopby-sections-col.title|capitalize }} {% else %} {{ block.settings.collection-title-short }} {% endif %}</p>
+        </div>
+    </div>
+  </div>
+</div>
+      </div>
+        {% if block.settings.sshopby-sections-title !=blank %}
+       <div class="shopby-sections-items-title">
+       <p>{{ block.settings.sshopby-sections-title }}</p>
+      </div>
+        {% endif %}
+        </a>
+      </div>
+    
+    {% endif %}
+   {% endfor %}
+
+    </div>
+    </div>
+      {% endif %}
+  
+  {% if section.settings.furniture-sections-title != blank %}
+    <div class="furniture-sections-wrapper">
+   <div class="furniture-sections-title">
+      <h1>{{ section.settings.furniture-sections-title }}</h1>
+  </div>
+   <div class="slick-slider-furniture slider-1"> 
+   {% for block in section.blocks %}
+    {% if block.type == 'furniture-sections' %}
+
+
+    <div class="furniture-sections-items">
+            <a href="{{ block.settings.furniture-sections-url }}">
+      <div class="furniture-sections-image">
+        <img src="{{ block.settings.furniture-sections-image |img_url:"master" }}">
+      </div>
+      </a>
+      </div>
+     
+    {% endif %}
+   {% endfor %}
+
+    </div>
+    </div>
+  {% endif %}
+  
+  {% if collection.metafields.custom.show_filter %}
+  <div class="filter-sections-wrapper">
+  
+  {% if collection.all_tags.size > 0 %}
+ <div class="filter-sections-wrapper">
+    {% if section.settings.slick-slider-title-filter !=blank %}
+   <div class="slick-slider-filter-title">
+      <h1>{{ section.settings.slick-slider-title-filter }}</h1>
+  </div>
+      {% endif %}
+   <div class="slick-slider-filter slider-2"> 
+    {% for tag in collection.all_tags %}
+        {%- assign tag_name = tag | strip -%}
+                    {%- assign tag_text = tag_name -%}
+            
+    {% if tag contains "SIZ_"  %}
+   <div class="filter-sections-items">
+      {% if current_tags contains tag %}
+        <div class="tag-filters__item active">
+       <div class="tag tag--remove">
+         {{ tag.link }}
+       {{ tag_text | split: "_" | last | link_to_remove_tag: tag_name | replace: 'title=', 'class="filter-sections-items-title" title=' | replace: 'view=ajax', '' }}
+
+        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"></path></svg>
+      </div>
+          
+     
+     </div>
+      {% else %}
+       <div class="tag-filters__item">
+       {{ tag_text | split: "_" | last | link_to_add_tag: tag_name | replace: 'title=', 'class="filter-sections-items-title" title=' | replace: 'view=ajax', '' }}
+     </div>
+    {% endif %}
+      </div>
+      {% endif %}
+    {% endfor %}
+   </div>
+  </div>
+
+{% endif %}
+    
+ </div>
+{% endif %}
+                
+
+
+
+  <div class="collection-filter">
+    {%- assign current_filter_size = current_tags | size -%}
+    <div class="collection-filter__item collection-filter__item--drawer">
+      <button
+        type="button"
+        class="js-drawer-open-collection-filters btn btn--tertiary{% unless current_filter_size == 0 %} btn--tertiary-active{% endunless %}"
+        aria-controls="FilterDrawer">
+        {% include 'icon-filter' %}
+        {{ 'collections.filters.title_tags' | t }}
+        {% if current_filter_size > 0 %}
+          ({{ current_filter_size }})
+        {% endif %}
+      </button>
+    </div>
+
+    <div class="collection-filter__item collection-filter__item--count">
+      {{ 'collections.general.items_with_count' | t: count: collection.products_count }}
+    </div>
+
+    <div class="collection-filter__item collection-filter__item--sort">
+      <div class="collection-filter__sort-container">
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- assign default_sorted = false -%}
+        {% if sort_by == collection.default_sort_by %}
+          {%- assign default_sorted = true -%}
+        {% endif %}
+        <label for="SortBy" class="hidden-label">{{ 'collections.sorting.title' | t }}</label>
+        <select name="SortBy" id="SortBy">
+          <option value="title-ascending"{% if sort_by == collection.default_sort_by %} selected="selected"{% endif %}>{{ 'collections.sorting.title' | t }}</option>
+          {% for option in collection.sort_options %}
+            <option value="{{ option.value }}" {% unless default_sorted %}{% if option.value == sort_by %}selected="selected"{% endif %}{% endunless %}>{{ option.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+<!-- Add best Seller collections here   -->
+ 
+  <div class="grid grid--uniform grid--collection">
+    {%- assign grid_item_width = 'small--one-half medium-up--one-third' -%}
+
+    {% case per_row %}
+    {% when 2 %}
+      {%- assign grid_item_width = 'medium-up--one-half' -%}
+    {% when 3 %}
+      {%- assign grid_item_width = 'small--one-half medium-up--one-third' -%}
+    {% when 4 %}
+      {%- assign grid_item_width = 'small--one-half medium-up--one-quarter' -%}
+    {% when 5 %}
+      {%- assign grid_item_width = 'small--one-half medium-up--one-fifth' -%}
+    {% endcase %}
+
+    {% for product in collection.products %}
+      {% include 'product-grid-item' %}
+    {% else %}
+      <div class="grid__item">
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      </div>
+    {% endfor %}
+
+  </div>
+
+  {% if section.settings.subcollection_style == 'below' %}
+    {% include 'subcollections', per_row: section.settings.subcollections_per_row %}
+  {% endif %}
+
+  {% if paginate.pages > 1 %}
+    {% include 'pagination' %}
+  {% endif %}
+
+  {% if settings.quick_shop_enable %}
+    {% for product in collection.products %}
+      {% if product.available %}
+        {% include 'quick-shop-modal' %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% endpaginate %}
+
+  <div class="seo-copy">
+{{ collection.description }}
+  </div>
+{% schema %}
+  {
+    "name": "Collection pages",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Subcollections"
+      },
+      {
+        "type": "paragraph",
+        "content": "Links to collections from your menu will appear here. [Learn more](https://archetypethemes.co/blogs/impulse/how-do-i-create-subcollections)"
+      },
+      {
+        "type": "select",
+        "id": "subcollection_style",
+        "label": "Subcollection style",
+        "default": "above",
+        "options": [
+          {
+            "value": "above",
+            "label": "Above products"
+          },
+          {
+            "value": "below",
+            "label": "Below products"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "subcollections_per_row",
+        "label": "Subcollections per row",
+        "default": 5,
+        "min": 2,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Products"
+      },
+      {
+        "type": "range",
+        "id": "per_row",
+        "label": "Products per row",
+        "default": 4,
+        "min": 2,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "type": "range",
+        "id": "rows_per_page",
+        "label": "Rows per page",
+        "default": 7,
+        "min": 3,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Circle sections title"
+      },
+        {
+        "type": "text",
+        "id": "shopby-sections-title",
+        "label": "title"
+        },
+      {
+        "type": "header",
+        "content": "InfoTips title"
+      },
+        {
+        "type": "text",
+        "id": "furniture-sections-title",
+        "label": "title"
+        },
+       {
+        "type": "header",
+        "content": "Sizing tags title"
+      },
+        {
+        "type": "text",
+        "id": "slick-slider-title-filter",
+        "label": "title"
+        },
+      {
+        "type": "text",
+        "id": "c_help_text_title",
+        "label": "collection help title",
+        "default": "Let our experts help you find what you are looking for:"
+      },
+      {
+        "type": "text",
+        "id": "c_help_text",
+        "label": "collection help text",
+        "default": "EMAIL US >>"
+      },
+      {
+        "type": "text",
+        "id": "c_help_url",
+        "label": "collection help url"
+      },
+      {
+        "type": "text",
+        "id": "c_help_text_1",
+        "label": "collection help text",
+        "default": "CALL US >>"
+      },
+      {
+        "type": "text",
+        "id": "c_help_url_1",
+        "label": "collection help url"
+      },
+      {
+        "type": "text",
+        "id": "c_help_text_2",
+        "label": "collection help text",
+        "default": "WHATSUP US >>"
+      },
+      {
+        "type": "text",
+        "id": "c_help_url_2",
+        "label": "collection help url"
+      }
+    ],
+   "blocks": [
+      {
+        "type": "four-sections",
+        "name": "P4_Section",
+        "settings": [
+       {
+        "type": "image_picker",
+        "id": "four-sections-image",
+        "label": "image"
+        },
+       {
+        "type": "text",
+        "id": "four-sections-title",
+        "label": "title",
+        "default":"sections title"
+        },
+       {
+        "type": "url",
+        "id": "four-sections-url",
+        "label": "url"
+        }
+   ]
+},
+ {
+        "type": "banner-sections",
+        "name": "Narrow Banner",
+        "settings": [
+        {
+        "type": "text",
+        "id": "banner-sections-title-top",
+        "label": "title",
+        "default":"sections title"
+        },
+        {
+        "type": "text",
+        "id": "banner-sections-des-top",
+        "label": "desciption",
+        "default":"sections description"
+        },
+        {
+        "type": "text",
+        "id": "banner-sections-readmore-top",
+        "label": "readmore",
+        "default":"sections readmore"
+        },
+       {
+        "type": "url",
+        "id": "banner-sections-url-top",
+        "label": "url"
+        },
+       {
+        "type": "image_picker",
+        "id": "banner-sections-image",
+        "label": "image"
+        },
+       {
+        "type": "image_picker",
+        "id": "banner-sections-image-m",
+        "label": "image mobile"
+        },
+       {
+        "type": "text",
+        "id": "banner-sections-title",
+        "label": "title",
+        "default":"sections title"
+        },
+       {
+        "type": "url",
+        "id": "banner-sections-url",
+        "label": "url"
+        }
+   ]
+},
+ {
+        "type": "shopby-sections",
+        "name": "Circles",
+        "settings": [
+       {
+        "type": "collection",
+        "id": "sshopby-sections-col",
+        "label": "collection"
+        },
+       {
+        "type": "text",
+        "id": "collection-title-short",
+        "label": "collection short title"
+        },
+         {
+          "type": "color_background",
+          "id": "background",
+          "label": "Background",
+          "default": "linear-gradient(#D9C7C7, #FFEBD8)"
+        },
+         {
+          "type": "color",
+          "id": "text_cl",
+          "label": "text color",
+          "default": "#4b0000"
+        },
+       {
+        "type": "text",
+        "id": "sshopby-sections-title",
+        "label": "title"
+        },
+       {
+        "type": "url",
+        "id": "sshopby-sections-title-url",
+        "label": "url"
+        }
+   ]
+},
+ {
+        "type": "furniture-sections",
+        "name": "InfoTips",
+        "settings": [
+       {
+        "type": "image_picker",
+        "id": "furniture-sections-image",
+        "label": "image"
+        },
+       {
+        "type": "url",
+        "id": "furniture-sections-url",
+        "label": "url"
+        }
+   ]
+},
+ {
+        "type": "filter-sections",
+        "name": "Sizing Tags",
+        "settings": [
+        {
+        "type": "text",
+        "id": "filter-sections-title",
+        "label": "title",
+        "default":"sections title"
+        },
+       {
+        "type": "url",
+        "id": "filter-sections-url",
+        "label": "url"
+        }
+   ]
+}
+]
+  }
+{% endschema %}
+
+
+<script>
+
+  $("#redmore").click(function(){
+  
+    if ($("#redmore").hasClass("redless")){
+       
+       $("#redmore").removeClass("redless");
+        $(".banner-sections-description").removeClass("show-all");
+         $("#redmoret").text("Read More >>");
+    }else{
+        $("#redmore").addClass("redless");
+        $(".banner-sections-description").addClass("show-all");
+        $("#redmoret").text("Read Less >>");
+    }
+    
+});
+  
+  
+  
+</script>
+    <style>
+      #f3-banner {
+    margin-bottom: 41px;
+}
+
+  .collection_help_wrapper_inner {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.collection_help_btn {
+    width: 100%;
+    background: black;
+    text-align: center;
+   padding: 7px 0 7px 0;
+}
+
+.collection_help_btn a {
+    width: 100%;
+    color: #fff;
+    font-size: 13px;
+}
+.collection_help_wrapper {
+    margin-bottom: 41px;
+    clear: both;
+}
+
+.collection_help_btn a span {margin: 2px;}
+.mobile_ch{
+    display:none;
+  }
+@media only screen and (max-width: 768px) {
+.mobile_ch{
+    display:block;
+  }
+  .desktop_ch{
+    display:none;
+  }
+.collection_help_wrapper_inner {
+    gap:7px !important;
+}
+  .collection_help_btn {
+   padding: 4px 0 4px 0;
+}
+}  
+</style>

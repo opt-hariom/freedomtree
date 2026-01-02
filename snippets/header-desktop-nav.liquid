@@ -1,0 +1,123 @@
+<ul class="site-nav site-navigation small--hide">
+        {%- for link in section.settings.toolbar_menu_buttom.links -%}
+      
+          {%- comment -%}Check Mega menu{%- endcomment -%}
+            {%- assign is_mega_menu = false -%}
+            {%- assign block_data = blank -%}
+            {%- for block in section.blocks -%}
+              {% if block.type == 'megamenu' %}
+                {%- assign b_link = block.settings.title | handleize  -%}
+                {%- if b_link == link.handle -%}
+                {%- assign is_mega_menu = true -%}
+                {%- assign block_data = block.settings -%}
+                {% endif %}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- comment -%}Check Mega menu{%- endcomment -%}
+      
+          <li class="site-nav__item site-nav__expanded-item site-nav--has-dropdown site-nav--is-megamenu" aria-haspopup="true">
+            {% assign link_title = link.title | split: "<>" %}
+            <a {% if link.url != '#' %}href="{{ link.url }}"{%- endif -%} class="site-nav__link site-nav__link--underline site-nav__link--has-dropdown" {%- if link_title[1] -%}style="background-color: #{{ link_title[1] }};"{%- endif -%}>
+              {{ link_title[0] }}
+
+              {% if show_menu_png %}
+                {% if link.title contains section.settings.menu_link_title %}
+                  <div class="menu-png-wrapper">
+                    {% render 'srcset',
+                      src_name: section.settings.menu_png,
+                      src_alt: section.settings.menu_png,
+                      src_class: 'menu-png' %}
+                  </div>
+                {% endif %}
+              {% endif %}
+            </a>
+
+            {% if link.links != blank %}
+                <div class="dropdown-wrap">
+                  <div class="page-width">
+                    <div class="menu-col">
+                      <ul class="second-item second-item-js">
+                        {%- for child_link in link.links -%}
+                          <li class="menu-link second-menu-link {% if child_link.links != blank %} has-third{% else %} has-no-third{% endif %}" data-id="{{ child_link.title | handle }}" style="{% if child_link.title contains '<Space>' %}margin-bottom:20px;{% endif %}">
+                            <div class="toggle-button">
+                              <a {% if child_link.url != '#' %}href="{{ child_link.url }}"{% endif %} {% if child_link.active %}aria-current="page"{% endif %} class="links">
+                                <span>{{ child_link.title | replace:'<Space>','' }} {% if child_link.links != blank %}>>{% endif %}</span>
+                              </a>
+                            </div>
+                            {% if child_link.links.size > 0 %}
+                              <div class="third-item third-item-js">
+                                <div class="third-item-title">{{ child_link.title | replace:'<Space>','' }}</div>
+                                <ul>
+                                  {% for grandchild_link in child_link.links %}
+                                    <li class="menu-link third-menu-link" data-id="{{ grandchild_link.title | handle }}">
+                                      <a href="{{ grandchild_link.url }}" class="links">
+                                        <span>{{ grandchild_link.title }}</span>
+                                      </a>
+                                    </li>
+                                  {% endfor %}
+                                </ul>
+                              </div>
+                            {% endif %}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                      <div class="image-col-first {% if block_data == blank %} hide{% endif  %}">
+                      {% if block_data.first_menu_img  %}
+                        <div class="nav-img-wrap">                     
+                          <a href="{{ block_data.first_image_link }}">
+                            <div class="image-box-wrap">
+                              <img src="{{ block_data.first_menu_img | img_url: 'large' }}" alt="{{ block_data.first_menu_img.alt }}">
+                            </div>
+                            <p>{{ block_data.first_image_title }}</p>
+                          </a>
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="image-col-second {% if block_data == blank %} hide{% endif  %}">
+                      <div class="nav-img-wrap">
+                        {%- for child_link in link.links -%}
+                          <div class="item nav-item-{{child_link.title | handle}} {% if forloop.first %} active{% endif %}">
+                            {%- if child_link.links.size > 0 -%}
+                                {%- for grandchild_link in child_link.links -%}
+                                  {%- if grandchild_link.object.metafields.custom.mega_menu_image -%}
+                                    <a href="{{ grandchild_link.url }}" class="img-item {% if forloop.first %} active{% endif %}" data-img-id="{{ grandchild_link.title | handle }}">
+                                      <div class="image-box-wrap">
+                                        <img src="{{ grandchild_link.object.metafields.custom.mega_menu_image | img_url: 'master' }}">
+                                      </div>
+                                      <p>{{ grandchild_link.title }}</p>
+                                    </a>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              {%- else -%}
+                                {%- if child_link.object.metafields.custom.mega_menu_image -%}
+                                    <a href="{{ child_link.url }}" data-img-id="{{ child_link.id }}">
+                                      <div class="image-box-wrap">
+                                        <img src="{{ child_link.object.metafields.custom.mega_menu_image | img_url: 'master' }}">
+                                      </div>
+                                      <p>{{ child_link.title | replace:'<Space>','' }}</p>
+                                    </a>
+                                  {%- endif -%}
+                            {%- endif -%} 
+                          </div>
+                        {%- endfor -%}
+                      </div>
+      
+                      <div class="nav-img-wrap">
+                        {% if block_data.second_menu_img  %}
+                          <a href="{{ block_data.second_image_link }}">
+                            <div class="image-box-wrap">
+                              <img src="{{ block_data.second_menu_img | img_url: 'large' }}" alt="{{ block_data.second_menu_img.alt }}">
+                            </div>
+                            <p>{{ block_data.second_image_title }}</p>
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                </div>
+            {% endif %}
+          </li>
+
+        {%- endfor -%} 
+      </ul>
+      

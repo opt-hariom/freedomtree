@@ -1,0 +1,236 @@
+<script>
+  var ddexitpop = (function ($) {
+
+    var defaults = {
+      delayregister: 0,
+      delayshow: 200,
+      hideaftershow: true,
+      displayfreq: 'always',
+      persistcookie: 'ddexitpop_shown',
+      fxclass: 'default',
+      mobileshowafter: 3000,
+      onddexitpop: function () {
+      }
+    }
+
+    var isTouch = (('ontouchstart' in window) || (navigator.msMaxTouchPoints > 0));
+    var crossdeviceclickevt = isTouch ? 'touchstart' : 'click'
+
+    function getCookie(Name) {
+      var re = new RegExp(Name + "=[^;]+", "i"); //construct RE to search for target name/value pair
+      if (document.cookie.match(re)) //if cookie found
+        return document.cookie.match(re)[0].split("=")[1] //return its value
+      return null
+    }
+
+    function setCookie(name, value, duration) {
+      var expirestr = '', expiredate = new Date()
+      if (typeof duration != "undefined") { //if set persistent cookie
+        var offsetmin = parseInt(duration) * (/hr/i.test(duration) ? 60 : /day/i.test(duration) ? 60 * 24 : 1)
+        expiredate.setMinutes(expiredate.getMinutes() + offsetmin)
+        expirestr = "; expires=" + expiredate.toUTCString()
+      }
+      document.cookie = name + "=" + value + "; path=/" + expirestr
+    }
+
+
+    var ddexitpop = {
+
+      wrappermarkup: '<div id="ddexitpopwrapper"><div class="veil" style="display:none"></div></div>',
+      $wrapperref: null,
+      $contentref: null,
+      displaypopup: true, // Boolean to ensure popup is only opened once when showpopup() is called
+      delayshowtimer: null, // setTimeout reference to delay showing of exit pop after mouse moves outside  browser top edge
+      settings: null,
+
+      detectexit: function (e) {
+        this.delayshowtimer = setTimeout(function () {
+          // ddexitpop.showpopup()
+          // ddexitpop.settings.onddexitpop(ddexitpop.$contentref)
+        }, this.settings.delayshow)
+
+      },
+
+      detectenter: function (e) {
+
+        clearTimeout(this.idleshowtimer)
+
+      },
+
+      showpopup: function () {
+        if (getCookie('exit_popup_showed') != "yes") {
+
+          if (this.$contentref != null && this.displaypopup == true) {
+
+            this.$wrapperref.addClass('open')
+            this.displaypopup = false
+            if (this.settings.hideaftershow) {
+              $(document).off('mouseleave.registerexit')
+            }
+             setCookie('exit_popup_showed', 'yes')
+
+          }
+        }
+
+      },
+
+      hidepopup: function () {
+        this.$wrapperref.removeClass('open')
+        this.displaypopup = true
+      },
+
+      setup: function ($content) {
+        this.$contentref.addClass('animated')
+        this.$wrapperref = $(this.wrappermarkup).appendTo(document.body)
+        this.$wrapperref.append(this.$contentref)
+        this.$wrapperref.find('.veil').on(crossdeviceclickevt, function () {
+          ddexitpop.hidepopup()
+        })
+        if (this.settings.displayfreq != 'always') {
+          if (this.settings.displayfreq == 'session') {
+            setCookie(this.settings.persistcookie, 'yes')
+          } else if (/\d+(hr|day)/i.test(this.settings.displayfreq)) {
+            setCookie(this.settings.persistcookie, 'yes', this.settings.displayfreq)
+            setCookie(this.settings.persistcookie + '_duration', this.settings.displayfreq, this.settings.displayfreq) // remember the duration of persistence
+          }
+        }
+      },
+
+      init: function (options) {
+
+        var s = $.extend({}, defaults, options)
+
+        var persistduration = getCookie(s.persistcookie + '_duration')
+        if (persistduration && (s.displayfreq == 'session' || s.displayfreq != persistduration)) {
+          setCookie(s.persistcookie, 'yes', -1) // delete persistent cookie (if stored)
+          setCookie(s.persistcookie + '_duration', '', -1) // delete persistent cookie duration (if stored)
+        }
+        if (s.displayfreq != 'always' && getCookie(s.persistcookie)) {
+          return
+        }
+
+        this.settings = s
+
+        if (s.contentsource[0] == 'id') {
+          this.$contentref = $('#' + s.contentsource[1]).appendTo(document.body)
+          this.setup(this.$contentref)
+        } else if (s.contentsource[0] == 'inline') {
+          this.$contentref = $(s.contentsource[1]).appendTo(document.body)
+          this.setup(this.$contentref)
+        }
+        $(document).on('keydown', function (e) {
+          // evnt = evnt || window.event;
+
+          if (e.keyCode == 17) {
+            ddexitpop.detectexit(e)
+          } else if (e.keyCode == 18) {
+            ddexitpop.detectexit(e)
+          }
+        })
+
+      }
+    }
+    return ddexitpop
+  })(jQuery);
+  
+
+  //*** Initialize DD Exit Pop Up Script:
+  jQuery(function () {
+    ddexitpop.init({
+      contentsource: ['id', 'ddexitpop1'],
+      displayfreq: 'always',
+      onddexitpop: function ($popup) {
+        console.log('Exit Pop Animation Class Name: ' + ddexitpop.settings.fxclass)
+      }
+    })
+  })
+
+
+  function resetTimer() {
+    window.clearTimeout(timeoutId)
+    startTimer();
+  }
+
+  var timeoutInMiliseconds = '';
+  timeoutInMiliseconds = 30000;
+
+  $(document).one('touchstart', function () {
+    timeoutInMiliseconds = 25000;
+  })
+
+  var timeoutId;
+
+  function startTimer() {
+    // window.setTimeout returns an Id that can be used to start and stop a timer
+    timeoutId = window.setTimeout(doInactive, timeoutInMiliseconds)
+  }
+
+  function doInactive() {
+    // ddexitpop.showpopup();
+  }
+
+  function setupTimers() {
+    document.addEventListener("touchmove", resetTimer, false);
+    document.addEventListener("touchstart", resetTimer, false);
+    document.addEventListener("scroll", resetTimer, false);
+    document.addEventListener("onclick", resetTimer, false);
+    document.addEventListener("onkeydown", resetTimer, false);
+    document.addEventListener("scroll", resetTimer, false);
+    document.addEventListener("mousemove", resetTimer, false);
+    document.addEventListener("scroll", resetTimer, false);
+    startTimer();
+  }
+
+  setupTimers();
+
+
+</script>
+
+<div id="ddexitpop1" class="ddexitpop">
+  <div class="closeexitpop" onClick="ddexitpop.hidepopup()" >X</div>
+  <h3 class="text-center">Wait a Second</h3>
+  <h6 class="text-center">We wanted to offer you a FLAT 10% OFF coupon code for your purchase.</h6>
+
+
+  <!-- Begin Mailchimp Signup Form -->
+  <div id="mc_embed_signup">
+    <form action="https://freedomtree.us6.list-manage.com/subscribe/post?u=3c2ee99a869f3a7c22cd4fae4&amp;id=a45ed6324d" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
+      <div hidden="true"><input type="hidden" name="tags" value="11185"></div>
+      <div id="mc_embed_signup_scroll">
+        <div class="email-label">Enter your email address below to get the code:</div>
+        <div class="mc-field-group">
+          <input type="email" value="" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="Email">
+        </div>
+        <div class="mc-field-group">
+          <button type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe">Subscribe Now</button>
+        </div>
+
+        <div class="mc-field-group">
+          <input type="text" value="Exit Popup" name="SOURCE" class="" id="mce-SOURCE" style="display:none">
+        </div>
+
+        <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_3c2ee99a869f3a7c22cd4fae4_a45ed6324d" tabindex="-1" value=""></div>
+        <div class="clear"></div>
+
+
+      </div>
+    </form>
+
+
+    <div id="mce-responses" class="clear">
+      <!-- 		<div class="response" id="mce-error-response" style="display:none"></div>-->
+      <div class="response" id="mce-success-response" style="display:none"></div>
+    </div>
+
+
+  </div>
+  <div class="no-spam" >Promise, no spam!</span>
+
+  <h6 class="text-center close-exit-pop no-thanks"><a href="#" onClick="ddexitpop.hidepopup()" >No Thanks</a></h6>
+
+
+  <script type='text/javascript' data-src='//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'data-type="lazy"></script>
+  <script type='text/javascript'>
+    (function($) {window.fnames = new Array(); window.ftypes = new Array();fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text';fnames[2]='LNAME';ftypes[2]='text';fnames[5]='MMERGE5';ftypes[5]='dropdown';fnames[3]='ADDRESS';ftypes[3]='address';fnames[4]='PHONE';ftypes[4]='phone';}(jQuery));var $mcj = jQuery.noConflict(true);</script>
+  <!--End mc_embed_signup-->
+</div>

@@ -1,0 +1,60 @@
+{%- assign min_value = filter.min_value.value -%}
+{%- unless min_value -%}
+  {%- assign min_value = 0 -%}
+{%- endunless -%}
+{%- assign max_value = filter.max_value.value -%}
+{%- unless max_value -%}
+  {%- assign max_value = filter.range_max -%}
+{%- endunless -%}
+{%- assign range = filter.range_max | times: 1.0 -%}
+{%- assign max_per = max_value | divided_by: range -%}
+{%- assign min_per = min_value | divided_by: range -%}
+<div class="range-slider" style="--range-min:{{min_per | times:100}}%;--range-max:{{max_per | times:100}}%;">
+  <input
+    max="{{ range | money_without_currency | replace: ',', ''}}"
+    min="0"
+    type="range"
+    value="{{ min_value | money_without_currency | replace: ',', ''}}"
+    class="price-range-js"
+    data-type="min">
+  <input
+    class="price-range-js"
+    data-type="max"
+    max="{{ range | money_without_currency | replace: ',', ''}}"
+    min="0"
+    type="range"
+    value="{{ max_value | money_without_currency | replace: ',', ''}}">
+</div>
+
+<div class="price-range-wrapper">
+  <div class="filter-price-range-from">
+    <div class="field">
+      <span>{{ cart.currency.symbol }}</span>
+      <input
+        name="{{ filter.min_value.param_name }}"
+        id="filter-{{ filter.min_value.param_name }}"
+        value="{{ min_value | money_without_currency | replace: ',', '' }}"
+        type="number"
+        placeholder="0"
+        min="0"
+        max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+        class="field-input primary-input price-input-min-js">
+    </div>
+
+  </div>
+  <div class="filter-price-range-to">
+    <div class="field">
+      <span>{{ cart.currency.symbol }}</span>
+      <input
+        name="{{ filter.max_value.param_name }}"
+        id="filter-{{ filter.max_value.param_name }}"
+        value="{{ max_value | money_without_currency | replace: ',', ''}}"
+        type="number"
+        placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+        min="0"
+        max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+        class="field-input primary-input price-input-max-js">
+    </div>
+
+  </div>
+</div>

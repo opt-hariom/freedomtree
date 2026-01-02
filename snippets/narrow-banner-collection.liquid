@@ -1,0 +1,29 @@
+{% if collection.metafields.custom.narrow_banner_desktop
+  and collection.metafields.custom.narrow_banner_mobile
+%}
+  <div class="inner-content">
+    <div class="narrow-banner-wrapper">
+      <div class="narrow-banner-inner">
+        {% if collection.metafields.custom.narrow_banner_title %}
+          <div class="banner-title">
+            <p>{{ collection.metafields.custom.narrow_banner_title }}</p>
+          </div>
+        {% endif %}
+        <div class="banner-image">
+          <a href="{% if collection.metafields.custom.narrow_banner_link %}{{ collection.metafields.custom.narrow_banner_link }}{% endif %}">
+            {% if collection.metafields.custom.narrow_banner_desktop %}
+              <div class="banner xs-hide">
+                {% render 'srcset', src_name: collection.metafields.custom.narrow_banner_desktop.value.src %}
+              </div>
+            {% endif %}
+            {% if collection.metafields.custom.narrow_banner_mobile %}
+              <div class="banner xs-show">
+                {% render 'srcset', src_name: collection.metafields.custom.narrow_banner_mobile.value.src %}
+              </div>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

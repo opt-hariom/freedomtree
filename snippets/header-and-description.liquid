@@ -1,0 +1,22 @@
+{% if collection.metafields.custom.collection_title or collection.metafields.custom.collection_deception %}
+  <div class="inner-content">
+    <div class="header-and-description-wrapper header-and-description-wrapper-js">
+      <div class="header-and-description-inner">
+      {% if collection.metafields.custom.collection_title %}
+        <div class="header-title">
+          <h1>{{ collection.metafields.custom.collection_title }}</h1>
+        </div>
+      {% endif %}
+      {%- if collection.metafields.custom.collection_deception -%}
+        <div class="description-text">
+          <div class="full-text">{{ collection.metafields.custom.collection_deception }}</div>
+          <div class="read-more-button d-none">
+            <p class="more">Read More >></p>
+            <p class="less">Read Less >></p>
+          </div>
+        </div>
+      {%- endif -%}
+      </div>
+    </div>
+  </div>
+{% endif %}

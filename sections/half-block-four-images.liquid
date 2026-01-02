@@ -1,0 +1,347 @@
+{% style %}
+/* right block content css */
+.right-block-content--{{section.id}} .content-block .block-title {
+    font-size: {{ section.settings.block_main_title_size | times: 1 }}px;
+}
+
+.right-block-content--{{section.id}} .content-block .block-subtitle, .right-block-content--{{section.id}} .content-block .link-wrapper .link {
+    font-size: {{ section.settings.block_sub_text_size | times: 1 }}px;
+    color: {{ section.settings.block_font_color }};
+}
+@media only screen and (min-width: 1025px) {
+  .right-block-content--{{section.id}} .image-uplift-wrapper {
+    margin-top: -{{ section.settings.block_slide_to_up }}px;
+    position: relative;
+    z-index: 1;
+  }
+}
+{% endstyle %}
+
+{%- style -%}
+  .half-block-four-image-{{section.id}} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="half-block-four-image-{{section.id}}">
+  <div class="half-section-images-block-wrapper page-width">
+    <div class="images-block-inner-wrapper">
+      {% if section.settings.block_image != blank or 
+      section.settings.block_image_2 != blank or 
+      section.settings.block_image_3 != blank or 
+      section.settings.block_image_4 != blank %} 
+        <div class="left-block">
+          <div class="left-block-inner image-show-limit-{{ section.settings.image_limit }}">
+            <div class="image-wrapper image-1">
+              {% if section.settings.block_image != blank %}
+                {% if section.settings.image_link != blank %}<a class="image-link" href="{{section.settings.image_link}}" target="_blank">{% endif %}
+                {%- assign img_url = section.settings.block_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                <img
+                  class="image--{{ section.id }} lazyload"
+                  src=""
+                  data-src="{{ img_url }}"
+                  data-sizes="auto"
+                  data-parent-fit="cover"
+                  alt="{{ section.settings.block_image.alt | escape }}"/>
+                {% if section.settings.image_link != blank %}</a>{% endif %}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="image-wrapper image-2">
+              {% if section.settings.block_image_2 != blank %}
+              {%- assign img_url = section.settings.block_image_2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+              {% if section.settings.image_link_2 != blank %}<a class="image-link" href="{{section.settings.image_link_2}}" target="_blank">{% endif %}
+              <img
+                class="image--{{ section.id }} lazyload"
+                src=""
+                data-src="{{ img_url }}"
+                data-sizes="auto"
+                data-parent-fit="cover"
+                alt="{{ section.settings.block_image_2.alt | escape }}"/>
+              {% if section.settings.image_link_2 != blank %}</a>{% endif %}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="image-wrapper image-3">
+              {% if section.settings.block_image_3 != blank %}
+              {%- assign img_url = section.settings.block_image_3 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+              {% if section.settings.image_link_3 != blank %}<a class="image-link" href="{{section.settings.image_link_3}}" target="_blank">{% endif %}
+              <img
+                class="image--{{ section.id }} lazyload"
+                src=""
+                data-src="{{ img_url }}"
+                data-sizes="auto"
+                data-parent-fit="cover"
+                alt="{{ section.settings.block_image_3.alt | escape }}"/>
+              {% if section.settings.image_link_3 != blank %}</a>{% endif %}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="image-wrapper image-4">
+              {% if section.settings.block_image_4 != blank %}
+              {%- assign img_url = section.settings.block_image_4 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+              {% if section.settings.image_link_4 != blank %}<a class="image-link" href="{{section.settings.image_link_4}}" target="_blank">{% endif %}
+              <img
+                class="image--{{ section.id }} lazyload"
+                src=""
+                data-src="{{ img_url }}"
+                data-sizes="auto"
+                data-parent-fit="cover"
+                alt="{{ section.settings.block_image_4.alt | escape }}"/>
+                {% if section.settings.image_link_4 != blank %}</a>{% endif %}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        <div class="right-block right-block-content--{{section.id}}">
+        <div class="image-uplift-wrapper">
+          {% if section.settings.show_video_2 %}
+            <div class="image video--{{ section.id }}">
+              {% include 'video-div', id: section.id, url: section.settings.video_url_2 %}
+            </div>
+          {% else %}
+            <div class="main-image-wrapper">
+              {% if section.settings.image_2 != blank %}
+                {%- assign img_url = section.settings.image_2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                {% if section.settings.right_image_link != blank %}<a class="image-link" href="{{section.settings.right_image_link}}" target="_blank">{% endif %}
+                <img
+                  class="inner-image image--{{ section.id }} lazyload"
+                  src=""
+                  data-src="{{ img_url }}"
+                  data-aspectratio="{{ section.settings.image_2.aspect_ratio }}"
+                  data-sizes="auto"
+                  data-parent-fit="cover"
+                  alt="{{ section.settings.image_2.alt | escape }}">
+                  <noscript>
+                    <img
+                      class="image-fit hero__image hero__image--{{ section.id }}"
+                      src="{{ section.settings.image_2 | img_url: '1400x' }}"
+                      alt="{{ section.settings.image_2.alt | escape }}">
+                    </noscript>
+                {% if section.settings.right_image_link != blank %}</a>{% endif %}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+          {% endif %}
+  
+          <div class="content-block">
+            <div class="content-wrapper">
+              <div class="block-contant--{{ section.settings.content-alignment }}">
+                {% unless section.settings.block_main_title == blank %}
+                  <h4 class="block-title">
+                    {{ section.settings.block_main_title  }}
+                  </h4>
+                {% endunless %}
+                {% if section.settings.subtext or section.settings.link_text or section.settings.link_2 %}
+                  {% unless section.settings.subtext == blank %}
+                    <p class="block-subtitle">
+                      {{ section.settings.subtext }}
+                    </p>
+                  {% endunless %}
+                  {% if section.settings.link_on_text != blank or section.settings.link_on_text_2 != blank %}
+                    <div class="link-wrapper">
+                      {% if section.settings.link_on_text != blank %}
+                        <div class="link-item">
+                            <a href="{{ section.settings.block_link }}" class="link">
+                              {{ section.settings.link_on_text }}
+                            </a>
+                          </div>
+                      {% endif %}
+
+                      {% if section.settings.link_on_text_2 != blank %}
+                        <div class="link-item">
+                            <a href="{{ section.settings.block_link_2 }}" class="link">
+                              {{ section.settings.link_on_text_2 }}
+                            </a>
+                          </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Half blocks four images",
+    "class": "half-section-images-wrapper",
+    "settings": [
+        {
+          "type": "header",
+          "content": "Four images block"
+        }, 
+        {
+          "type": "image_picker",
+          "id": "block_image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "image_link",
+          "label": "Image link"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_image_2",
+          "label": "Image 2"
+        },
+        {
+          "type": "url",
+          "id": "image_link_2",
+          "label": "Image link 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_image_3",
+          "label": "Image 3"
+        },
+        {
+          "type": "url",
+          "id": "image_link_3",
+          "label": "Image link 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_image_4",
+          "label": "Image 4"
+        },
+        {
+          "type": "url",
+          "id": "image_link_4",
+          "label": "Image link 4"
+        },
+        {
+          "type": "range",
+          "id": "image_limit",
+          "label": "Image limit",
+          "default": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "type": "header",
+          "content": "Right block content"
+        },
+        {
+          "type": "range",
+          "id": "block_slide_to_up",
+          "label": "block slide to up",
+          "default": 0,
+          "min": 0,
+          "max": 100,
+          "unit": "px"
+        },
+        {
+          "type": "url",
+          "id": "video_url_2",
+          "label": "Block video link"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_video_2",
+          "label": "Show Block Video",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Block Image"
+        }, 
+        {
+          "type": "url",
+          "id": "right_image_link",
+          "label": "Block image link"
+        },
+        {
+          "type": "textarea",
+          "id": "block_main_title",
+          "label": "Block heading"
+        }, {
+          "type": "range",
+          "id": "block_main_title_size",
+          "label": "Heading text size",
+          "default": 30,
+          "min": 10,
+          "max": 30,
+          "unit": "px"
+        }, {
+          "type": "text",
+          "id": "subtext",
+          "label": "Text"
+        }, {
+          "type": "range",
+          "id": "block_sub_text_size",
+          "label": "Sub text size",
+          "default": 17,
+          "min": 10,
+          "max": 17,
+          "unit": "px"
+        }, {
+          "type": "color",
+          "id": "block_font_color",
+          "label": "Font color",
+          "default": "#000"
+        }, {
+          "type": "url",
+          "id": "block_link",
+          "label": "link"
+        }, {
+          "type": "text",
+          "id": "link_on_text",
+          "label": "Text"
+        }, {
+          "type": "url",
+          "id": "block_link_2",
+          "label": "link 2"
+        }, {
+          "type": "text",
+          "id": "link_on_text_2",
+          "label": "Text 2"
+        },
+        {
+          "type": "header",
+          "content": "Section padding"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Top padding",
+          "default": 40
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Bottom padding",
+          "default": 40
+        }
+      ],
+    "presets": [
+      {
+        "name": "Half blocks four images",
+        "category": "Image"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,458 @@
+{%- style -%}
+  .half-block-section--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .half-block-section--{{ section.id }} .inner-wrapper{
+    gap: {{section.settings.padding_image}}px;
+  }
+  {% assign deskPadding = section.settings.padding_image | divided_by: 2 %}
+  .half-block-section--{{ section.id }} .inner-wrapper .left-block{
+    width: calc({{section.settings.first_width }}% - {{deskPadding}}px);
+  }
+  .half-block-section--{{ section.id }} .inner-wrapper .right-block{
+    width: calc({{section.settings.second_width }}% - {{deskPadding}}px);
+  }
+  @media(max-width:767px){
+     .half-block-section--{{ section.id }} .inner-wrapper{
+      gap: {{section.settings.padding_image_xs}}px;
+    } 
+  }
+  
+{%- endstyle -%}
+
+{% style %}
+  .half-block-section--{{section.id}} .inner-wrapper .block-title .title{
+    font-size: {{ section.settings.title_size }}px;
+  }
+  .half-block-section--{{section.id}} .inner-wrapper .subtitle {
+    font-size: {{ section.settings.Sub_text_size}}px;
+  }
+  .half-block-section--{{section.id}} .inner-wrapper .btn-link {
+    font-size: {{ section.settings.btn_text_size}}px;
+  }
+  
+{% endstyle %}
+{% assign placeholder = 'image' | placeholder_svg_tag: 'placeholder' %}
+<div class="block-image-content-wrapper half-block-section--{{section.id}}">
+  <div class="page-width">
+    <div class="inner-wrapper">
+      <div class="left-block">
+        {% if section.settings.show_video %}
+            <div class="background-media-text__video">
+              {% include 'video-div', id: section.id, url: section.settings.video_url %}
+            </div>
+          {% else %}
+          <div class="image-wrapper">
+            <use-animate data-animate="zoom-fade" class="media-wrapper">
+              {% if section.settings.link_text != blank %}
+                <a href="{{ section.settings.link }}" class="d-block w-100">
+                  <div class="image-animate media media--{{ section.settings.image_ratio }} media--{{ section.settings.image_height }} media-mobile--{{ section.settings.image_height_mobile }}"
+                    {%- if section.settings.image_ratio == 'adapt' %} style="--image-ratio-percent: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"{% endif -%}
+                  >
+                    {%- if section.settings.image != blank or section.settings.image_mobile != blank -%}
+                      {%- if section.settings.image != blank -%}
+                        {%- assign img_url = section.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                        {% render 'srcset', src_name: section.settings.image, src_alt:section.settings.image.alt, src_class:'xs-hide hero__image'  %}
+                      {% else %}
+                        {{ placeholder }}
+                      {%- endif -%}
+                      
+                      {%- if section.settings.image_mobile != blank -%}
+                        {%- assign img_url = section.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                        {% render 'srcset', src_name: section.settings.image_mobile, src_alt:section.settings.image_mobile.alt, src_class:'xs-show hero__image'  %}
+                      {% else %}
+                        {{ placeholder }}
+                      {%- endif -%}
+                    
+                    {%- else -%}
+                        {{ placeholder }}
+                    {%- endif -%}
+                  </div>
+                </a>
+              {% endif %}
+            </use-animate>
+          </div>
+        {% endif %}
+        <div class="content-wrapper">
+          <div class="title-wrapper">
+            {% unless section.settings.title == blank %}
+              <div class="block-title">
+                <h2 class="title">
+                  {{ section.settings.title}}
+                </h2>
+              </div>
+            {% endunless %}
+            {% unless section.settings.subheading == blank %}
+                <div class="subtitle">
+                  {{ section.settings.subheading }}
+                </div>
+            {% endunless %}
+          </div>
+          {% if section.settings.link_text != blank %}
+          <div class="button-wrapper">
+            <a href="{{ section.settings.link }}" class="btn-link">
+              {{ section.settings.link_text }}
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="right-block">
+        {% if section.settings.show_video_2 %}
+          <div class="background-media-text__video">
+            {% include 'video-div', id: section.id, url: section.settings.video_url_2 %}
+          </div>
+        {% else %}
+          <div class="image-wrapper">
+            <use-animate data-animate="zoom-fade" class="media-wrapper">
+              {% if section.settings.link_text_2  != blank %}
+                <a href="{{ section.settings.link_2 }}" class="d-block w-100">
+                  <div class="image-animate media media--{{ section.settings.image_ratio }} media--{{ section.settings.image_height }} media-mobile--{{ section.settings.image_height_mobile }}"
+                    {%- if section.settings.image_ratio == 'adapt' %} style="--image-ratio-percent: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"{% endif -%}
+                  >
+                    {%- if section.settings.image_2 != blank or section.settings.image_2_mobile != blank -%}
+
+                      {%- if section.settings.image_2 != blank -%}
+                        {%- assign img_url = section.settings.image_2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                        {% render 'srcset', src_name: section.settings.image_2, src_alt:section.settings.image_2.alt, src_class:'xs-hide hero__image'  %}
+                      {% else %}
+                        {{ placeholder }}
+                      {%- endif -%}
+
+                      {%- if section.settings.image_2_mobile != blank -%}
+                        {%- assign img_url = section.settings.image_2_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                        {% render 'srcset', src_name: section.settings.image_2_mobile, src_alt:section.settings.image_2_mobile.alt, src_class:'xs-show hero__image'  %}
+                      {% else %}
+                        {{ placeholder }}
+                      {%- endif -%}
+
+                    {%- else -%}
+                      {{ placeholder }}
+                    {%- endif -%}
+                  </div>
+                </a>
+              {% endif %}
+            </use-animate>
+          </div>
+        {% endif %}
+        <div class="content-wrapper">
+          <div class="title-wrapper">
+            {% unless section.settings.title_2 == blank %}
+              <div class="block-title">
+                <h2 class="title">
+                  {{ section.settings.title_2}}
+                </h2>
+              </div>
+            {% endunless %}
+            {% unless section.settings.subheading_2 == blank %}
+                <div class="subtitle">
+                    {{ section.settings.subheading_2 }}
+                </div>
+            {% endunless %}
+          </div>
+          {% if section.settings.link_text_2  != blank %}
+          <div class="button-wrapper">
+            <a href="{{ section.settings.link_2 }}" class="btn-link">
+              {{ section.settings.link_text_2 }}
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+{% schema %}
+  {
+    "name": "Half block image content",
+    "class": "half-block-section-wrapper",
+    "settings": [
+      {
+        "type":"header",
+        "content":"First image and video"
+      },
+      {
+        "type": "url",
+        "id": "video_url",
+        "label": "Video url"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_video",
+        "label": "Enable/Disable video",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image for desktop"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image for mobile"
+      },
+      
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      
+      {
+        "type": "richtext",
+        "id": "subheading",
+        "label": "Text"
+      },
+      {
+        "type": "text",
+        "id": "link_text",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Button link"
+      },
+      {
+        "type":"header",
+        "content":"Second image and video"
+      },
+      {
+        "type": "url",
+        "id": "video_url_2",
+        "label": "Second video url"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "show_video_2",
+        "label": "Enable/Disable video",
+        "default": false
+      }, 
+      {
+        "type": "image_picker",
+        "id": "image_2",
+        "label": "Image for desktop"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_2_mobile",
+        "label": "Image for mobile"
+      },
+      {
+        "type": "text",
+        "id": "title_2",
+        "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "subheading_2",
+        "label": "Text"
+      },
+      {
+        "type": "text",
+        "id": "link_text_2",
+        "label": "Button text"
+      },
+      {
+        "type": "url",
+        "id": "link_2",
+        "label": "Button link"
+      },
+      {
+        "type":"header",
+        "content":"Font sizes"
+      },
+      {
+        "type": "range",
+        "id": "title_size",
+        "label": "Title font size",
+        "default": 24,
+        "min": 1,
+        "max": 50,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "Sub_text_size",
+        "label": "Text font size",
+        "default": 17,
+        "min": 10,
+        "max": 50,
+        "unit": "px"
+      },
+            {
+        "type": "range",
+        "id": "btn_text_size",
+        "label": "Button font size",
+        "default": 17,
+        "min": 10,
+        "max": 50,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Image height"
+      },
+      {
+        "type": "select",
+        "id": "image_height",
+        "options": [
+          {
+            "label": "400px",
+            "value": "400px"
+          },
+          {
+            "label": "450px",
+            "value": "450px"
+          },
+          {
+            "label": "500px",
+            "value": "500px"
+          },
+          {
+            "label": "550px",
+            "value": "550px"
+          },
+          {
+            "label": "600px",
+            "value": "600px"
+          },
+          {
+            "label": "650px",
+            "value": "650px"
+          },
+          {
+            "label": "700px",
+            "value": "700px"
+          },
+          {
+            "label": "750px",
+            "value": "750px"
+          },
+          {
+            "label": "Full screen",
+            "value": "100vh"
+          }
+        ],
+        "default": "450px",
+        "label": "Desktop height"
+      },
+      {
+        "type": "select",
+        "id": "image_height_mobile",
+        "options": [
+          {
+            "label": "200px",
+            "value": "200px"
+          },
+          {
+            "label": "250px",
+            "value": "250px"
+          },
+          {
+            "label": "300px",
+            "value": "300px"
+          },
+          {
+            "label": "400px",
+            "value": "400px"
+          },
+          {
+            "label": "500px",
+            "value": "500px"
+          },
+          {
+            "label": "600px",
+            "value": "600px"
+          },
+          {
+            "label": "Full screen",
+            "value": "100vh"
+          }
+        ],
+        "default": "300px",
+        "label": "Mobile height"
+      },
+      {
+        "type": "header",
+        "content": "Images width for desktop"
+      },
+      {
+        "type": "range",
+        "id": "first_width",
+        "min": 25,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "First image width",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "second_width",
+        "min": 25,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "Second image width",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Section padding"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Top padding",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Bottom padding",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "padding_image",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding between images for desktop",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "padding_image_xs",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding between images for mobile",
+        "default": 40
+      }
+    ],
+    "presets": [
+      {
+        "name": "Half block image content",
+        "category": "Image"
+      }
+    ]
+  }
+{% endschema %}

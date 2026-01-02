@@ -1,0 +1,81 @@
+{%- comment -%}Superchargify v2.0.3b013d58 | (c) Superchargify (https://www.superchargify.com){%- endcomment -%}
+{%- comment -%}Do not move/edit this snippet. It will be reset next time your store interacts with Superchargify. If you have any questions, please reach out to us on support@superchargify.com. Thank you.{%- endcomment -%}
+<!-- Superchargify v2.0.3b013d58 (https://www.superchargify.com) -->
+{%- assign sc_config = shop.metafields.superchargify.config -%}
+{%- assign sc_features = sc_config.features -%}
+{%- assign sc_webapp = sc_config.settings.webApp -%}
+{%- assign sc_status = sc_config.settings.status -%}
+
+{%- if sc_status.amp and request.locale.primary -%}
+{%- unless canonical_url contains "?" -%}
+  {%- if template.name == 'product' and product -%}
+    {%- unless sc_status.disable_amp_products == true -%}
+      {%- assign sc_item = product -%}
+    {%- endunless -%}
+  {%- elsif template.name == 'collection' and collection and sc_features.collections -%}
+    {%- unless current_tags or collection.handle == "vendors" or collection.handle == "types" or sc_status.disable_amp_collections == true -%}
+      {%- assign sc_item = collection -%}
+    {%- endunless -%}
+  {%- elsif template.name == 'article' and article and sc_features.articles -%}
+    {%- if article.metafields.superchargify.amp.amphtml -%}
+      {%- unless sc_status.disable_amp_blog_posts == true -%}
+        {%- assign sc_item = article -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- unless sc_item == blank or sc_item.metafields.seo.hidden == 1 -%}
+    <link rel="amphtml" href="https://{{shop.domain}}/a/sc/amp{{sc_item.url}}">
+  {%- endunless -%}
+{%- endunless -%}
+{%- endif -%}
+
+{%- if sc_status.pwa -%}
+{%- unless sc_webapp.appName == blank -%}
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="{{sc_webapp.appName}}">
+<meta name="apple-mobile-web-app-title" content="{{sc_webapp.appName}}">
+<meta name="theme-color" content="{{sc_webapp.themeColor}}">
+
+{%- assign iconVer = sc_webapp.oldAppIconVersion | default: sc_webapp.appIconVersion -%}
+{%- assign iconShopRef = shop.permanent_domain -%}
+{%- if iconVer == blank -%}
+  {%- assign iconVer = 0 -%}
+  {%- assign iconShopRef = 'superchargify.myshopify.com' -%}
+{%- endif -%}
+
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-128x128.png?v={{iconVer}}" sizes="128x128">
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-152x152.png?v={{iconVer}}" sizes="152x152">
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-167x167.png?v={{iconVer}}" sizes="167x167">
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-180x180.png?v={{iconVer}}" sizes="180x180">
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-192x192.png?v={{iconVer}}" sizes="192x192">
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-512x512.png?v={{iconVer}}" sizes="512x512">
+<link rel="apple-touch-icon" href="https://cdn.superchargify.com/{{iconShopRef}}/icon-192x192.png?v={{iconVer}}">
+
+{%- if sc_features.iossplashscreen -%}
+  {%- assign splashVer = sc_webapp.splashVersion -%}
+  {%- if splashVer == blank -%}
+    {%- assign splashVer = 0 -%}
+    {%- assign iconShopRef = 'superchargify.myshopify.com' -%}
+  {%- else -%}
+    {%- assign iconShopRef = shop.permanent_domain -%}
+  {%- endif -%}
+
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-1242x2688.png?v={{splashVer}}" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-828x1792.png?v={{splashVer}}" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-1125x2436.png?v={{splashVer}}" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-1242x2208.png?v={{splashVer}}" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-750x1334.png?v={{splashVer}}" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-2048x2732.png?v={{splashVer}}" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-1668x2388.png?v={{splashVer}}" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-1668x2224.png?v={{splashVer}}" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="https://cdn.superchargify.com/{{iconShopRef}}/splash-1536x2048.png?v={{splashVer}}" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+{%- endif -%}
+
+<link rel="manifest" href="/a/sc/manifest.json?v={{sc_config.auto.version | default: 0}}">
+{%- endunless -%}
+
+{%- endif -%}
+
+<script>!function(n,e){if(e.serviceWorker){var t=n.performance&&n.performance.mark;t&&n.performance.mark("superchargify.snippet.start");var a=n.location.pathname.endsWith("/sw.html"),r=!1;r=a?"true"===c("pwa"):!0===i("{{shop.metafields.superchargify.config.settings.status.pwa}}"),e.serviceWorker.getRegistrations().then(function(e){e.forEach(function(e){r?e.scope.includes("/a/sc/")&&e.unregister():(e.active||e.waiting||e.installing).scriptURL.includes("/a/sc/sw.js")&&e.unregister()})}),r&&(function(){try{return n.self!==n.top}catch(e){return 1}}()&&!a||(n.addEventListener("load",function(){e.serviceWorker.register("/a/sc/sw.js",{scope:"/",updateViaCache:"none"}).then(function(e){var t,r;t=s,r=2500,n.requestIdleCallback?n.requestIdleCallback(function(e){(0<e.timeRemaining()||e.didTimeout)&&t()},{timeout:r}):setTimeout(t,r)})}),n.addEventListener("beforeinstallprompt",function(e){if(!0===i("{{shop.metafields.superchargify.config.settings.status.disable_pwa_prompt}}"))e.preventDefault(),n.__deferredprompt=e;else{try{ga("send","event","Superchargify","pwa_prompt","Superchargify: PWA Prompt")}catch(e){}e.userChoice.then(function(e){var t="accepted"===e.outcome?"Superchargify: PWA Installed":"Superchargify: PWA Cancelled";try{ga("send","event","Superchargify","pwa_prompt",t)}catch(e){}})}}),t&&n.performance.mark("superchargify.snippet.end")))}function i(e){try{return JSON.parse(e)}catch(e){}}function c(e){e=e.replace(/[[]]/g,"\\$&");var t=new RegExp("[?&]"+e+"(=([^&#]*)|&|#|$)").exec(n.location.href);return t?t[2]?decodeURIComponent(t[2].replace(/\+/g," ")):"":null}function o(t){return n.caches.open("superchargify-shop").then(function(e){return e.addAll(t)}).catch(function(e){})}function s(){var e=i('"{{template.name}}"'),t=parseInt("{{shop.metafields.superchargify.config.settings.webApp.preload | plus: 0}}");if("product"===e&&0<t){if(!(!0===i("{{shop.metafields.superchargify.config.features.preloadsuggestions}}")))return;fetch("/recommendations/products.json?product_id={{product.id}}&limit="+t).then(function(e){return e.json()}).then(function(e){var t=e.products;return 0<t.length&&t.map(function(e){var t=e.url.indexOf("?");return-1===t?e.url:e.url.substring(0,t)})}).then(function(e){if(e)return o(e)}).catch(function(e){})}else if(a){var r=c("itemUrl");r&&o([r])}}}(window,(document,navigator),localStorage);</script>
+<!--/ Superchargify v2.0.3b013d58 (https://www.superchargify.com) -->

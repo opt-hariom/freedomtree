@@ -1,0 +1,210 @@
+<div class="page-width ft-custom-grider">
+   <div class="grid grid--no-gutters">
+      <div class="grid__item one-half small--one-whole aos-init aos-animate" data-aos="row-of-2">
+        {% if section.settings.images_s =="four" %}
+        <div class="four_images">
+         <div class="grid">
+            <div class="grid__item one-half medium-up--one-half aos-init aos-animate" data-aos="row-of-2">
+               <a class="article__grid-image" href="{{ section.settings.images_url_1 }}">
+               <img src="{{ section.settings.images_1|img_url:"original" }}">
+               </a>
+            </div>
+            <div class="grid__item one-half medium-up--one-half aos-init aos-animate" data-aos="row-of-2">
+               <a class="article__grid-image" href="{{ section.settings.images_url_2 }}">
+               <img src="{{ section.settings.images_2|img_url:"original" }}">
+               </a>
+            </div>
+            <div class="grid__item one-half medium-up--one-half aos-init aos-animate" data-aos="row-of-2">
+               <a class="article__grid-image" href="{{ section.settings.images_url_3 }}">
+               <img src="{{ section.settings.images_3|img_url:"original" }}">
+               </a>
+            </div>
+            <div class="grid__item one-half medium-up--one-half aos-init aos-animate" data-aos="row-of-2">
+               <a class="article__grid-image" href="{{ section.settings.images_url_4 }}">
+               <img src="{{ section.settings.images_4|img_url:"original" }}">
+               </a>
+            </div>
+         </div>
+      </div>
+          {% endif %}
+           {% if section.settings.images_s =="one" %}
+        <div class="one_images">
+          <div class="grid">
+            <div class="grid__item one-half medium-up--one-half aos-init aos-animate" data-aos="row-of-2">
+               <a class="article__grid-image" href="{{ section.settings.images_url_5 }}">
+               <img src="{{ section.settings.images_5|img_url:"original" }}">
+               </a>
+            </div>
+         </div>
+        </div>
+     {% endif %}
+      </div>
+
+      <div class="grid__item one-half small--one-whole aos-init aos-animate" data-aos="row-of-2">
+         <a class="article__grid-image ft-home-overlapping" href="{{ section.settings.images_url_6 }}">
+         <img src="{{ section.settings.images_6|img_url:"original" }}">
+         </a>
+         <div class="content-holder">
+            <h3> {{ section.settings.images_6_title }} <br</h3>
+            <div class="text-spacing">
+               <p>
+                 {{ section.settings.images_6_p }}
+               </p>
+            </div>
+            <a href="{{ section.settings.images_url_7 }}">{{ section.settings.images_7_title }}
+            </a>
+         </div>
+      </div>
+   </div>
+
+</div>
+
+  <style>
+    .template-index .index-section-6 .ft-home-overlapping {
+    margin-top: -120px;
+    position: relative;
+}
+.one_images .medium-up--one-half {
+    width: 100%;
+}    
+ @media only screen and (max-width: 768px) {
+    .template-index .index-section-6 .ft-home-overlapping {
+    margin-top:0px !important;
+}
+   .one_images {
+    margin-bottom: 7px;
+}
+}   
+  </style>
+
+
+{% schema %}
+  {
+    "name": "home section 6",
+    "class": "index-section-6",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "type": "select",
+        "id": "images_s",
+        "label": "show image",
+        "default": "four",
+        "options": [
+          {
+            "value": "four",
+            "label": "four"
+          },
+          {
+            "value": "one",
+            "label": "one"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Four images"
+      },
+      {
+        "type": "image_picker",
+        "id": "images_1",
+        "label": "image 1"
+      },
+      {
+        "type": "url",
+        "id": "images_url_1",
+        "label": "image url 1"
+      },
+     {
+        "type": "image_picker",
+        "id": "images_2",
+        "label": "image 2"
+      },
+      {
+        "type": "url",
+        "id": "images_url_2",
+        "label": "image url 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "images_3",
+        "label": "image 3"
+      },
+      {
+        "type": "url",
+        "id": "images_url_3",
+        "label": "image url 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "images_4",
+        "label": "image 4"
+      },
+      {
+        "type": "url",
+        "id": "images_url_4",
+        "label": "image url 4"
+      },
+      {
+        "type": "header",
+        "content": "one image"
+      },
+      {
+        "type": "image_picker",
+        "id": "images_5",
+        "label": "image 5"
+      },
+      {
+        "type": "url",
+        "id": "images_url_5",
+        "label": "image url 5"
+      },
+      {
+        "type": "header",
+        "content": "Right side image"
+      },
+      {
+        "type": "image_picker",
+        "id": "images_6",
+        "label": "image 6"
+      },
+      {
+        "type": "url",
+        "id": "images_url_6",
+        "label": "image url 6"
+      },
+      {
+        "type": "text",
+        "id": "images_6_title",
+        "label": "Heading",
+        "default":"Fresh Fabric Prints"
+      },
+      {
+        "type": "text",
+        "id": "images_6_p",
+        "label": "Sub Heading",
+        "default":"At Freedom Tree we're all about bold and colorful print design. Be Free with your choices as you freshen up your spaces this season. All new upholstery, curtains, and furnishings to brighten your spaces. "
+      },
+      {
+        "type": "url",
+        "id": "images_url_7",
+        "label": "image url 7"
+      },
+      {
+        "type": "text",
+        "id": "images_7_title",
+        "label": "Heading",
+        "default":"NEW UPHOLSTERY FABRICS >>"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "home section 6"
+      }
+    ]
+  }
+{% endschema %}

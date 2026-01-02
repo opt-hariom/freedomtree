@@ -1,0 +1,48 @@
+{% if collection.metafields.custom.show_contact_buttons %}
+  <div class="inner-content">
+    <div class="collection-contact-button-wrapper">
+      <div class="collection-contact-button-inner">
+        <div class="contact-wrapper">
+          {% if section.settings.contact_title != blank %}
+            <p class="contact-title">{{ section.settings.contact_title }}</p>
+          {% endif %}
+          <div class="contact-button-wrapper">
+            {% if section.settings.email_text != blank and section.settings.email_text_mobile != blank %}
+              {% assign contact_email = collection.metafields.custom.contact_button_email %}
+              <div class="contact-button-item">
+                <a href="mailto:{{ contact_email }}" class="contact-button email-button xs-hide"
+                  ><span class="svg-icon"></span> {{ section.settings.email_text -}}
+                </a>
+                <a href="mailto:{{ contact_email }}" class="contact-button email-button xs-show">
+                  {{- section.settings.email_text_mobile -}}
+                </a>
+              </div>
+            {% endif %}
+            {% if section.settings.number_text != blank and section.settings.number_text_mobile != blank %}
+              {% assign contact_number = collection.metafields.custom.contact_button_phone_number %}
+              <div class="contact-button-item">
+                <a href="tel:{{ contact_number }}" class="contact-button call-button xs-show">
+                  {{- section.settings.number_text_mobile -}}
+                </a>
+                <a href="tel:{{ contact_number }}" class="contact-button call-button xs-hide"
+                  ><span class="svg-icon"></span> {{ section.settings.number_text -}}
+                </a>
+              </div>
+            {% endif %}
+            {% if section.settings.Whatsapp_text != blank and section.settings.Whatsapp_text_mobile != blank %}
+              {% assign contact_chat = collection.metafields.custom.contact_button_whatsapp %}
+              <div class="contact-button-item">
+                <a href="{{ contact_chat }}" class="contact-button whatsapp-button xs-hide"
+                  ><span class="svg-icon"></span> {{ section.settings.Whatsapp_text -}}
+                </a>
+                <a href="{{ contact_chat }}" class="contact-button whatsapp-button xs-show">
+                  {{- section.settings.Whatsapp_text_mobile -}}
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

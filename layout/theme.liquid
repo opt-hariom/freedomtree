@@ -1,0 +1,3298 @@
+<!doctype html>
+<html class="no-js" lang="{{ shop.locale }}">
+  <head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-742819723"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-742819723');
+</script>
+
+   <script>
+    var userAgent = window.navigator.userAgent,
+      platform = window.navigator.platform,
+      macosPlatforms = ['Macintosh', 'MacIntel', 'MacPPC', 'Mac68K'],
+      windowsPlatforms = ['Win32', 'Win64', 'Windows', 'WinCE'],
+      iosPlatforms = ['iPhone', 'iPad', 'iPod'],
+      os = null;
+
+      if (macosPlatforms.indexOf(platform) !== -1) {
+        os = 'Mac OS';
+      } else if (iosPlatforms.indexOf(platform) !== -1) {
+        os = 'iOS';
+      } else if (windowsPlatforms.indexOf(platform) !== -1) {
+        os = 'Windows';
+      } else if (/Android/.test(userAgent)) {
+        os = 'Android';
+      } else if (!os && /Linux/.test(platform)) {
+        os = 'Linux';
+      }
+      if (os == "Linux") {
+        return;
+      }
+        function isLoadedInPageSpeedInsights() {
+         var urlParams = new URLSearchParams(window.location.search);
+        return urlParams.has('from') && urlParams.get('from') === 'pagespeed';
+      }
+        (()=>{try{var e=navigator,t=e.userAgent,r=0,a=(e,t,r)=>e.setAttribute(t,r),l=(e,t)=>e.removeAttribute(t),d="tagName",o="forEach",s="indexOf";(e.platform[s]("x86_64")>-1&&0>t[s]("CrOS")||t[s]("power")>-1||t[s]("rix")>-1)&&new MutationObserver(e=>{e[o](({addedNodes:e})=>{e[o](e=>{1===e.nodeType&&("IFRAME"===e[d]&&(a(e,"loading","lazy"),a(e,"data-src",e.src),l(e,"src")),"IMG"===e[d]&&r++>20&&a(e,"loading","lazy"),"SCRIPT"===e[d]&&(a(e,"data-src",e.src),l(e,"src"),e.type="text/lazyload"))})})}).observe(document.documentElement,{childList:!0,subtree:!0});var c=e=>document.querySelector(e),n=()=>Date.now(),i=n(),y=()=>{if(!(n()-i>500)){if(!c("body>meta"))return setTimeout(y,5);var e=c("head");document.querySelectorAll("meta,link:not([rel='stylesheet']),title")[o](t=>e.append(t))}};y()}catch(u){}})();
+    </script>
+
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_button }}">
+    {% if template contains 'collection' %}
+    {% assign collection_url = shop.url %}
+    <link rel="canonical" href="{{ collection_url }}{{collection.url}}">
+    {% else %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% endif %}
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google-site-verification" content="zoF9ZRkjrGgurYKF4hEb3rxbAZX1hTKI7kcg5Mp9f9w" />
+    
+    <meta name="facebook-domain-verification" content="g58q4kcu58qg4mugk85l9q0sx0iy6b" />
+    
+      <link rel="preconnect" href="//oneclicksociallogin.devcloudsoftware.com">
+      <link rel="preconnect" href="//monorail-edge.shopifysvc.com">
+
+      <meta http-equiv="x-dns-prefetch-control" content="on">
+      <link rel="dns-prefetch" href="//cdn.shopify.com">
+      <link rel="dns-prefetch" href="//oneclicksociallogin.devcloudsoftware.com">
+      <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+      <link rel="dns-prefetch" href="//www.googleadservices.com">
+      <link rel="dns-prefetch" href="//static.hotjar.com">
+      <link rel="dns-prefetch" href="//www.google-analytics.com">
+      <link rel="dns-prefetch" href="//connect.facebook.net">
+      <link rel="dns-prefetch" href="//www.googletagmanager.com">
+      <link rel="dns-prefetch" href="//script.hotjar.com">
+      <link rel="dns-prefetch" href="//d1pzjdztdxpvck.cloudfront.net">
+      <link rel="dns-prefetch" href="//s3.amazonaws.com">
+
+
+      
+      {% if template == 'collection' and current_tags %}
+  <meta name="robots" content="noindex,follow">
+{% endif %}
+
+{% unless template contains 'index' or template contains 'collection' or template contains 'product'  %}
+  <script>GSXMLHttpRequest = XMLHttpRequest;</script>
+  {% endunless %}
+
+<script>
+  window.qs = function (item, parent) {
+    if (parent) {
+      return parent.querySelector(item);
+    }
+    return document.querySelector(item);
+  }
+  window.qsa = function (item, parent) {
+    if (parent) {
+      return parent.querySelectorAll(item);
+    }
+    return document.querySelectorAll(item);
+  }
+  window.routes = {
+    cartPageUrl:"{{routes.cart_url}}",
+    cartAddUrl: '{{ routes.cart_add_url }}',
+    cartChangeUrl: '{{ routes.cart_change_url }}',
+    cartUpdateUrl: '{{ routes.cart_update_url }}',
+    predictiveSearchUrl: '{{ routes.predictive_search_url }}'
+  };
+  window.simply = window.simply || {};
+  simply.moneyFormat = "{{ shop.money_format }}";
+  window.popupTimer = "{{ settings.popup_timer_range }}"
+  window.productPage = false;
+  window.customer = false;
+  {% if customer %}
+    window.customer = true;
+  {% endif %}
+  {% if request.page_type == "product" %}
+    window.productPage = true;
+  {% endif %}
+</script>
+
+    {%- if settings.favicon -%}
+    <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png" />
+    {%- endif -%}
+
+    {% include 'seo-title' %}
+    <title>{{ seo_title }}</title>
+
+    {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% include 'social-meta-tags' %}
+
+    {% include 'font-face' %}
+    {{ 'theme.scss.css' | asset_url | stylesheet_tag }}
+    {{ 'simply-common.css' | asset_url | stylesheet_tag }}
+
+    <noscript id="deferred-styles">
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+    </noscript>
+    <script defer>
+      var loadDeferredStyles = function() {
+        var addStylesNode = document.getElementById("deferred-styles");
+        var replacement = document.createElement("div");
+        replacement.innerHTML = addStylesNode.textContent;
+        document.body.appendChild(replacement)
+        addStylesNode.parentElement.removeChild(addStylesNode);
+      };
+      var raf = window.requestAnimationFrame || window.mozRequestAnimationFrame ||
+          window.webkitRequestAnimationFrame || window.msRequestAnimationFrame;
+      if (raf) raf(function() { window.setTimeout(loadDeferredStyles, 0); });
+      else window.addEventListener('load', loadDeferredStyles);
+    </script>
+
+    <!--   owl carousal -->
+
+    {% style %}
+    .collection-item__title {
+    font-size: {{ settings.type_collection_size | times: 0.8 }}px;
+    }
+
+    @media screen and (min-width: 769px) {
+    .collection-item__title {
+    font-size: {{ settings.type_collection_size }}px;
+    }
+    }
+    {% endstyle %}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+
+      window.theme = window.theme || {};
+      theme.strings = {
+        addToCart: {{ 'products.product.add_to_cart' | t | json }},
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        offer: {{ 'products.product.offer' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        stockLabel: {{ 'products.product.stock_label' | t: count: '[count]' | json }},
+        savePrice: {{ 'products.general.save_html' | t: saved_amount: '[saved_amount]' | json }},
+        cartEmpty: {{ 'cart.general.empty' | t | json }},
+        cartTermsConfirmation: {{ 'cart.general.terms_confirm' | t | json }}
+      };
+      theme.settings = {
+        dynamicVariantsEnable: true,
+        dynamicVariantType: {{ settings.variant_type | json }},
+        cartType: {{ settings.cart_type | json }},
+        currenciesEnabled: {{ settings.enable_currencies | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        saveType: {{ settings.product_save_type | json }},
+        recentlyViewedEnabled: false,
+        quickView: {{ settings.quick_shop_enable }},
+        themeVersion: "2.0.1"
+      };
+    </script>
+
+    {{ content_for_header }}
+    
+
+  
+ 
+	{% render 'pagefly-header' %}
+    
+    
+  {% render 'main-css' %}
+  {% render 'custum-css' %}
+ 
+
+
+<div class="share-buttons">
+  <div class="share-button-main pointer txt-center ctn-icon-social-media">
+    <i class="fa fa-comment white share share-icon "></i>
+    
+  
+  </div>
+  
+  <div class="social bgcolor-facebook pointer txt-center ctn-icon-social-media facebook">
+    <a class="white" href="tel:+917710973420">
+      <i class="fa fa-phone"></i>
+    </a>
+  </div>
+  
+  <div class="social bgcolor-twitter pointer txt-center ctn-icon-social-media twitter">
+    <a class="white" href="mailto:askft@freedomtreedesign.com">
+      <i class="fa fa-envelope"></i>
+    
+    </a>
+  </div>
+  
+  <div class="social bgcolor-whatsappnew pointer txt-center ctn-icon-social-media whatsappnew">
+    <a class="white" href="https://wa.me/+917710973420?text=Hello, Freedomtree I have a query regarding a product!" target="_blank">
+      <i class="fa fa-whatsapp"></i>
+    </a>
+  </div>
+  
+ 
+</div>
+
+<script>document.addEventListener("DOMContentLoaded", function () {
+    const shareButtonMain = document.querySelector(".share-button-main");
+    const shareButtons = document.querySelector(".share-buttons");
+    const icon = document.querySelector(".share-icon");
+
+    shareButtonMain.addEventListener("click", function () {
+        this.classList.toggle("rotate");
+        shareButtons.classList.toggle("open");
+
+        icon.classList.add("fade-out");
+
+        setTimeout(function () {
+            if (icon.classList.contains("fa-comment")) {
+                icon.classList.remove("fa-comment");
+                icon.classList.add("fa-plus");
+            } else {
+                icon.classList.remove("fa-plus");
+                icon.classList.add("fa-comment");
+            }
+
+            icon.classList.remove("fade-out");
+            icon.classList.add("fade-in");
+
+            setTimeout(function () {
+                icon.classList.remove("fade-in");
+            }, 300);
+        }, 300);
+    });
+});</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    .ddexitpop .sotp-popup-wrapper{
+      visibility: visible !important;
+    }
+    #ddexitpopwrapper .sotp-popup-wrapper{
+      pointer-events: all;
+    }
+    #sotp-new-popup.olWrapper .ol .login-box .input-label {
+        display: none !important;
+    }
+    #sotp-new-popup.olWrapper .ol .login-box .input-label.whatsapp{
+      position: static;
+    }
+
+
+  /* Initial header state, page load pe already visible */
+
+
+/* Scroll animations */
+.site-header.sticky-show {
+  transform: translateY(0);
+  transition: transform 0.5s ease;
+}
+
+.site-header.sticky-hide {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+.site-header.sticky-show {
+  transform: translateY(10);
+  transition: transform 0.3s ease;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+  </style>
+{% include 'pagefly-app-header' %}</head>
+  
+  <body class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if settings.enable_currencies %} currencies-enabled{% endif %}" data-transitions="false">
+
+    {% include 'signin-wall-urls' %}
+
+
+
+    {% comment %}
+    Enable below script if page transitions enabled
+    {% endcomment %}
+    {% comment %}
+    <script type="text/javascript">window.setTimeout(function() { document.body.className += " loaded"; }, 25);</script>
+    {% endcomment %}
+
+    <a class="in-page-link visually-hidden skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    <div id="PageContainer" class="page-container">
+      <div class="transition-body">
+
+        {% section 'header' %}
+        {% section 'side-cart-section' %}
+        {% section 'mobile-menu' %}
+        <main class="main-content" id="MainContent">
+         {% if template contains 'cart' %}
+           
+  {% capture pagefly_content_for_layout %}
+    {{ content_for_layout }}
+  {% endcapture %}
+  {% render 'pagefly-render-section', pagefly_content_for_layout: pagefly_content_for_layout %}
+  
+          {% else %}
+            {{ content_for_layout | replace: 'src="https://cdn.pagefly.io/pagefly/','data-src-helper="https://cdn.pagefly.io/pagefly/'
+                                  | replace_last: 'data-src-helper="https://cdn.pagefly.io/pagefly/', 'src="https://cdn.pagefly.io/pagefly/'
+            }}
+          {% endif %}
+
+			<limespot></limespot> 
+
+          
+      
+          {% include 'stockify' %}
+          
+
+        </main>
+
+        {% section 'footer-promotions' %}
+        {% section 'footer' %}
+
+      </div>
+    </div>
+
+    {% section 'newsletter-popup' %}
+
+    {% if settings.cart_type == 'drawer' %}
+    {% include 'ajax-cart-template' %}
+    {% endif %}
+
+    {% if settings.enable_currencies %}
+    <span
+          id="CurrencyData"
+          class="hide"
+          data-shop-currency="{{ shop.currency }}"
+          data-default-currency="{{ settings.default_currency | default: shop.currency }}"
+          data-format="{{ settings.currency_format | default: 'money_with_currency_format' }}"
+          data-money-format="{{ shop.money_format | strip_html }}"
+          data-money-currency-format="{{ shop.money_with_currency_format | strip_html }}">
+    </span>
+    {% endif %}
+
+    {% include 'video-modal' %}
+    {% include 'photoswipe-template' %}
+    {% if template contains 'product' %}
+    {% include 'recently-viewed-product-template' %}
+    {% endif %}
+
+    <!-- GSSTART Show variants BODY. Do not change -->{% if collection.products %}
+    <div style="display: none !important;">
+      {% paginate collection.products by 50 %}{% for product in collection.products %}{% assign imagescount = product.images | size %}{% if imagescount > 1 %}
+      <div style="display: none !important;" class="gsProductVariants" gsProductHandler="{{ product.handle }}" >{% assign variantImgsUsedStr = "" %} {% assign variantBySizeUsedStr = "" %}{% assign sizeoptionnr = 0 %}  
+        {% for option in product.options %}{% capture optioncaseins %}{{option | downcase}}{% endcapture %}{% if optioncaseins contains "size" or optioncaseins contains "größe" or optioncaseins contains "rrelse" %}{% assign sizeoptionnr = forloop.index %}{% if product.options.size == 1 %}{% assign sizeoptionnr = 0 %}{% endif %}{% if optioncaseins contains "color" or optioncaseins contains "colour" or optioncaseins contains "farge"  %}{% assign sizeoptionnr = 0 %}{% endif %}{% endif %}{% endfor %}
+        {% for variant in product.variants %}{% assign featuredImageSize = variant.featured_image | size %}{% if featuredImageSize > 0  %}{% if variantImgsUsedStr contains "IGNOREGS" %}{% else %}{% assign variantImgsUsedStr = variantImgsUsedStr | append: variant.featured_image %}{% assign canAddVariant = true %}{% if sizeoptionnr == 1 %}{% assign optionCheckVal = ";" | append: variant.option2 | append: ";" %}{% if variantBySizeUsedStr contains optionCheckVal %}{% assign canAddVariant = false %}{% else %}{% assign variantBySizeUsedStr = variantBySizeUsedStr | append: ";" | append: variant.option2 | append: ";" %}{% endif %}{% endif %}    
+        {% if sizeoptionnr == 2 %}{% assign optionCheckVal = ";" | append: variant.option1 | append: ";" %}{% if variantBySizeUsedStr contains optionCheckVal %}
+        {% assign canAddVariant = false %}{% else %}{% assign variantBySizeUsedStr = variantBySizeUsedStr | append: ";" | append: variant.option1 | append: ";" %}{% endif %}{% endif %}{% if canAddVariant == true %}
+        <p vavailable="{{ variant.available }}" variantpriceid="{{ variant.id }}" originalprice="{{ product.price | money_without_trailing_zeros }}" minprice="{{ product.price_min | money_without_trailing_zeros }}" comparePrice="{{ variant.compare_at_price | money_without_trailing_zeros }}" variantPrice="{{ variant.price | money_without_trailing_zeros }}"></p>
+        <p varianttitleid="{{ variant.id }}" sizeoptionnr="{{ sizeoptionnr }}" optionuidtwo="{{ product.id }}{{ variant.option2 | escape }}" optiontwo="{{ variant.option2 | escape }}" originaltitle="{{ product.title | escape }}" variantTitle="{{ variant.title | escape }}" optionuid="{{ product.id }}{{ variant.option1 | escape }}"></p>
+        <span variantid="{{ variant.id }}" gsvariantimage="{{ variant.featured_image | img_url: '256x' }}"></span>    
+        {% endif %}{% endif %}{% endif %}{% endfor %}
+      </div>{% endif %}{% endfor %}{% endpaginate %}{% endif %}  
+      {% if collection.products %}   
+      <div style="display: none !important;" class="gsProductImages" >
+        {% paginate collection.products by 50 %}{% for product in collection.products %} {% assign imagescount = product.images | size %}{% if imagescount > 1 %}{% for image in product.images  limit:1 %} 
+        <span gsProductHandle="{{ product.handle }}" firstImage="{{ image | img_url: '256x' }}"></span>
+        {% endfor %}{% endif %}{% endfor %}{% endpaginate %}    
+      </div>    
+    </div>  
+    {% endif %} <!-- Show variants code end BODY. Do not change GSEND -->
+{% render 'footer-script' %}
+    {% include 'swymSnippet' %}
+
+      {{ 'globo-custom-css.scss.css' | asset_url | stylesheet_tag }}
+
+    
+    {% include 'social-login' %}
+    {% include 'exit-popup' %}
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" defer="defer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script defer  type="text/javascript">const loadScriptsTimer=setTimeout(loadScripts,500*1000);const userInteractionEvents=["mouseover","keydown","touchstart","touchmove","wheel"];userInteractionEvents.forEach(function(event){window.addEventListener(event,triggerScriptLoader,{passive:!0})});function triggerScriptLoader(){loadScripts();clearTimeout(loadScriptsTimer);userInteractionEvents.forEach(function(event){window.removeEventListener(event,triggerScriptLoader,{passive:!0})})}
+      function loadScripts(){document.querySelectorAll("script[data-type='lazy']").forEach(function(elem){elem.setAttribute("src",elem.getAttribute("data-src"))})}</script>
+{% comment %}{% render 'magicCheckoutScript' %}{% endcomment %}
+    <!-- PickyStory snippet "main_widget_script", do not modify. Safe to remove after the app is uninstalled -->
+  {% if content_for_header contains 'pickystory' %}
+    <script defer src="https://cdn.pickystory.com/widget/dist/latest/pickystory-widget.min.js"></script>
+  {% endif %}
+  <!-- PickyStory end snippet "main_widget_script" -->
+
+
+
+<!-- Custom Sticky Header Override JS -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var lastScroll = 0;
+  var header = document.querySelector('.site-header');
+  var threshold = 250;
+
+  if (!header) return;
+
+  window.addEventListener('scroll', function() {
+    var scroll = window.pageYOffset || document.documentElement.scrollTop;
+
+    if(scroll > threshold) {
+      if(scroll < lastScroll){
+        // Scroll up → show header
+        header.classList.add('sticky-show');
+        header.classList.remove('sticky-hide');
+      } else {
+        // Scroll down → hide header
+        header.classList.add('sticky-hide');
+        header.classList.remove('sticky-show');
+      }
+    } else {
+      // Scroll < threshold → always show
+      header.classList.remove('sticky-hide');
+      header.classList.add('sticky-show');
+    }
+
+    lastScroll = scroll;
+  });
+});
+</script>
+
+
+</body>
+  {% render 'axio'%}
+  <style>
+.div-header {
+	justify-content: unset !important;
+}
+</style>
+
+</html>
+

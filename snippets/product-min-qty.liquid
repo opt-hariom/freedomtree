@@ -1,0 +1,18 @@
+<!--Convert the tags into a string by joining them with COMMA - setting tags per product for minimum order amounts -->
+{% assign productTags = product.tags | join: ', ' %}
+<!--Now Check for the desired tag name-->
+{% if productTags contains 'min10' %}
+    {% include 'quantity-input', id: section_id, class:'min-qty', qty: 10, min: 10 %}
+
+{% elsif productTags contains 'min20' %}
+    {% include 'quantity-input', id: section_id, class:'min-qty', qty: 20, min: 20 %}
+
+{% elsif productTags contains 'min3' %}
+    {% include 'quantity-input', id: section_id, class:'min-qty', qty: 3, min: 3 %}
+
+{% elsif productTags contains 'min40' %}
+	{% include 'quantity-input', id: section_id, class:'min-qty', qty: 40, min: 40 %}
+{% else %}
+	{% include 'quantity-input', id: section_id, qty: 1, min: 1 %}
+
+{% endif %}

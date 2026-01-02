@@ -1,0 +1,252 @@
+<div id="NavDrawer" class="drawer drawer--left">
+  <div class="drawer__inner">
+    <ul class="mobile-nav" role="navigation" aria-label="Primary">
+
+      {% for link in section.settings.main_menu_link_list.links %}
+        {%- assign animation_row = animation_row | plus: 1 -%}
+        {%- assign child_list_handle = link.url | handleize | append: forloop.index -%}
+        {%- assign has_dropdown = false -%}
+        {%- assign has_menu_png = section.settings.show_menu_png_mobile -%}
+        {%- assign block_data = blank -%}
+        {% for block in section.blocks %}
+          {%- assign b_link = block.settings.title | handleize  -%}
+          {%- assign l_link = link.title | split: "<>" | first | replace: '<Space>', '' | handleize -%}
+            {%- if b_link == l_link -%}
+              {%- assign block_data = block.settings -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {% if link.links != blank %}
+          {%- assign has_dropdown = true -%}
+        {% endif %}
+
+        <li class="mobile-nav-item{% if has_dropdown %} in-second-level{% endif %}" style="{% if link.title contains '<Space>' %}margin-bottom: 15px;{% endif %}"> {% comment %} is-second-open {% endcomment %}
+          {% assign link_title = link.title | split: "<>" %}
+          {% if has_dropdown %}
+            <a href="{{link.url}}" class="mobile-nav-link">
+              {% if has_menu_png %}
+                {% if link.title contains section.settings.menu_link_title_mobile %}
+                  <div class="menu-png-wrapper">
+                    {% render 'srcset',
+                      src_name: section.settings.menu_png_mobile,
+                      src_alt: section.settings.menu_png_mobile,
+                      src_class: 'menu-png' 
+                    %}
+                  </div>
+                {% endif %}
+
+                {{ link_title[0] }}
+              {% endif %}
+            </a>
+            <div class="second-level">{% include 'icon-chevron-right' %}</div>
+            <div class="mobile-menu-inner">
+              <div class="menu-inner-head">
+                <div class="inner-head-back">
+                  <a href="javascript:void(0);">{% include 'icon-chevron-left' %} Back</a>
+                </div>
+                <div class="inner-head-title">
+                  {{ link_title[0] }}
+                </div>
+                <div class="inner-head-link">
+                  {% if link.url != '#' %}
+                    <a href="{{ link.url }}"> {% include 'icon-chevron-right-double' %} </a>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="menu-inner-body">
+                <ul class="menu-inner-second">
+                  {% for childlink in link.links %}
+                    {%- assign has_sub_dropdown = false -%}
+                    {%- assign grand_child_list_handle = childlink.url | handleize | append: forloop.index -%}
+                    
+                    {% if childlink.links != blank %}
+                      {%- assign has_sub_dropdown = true -%}
+                    {% endif %}
+
+                    <li class="{% if has_sub_dropdown %}in-third-level{% endif %}" style="{% if childlink.title contains '<Space>' %}margin-bottom: 15px;{% endif %}"> {% comment %} is-third-open {% endcomment %}
+                      {% if has_sub_dropdown %}
+                      <a {% if childlink.url %}href="{% if childlink.url =='#' %}javascript:void(0);{% else %}{{ childlink.url }}{% endif %}"{% else %}href="javascript:void(0);"{% endif %}>{{ childlink.title | replace:'<Space>','' | escape  }}</a>
+                        <span class="toggle-accordion"> {% include 'icon-plus' %} {% include 'icon-minus' %} </span>
+                        {% if has_sub_dropdown %}
+                          <div class="menu-inner-third">
+                            <ul>
+                              {% for grandchildlink in childlink.links %}
+                                <li>
+                                  <a href="{{ grandchildlink.url }}">
+                                    {{ grandchildlink.title | replace:'<Space>','' }}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </div>
+                        {% endif %}
+                      {% else %}
+                        <a href="{{ childlink.url }}">{{ childlink.title | replace:'<Space>','' | escape }}</a>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+
+                {% if block_data.mob_menu_img != blank %}
+                  <div class="nav-img-wrap">
+                    <a href="{{ block_data.mob_menu_link }}">
+                      <div class="image-box-wrap">
+                        <img src="{{ block_data.mob_menu_img | img_url: 'large' }}" alt="{{ block_data.mob_menu_img.alt }}">
+                      </div>
+                      <p>{{ block_data.mob_menu_title }}</p>
+                    </a>
+                  </div>
+                {% endif %}
+
+                <div class="footer-mobile-nav">
+                  <ul>
+                    {% for link in section.settings.foot_menu_link_list.links %}
+                      <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          {% else %}
+            <a href="{{ link.url }}" class="mobile-nav-link">
+              {% if link.title contains section.settings.menu_link_title_mobile %}
+                <div class="menu-png-wrapper">
+                  {% render 'srcset',
+                    src_name: section.settings.menu_png_mobile,
+                    src_alt: section.settings.menu_png_mobile,
+                    src_class: 'menu-png' 
+                  %}
+                </div>
+              {% endif %}
+              
+              {{ link_title[0] }}              
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+
+      {%- assign have_secondary_list = false -%}
+      {% if section.settings.toolbar_menu != blank or shop.customer_accounts_enabled %}
+        {%- assign have_secondary_list = true -%}
+      {% endif %}
+
+      {% if have_secondary_list %}
+        <li class="mobile-nav__item mobile-nav__item--secondary social_media">
+          <div class="grid">
+            {% if section.settings.toolbar_menu != blank %}
+              {% for link in toolbar_menu.links %}
+                {%- assign animation_row = animation_row | plus: 1 -%}
+                <div class="grid__item one-half appear-animation appear-delay-{{ animation_row }} medium-up--hide">
+                  <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            {% if shop.customer_accounts_enabled %}
+              {%- assign animation_row = animation_row | plus: 1 -%}
+              <div class="grid__item one-half appear-animation appear-delay-{{ animation_row }}">
+                <a href="/account" class="mobile-nav__link">
+                  {% if customer %}
+                    {{ 'layout.customer.account' | t }}
+                  {% else %}
+                    {{ 'layout.customer.log_in' | t }}
+                  {% endif %}
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+    </ul>
+    <div class="footer-mobile-nav">
+      <ul>
+        {% for link in section.settings.foot_menu_link_list.links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="currency-change">
+      {% include 'currency-picker', picker_id: 'drawer', currency_class: 'currency-picker--drawer' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Mobile menu",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Main mobile menu"
+      },
+      {
+        "type": "link_list",
+        "id": "main_menu_link_list",
+        "label": "Navigation mobile"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_menu_png_mobile",
+        "label": "Show menu png",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "menu_link_title_mobile",
+        "label": "Menu link title",
+        "info": "Enter the title for the menu link on which the menu png will be displayed"
+      },
+      {
+        "type": "image_picker",
+        "id": "menu_png_mobile",
+        "label": "Menu png"
+      },
+      {
+        "type": "header",
+        "content": "Footer mobile menu"
+      },
+      {
+        "type": "link_list",
+        "id": "foot_menu_link_list",
+        "label": "Navigation footer mobile"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "mobilemenuimage",
+        "name": "Mobile menu image",
+        "settings": [
+          {
+            "id": "title",
+            "label": "Navigation title",
+            "type": "text"
+          },
+          {
+            "type": "header",
+            "content": "Image section"
+          },
+          {
+            "id": "mob_menu_img",
+            "label": "Image",
+            "type": "image_picker"
+          },
+          {
+            "id": "mob_menu_link",
+            "label": "URL",
+            "type": "url"
+          },
+          {
+            "id": "mob_menu_title",
+            "label": "Title",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Mobile menu"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,144 @@
+<!--  Magic Checkout Code Starts -->
+
+<script>
+//    window.widgetIDForMagicCheckout = “shopify-section-header”;
+//    window.widgetClassForMagicCheckout = “shopify-section”;
+//    window.configForMagicCheckout = {
+//     display: {
+//         sequence: [“cod”]
+//     }
+//   };
+ window.nameForMagicCheckout = "Freedom Tree";
+ window.onDismissMagiCheckout = () => {
+ 		document.getElementsByClassName('magic-button')[0]?.classList.remove("btn--loading");
+  document.getElementsByClassName('normal-button')[0]?.classList.remove("btn--loading");
+}
+
+// window.onCompleteMagiCheckout = (id, price) => {
+// }
+window.addEventListener('load',checkBoxCheck);
+              function checkBoxCheck(event){
+
+                if(document.getElementById('giftCheck1')){
+                  document.getElementById('giftCheck1').checked=false;
+                }
+                
+              }
+
+
+
+
+function handleInjectedDivs(mutationsList, observer) {
+  mutationsList.forEach(function(mutation) {
+    if (mutation.type === 'childList') {
+      mutation.addedNodes.forEach(function(node) {
+        if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('huskiAppsWiggle')) {
+          // Execute your desired function here
+          // console.log('New div injected:', node);
+          try{
+            document.getElementById('giftCheck').checked = true;
+        }
+    
+        catch(e){
+          console.log(e);
+        }
+        }
+      });
+    }
+  });
+}
+
+// Create a new MutationObserver instance
+var observer = new MutationObserver(handleInjectedDivs);
+
+// Start observing changes in the entire document's subtree
+observer.observe(document.documentElement, {
+  childList: true,
+  subtree: true
+});
+</script>
+  <script>
+              function checkGiftCard1(){
+              console.log('CheckGiftCard called')
+              document.getElementsByClassName('normal-button')[0]?.classList.toggle("d-block");
+              document.getElementsByClassName('magic-button')[0]?.classList.toggle("d-none");
+              document.getElementsByClassName('magic-button')[0]?.classList.remove("btn--loading");
+  document.getElementsByClassName('normal-button')[0]?.classList.remove("btn--loading");
+               }
+</script>
+
+   
+<input id="rzpKey" type="hidden" name="rzpKey" value="rzp_live_OG9zcwGxe8DZ2e">
+  
+<script src="https://cdn.razorpay.com/static/shopify/analytics.js" gtag-conversion-id="AW-742819723" gtag-conversion-label="PgW8COPapKkBEIuPmuIC"></script>
+<script src="https://cdn.razorpay.com/static/shopify/magic-rzp.js" data-email="{{ customer.email }}" data-phonenumber="{{ customer.phone }}"></script>
+  
+  
+      
+<div id="rzp-spinner-backdrop">
+	<div id="rzp-spinner">
+  		<div id="loading-indicator">.</div>
+	</div>
+</div>
+ 
+
+<style>
+  #rzp-spinner-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0);
+    visibility: hidden;
+    opacity: 0;
+  }
+  #rzp-spinner-backdrop.show {
+    visibility: visible;
+    opacity: 0.4;
+  }
+  #rzp-spinner {
+    visibility: hidden;
+    opacity: 0;
+    /* positioning and centering */
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+    z-index: 10000;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  #rzp-spinner.show {
+    visibility: visible;
+    opacity: 1;
+  }
+  @keyframes rotate {
+    0% {
+      transform: rotate(0);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  #loading-indicator {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    border: 4px solid;
+    border-color: rgb(59, 124, 245) transparent rgb(59, 124, 245) rgb(59, 124, 245) !important;
+    animation: 1s linear 0s infinite normal none running rotate;
+    margin-top: 2px;
+    box-sizing: content-box;
+  }
+ </style>
+    
+  
+<!--  Magic Checkout Code Ends -->
+
+
+

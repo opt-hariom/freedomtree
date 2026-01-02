@@ -1,0 +1,47 @@
+<!------ Product snippet ------->
+
+<div class="product-wrapper">
+  <div class="product-details">
+
+    {% comment %}Product image {% endcomment%}
+    <a href="{{product.url | within: collection}}">
+      <div class="product-image">
+        {% if product.featured_image != blank %}
+          <div class="image">
+            {% render 'srcset', src_name:product.images.last src_alt:product.images.last.alt ,show_image_loader:true  %}
+          </div>
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
+    </a>
+
+    {% comment %}Product information {% endcomment %}
+    <div class="product-info-wrapper">
+      <div class="product-description">
+        <div class="title"><a href="{{product.url | within: collection}}" class="link-product">{{ product.title }}</a></div>
+      </div>
+      {% if product.available %}
+        <div class="product-price-wrapper">
+          <div class="product-price">
+            {% if product.price_varies %} 
+              <div class="price-range-wrapper">
+                <span class="min-price price-wrapper">{{ product.price_min | money_without_trailing_zeros | remove: ',' }}</span> 
+                <span class="dash">-</span>
+                <span class="max-price price-wrapper">{{ product.price_max | money_without_trailing_zeros | remove: ',' }}</span>
+              </div>
+            {% else %}
+              <div class="regular-price-wrapper">
+                <div class="main-price price-wrapper">
+                  {{ product.price | money_without_trailing_zeros | remove: ',' }}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <p class="product-out-of-stock">Out of stock</p>
+      {% endif %}
+    </div>
+  </div>
+</div>

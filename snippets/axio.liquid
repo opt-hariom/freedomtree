@@ -1,0 +1,40 @@
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+  
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  assign money_price =  price  | divided_by: 100
+-%}
+
+
+<script defer type="text/javascript" src="https://pl-widget.capitalfloat.com/assets/widget/widget.js"></script>
+<script defer>
+        let _w369 = new w369({
+            button: {
+                show: true,
+                preferredLabel: '-1',
+                onClickCallBack: null
+            },
+            merchant: {
+                name: 'Freedom Tree',
+                code: 'a2848fcb-2d3e-458d-8415-f1753939302d',
+                productMetaData: {
+                    type: '1',
+                    theme: '2'
+                },
+                amount: {{money_price}},
+                preferredTenure: 6
+            },
+            showCheckoutLine: true,
+            tagLine: {
+                text: 'Buy on w369_tenure interest-free EMIs of w369_price with',
+                showText: false,
+                defaultText: 'Buy on interest-free EMIs with'
+            },
+            environment: "prod"
+        });
+    </script>

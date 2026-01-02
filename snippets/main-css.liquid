@@ -1,0 +1,226 @@
+<style>
+.h-full{
+  height: 100%;
+}
+
+.share-buttons {
+  display: flex;
+  position: fixed;
+  z-index:9999;
+}
+
+.share-buttons .share-button-main:before {
+  content: none;
+}
+
+.share-buttons .share-button-main {
+  background-color: #09ae62;
+  bottom: 20px;
+  cursor: pointer;
+  right: 10px;
+  margin: 10px;
+  position: fixed;
+  z-index: 9999;
+}
+
+.share-buttons .social {
+  bottom: 20px;
+  right: 10px;
+  margin: 10px;
+  position: fixed;
+  transition: bottom 0.3s ease;
+  z-index: 99;
+}
+
+.share-buttons.open .facebook {
+bottom: 90px;
+}
+
+.share-buttons.open .twitter {
+  bottom: 160px;
+}
+
+.share-buttons.open .whatsappnew {
+  bottom: 230px;
+}
+
+
+
+.ctn-icon-social-media:before {
+  content: '';
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 100%;
+  transition: 0.3s ease all;
+  width: 100%;
+  z-index: 1;
+}
+
+.ctn-icon-social-media {
+  border-radius: 50%;
+  border: 3px solid transparent;
+  box-sizing: content-box;
+  font-size: 1.5em;
+  height: 2.1em;
+  line-height: 2.1em;
+  overflow: hidden;
+  position: relative;
+  width: 2.1em;
+  z-index: 2;  
+}
+
+.ctn-icon-social-media a i,
+.icon-go-to-up-footer {
+  position: relative;
+  transition: 0.3s ease all;
+  z-index: 3;
+}
+
+.ctn-icon-social-media:hover > a i,
+.ctn-icon-social-media:focus > a i,
+.ctn-icon-social-media:active > a i,
+.ctn-icon-social-media:hover > .icon-go-to-up-footer,
+.ctn-icon-social-media:focus > .icon-go-to-up-footer {
+  transform: rotateY(360deg);
+}
+
+.ctn-icon-social-media:hover:before,
+.ctn-icon-social-media:focus:before,
+.ctn-icon-social-media:active:before {
+  background-color: #ffffff;
+  top: 0;
+}
+
+.bgcolor-facebook:hover > a i,
+.bgcolor-facebook:focus > a i,
+.bgcolor-facebook:active > a i {
+  color: #3b5998;
+}
+
+.bgcolor-rss:hover > a i,
+.bgcolor-rss:focus > a i,
+.bgcolor-rss:active > a i {
+  color: #ff4500;
+}
+
+.bgcolor-twitter:hover > a i,
+.bgcolor-twitter:focus > a i,
+.bgcolor-twitter:active > a i {
+  color: #55acee;
+}
+
+.bgcolor-whatsappnew:hover > a i,
+.bgcolor-whatsappnew:focus > a i,
+.bgcolor-whatsappnew:active > a i {
+  color: #25d366;
+}
+
+.bgcolor-github:hover > i,
+.bgcolor-github:focus > i,
+.bgcolor-github:active > i {
+  color: #000;
+}
+
+.bgcolor-github:active > .icon-go-to-up-footer {
+  transform: translateY(-5px);
+  transition: 0.3s ease all;
+}
+
+.txt-center {
+  text-align: center;
+}
+
+.white {
+  color: #fff;
+}
+
+.bgcolor-facebook {
+  background-color: #3b5998;
+}
+
+.bgcolor-github {
+  background-color: #000000;
+}
+
+.bgcolor-google-plus {
+  background-color: #dd4b39;
+}
+
+.bgcolor-linkedin {
+  background-color: #007bb5;
+}
+
+.bgcolor-pinterest {
+  background-color: #cb2027;
+}
+
+.bgcolor-rss {
+  background-color: #ff4500;
+}
+
+.bgcolor-skype {
+  background-color: #00aff0;
+}
+
+.bgcolor-snapchat {
+  background-color: #fffc00;
+}
+
+.bgcolor-spotify {
+  background-color: #00e461;
+}
+
+.bgcolor-tumblr {
+  background-color: #32506d;
+}
+
+.bgcolor-twitter {
+  background-color: #55acee;
+}
+
+.bgcolor-whatsappnew {
+  background-color: #25d366;
+}
+
+.bgcolor-youtube {
+  background-color: #ff0000;
+}
+
+.bgcolor-white {
+  background-color: #ffffff;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.share-button-main i {
+  transition-duration: 1s;
+  transform: rotate(0deg);
+}
+
+.share-button-main {
+  transition: 0.2s ease all;
+  transform: rotate(0deg);
+}
+
+.rotate {
+  transition: 0.3s ease all;
+  transform: rotate(225deg);
+}
+
+.share-icon {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.share-icon.fade-out {
+  opacity: 0;
+  transform: scale(0.5) rotate(90deg);
+}
+
+.share-icon.fade-in {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+</style>

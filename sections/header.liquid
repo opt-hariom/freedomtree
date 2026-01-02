@@ -1,0 +1,877 @@
+{%- assign main_menu = linklists[section.settings.main_menu_link_list] -%}
+{%- assign toolbar_menu = linklists[section.settings.toolbar_menu] -%}
+
+{%- assign logo_alignment = 'left' -%}
+{% if section.settings.main_menu_alignment == 'center-left' or section.settings.main_menu_alignment == 'center-split' or section.settings.main_menu_alignment == 'center' or section.settings.main_menu_alignment == 'center-drawer' %}
+  {%- assign logo_alignment = 'center' -%}
+{% endif %}
+
+{%- assign dropdown_alignment = 'left' -%}
+{% if section.settings.main_menu_alignment == 'left-center' or section.settings.main_menu_alignment == 'center-split' or section.settings.main_menu_alignment == 'center' %}
+  {%- assign dropdown_alignment = 'center' -%}
+{% endif %}
+
+{%- assign template_name = template | replace: '.', ' ' | truncatewords: 2, '' | handle -%}
+
+{%- assign sticky_header = false -%}
+{% if section.settings.header_style == 'sticky' %}
+  {%- assign sticky_header = true -%}
+{% endif %}
+{%- assign overlay_header = false -%}
+{%- assign has_logo = false -%}
+{% if template_name == 'index' and section.settings.sticky_index %}
+  {%- assign overlay_header = true -%}
+{% endif %}
+{% if template_name == 'collection' and collection.image and section.settings.sticky_collection %}
+  {%- assign overlay_header = true -%}
+{% endif %}
+
+{% style %}
+  .site-nav__link,
+  .site-nav__dropdown-link:not(.site-nav__dropdown-link--top-level) {
+    font-size: {{ settings.type_navigation_size }}px;
+  }
+
+  {% if settings.type_navigation_size < 18 %}
+    .site-nav__link {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+  {% endif %}
+{% endstyle %}
+
+<div data-section-id="{{ section.id }}" data-section-type="header-section">
+  {% if overlay_header %}
+    {% include 'announcement-bar' %}
+  {% endif %}
+
+  {% unless overlay_header %}
+    {% include 'announcement-bar' %}
+  {% endunless %}
+  
+  
+  {% unless overlay_header %}
+    {% if section.settings.toolbar_currencies or section.settings.toolbar_social or section.settings.toolbar_menu != blank %}
+      {% include 'toolbar', overlay_header: overlay_header  %}
+    {% endif %}
+  {% endunless %}
+
+  <div class="header-sticky-wrapper">
+    <div class="header-wrapper{% if overlay_header %} header-wrapper--sticky is-light{% endif %}">
+
+      {% if overlay_header %}
+        {% if section.settings.toolbar_currencies or section.settings.toolbar_social or section.settings.toolbar_menu != blank %}
+          {% include 'toolbar', overlay_header: overlay_header  %}
+        {% endif %}
+      {% endif %}
+      <header
+        class="site-header{% if settings.type_navigation_style == 'heading' %} site-header--heading-style{% endif %}"
+        data-sticky="{{ sticky_header }}">
+        <div class="page-width">
+          <div
+            class="header-layout header-layout--{{ section.settings.main_menu_alignment }}"
+            data-logo-align="{{ logo_alignment }}">
+
+            {% if logo_alignment == 'left' %}
+              <div class="header-item header-item--logo">
+                {% include 'header-logo-block' %}
+              </div>
+            {% endif %}
+
+            {% if logo_alignment == 'left' and section.settings.main_menu_alignment != 'left-drawer' %}
+              <div class="header-item header-item--navigation{% if section.settings.main_menu_alignment == 'left-center' %} text-center{% endif %}">
+                {% include 'header-desktop-nav' %}
+              </div>
+            {% endif %}
+
+            {% if logo_alignment == 'center' %}
+              <div class="header-item header-item--left header-item--navigation">
+                {% if section.settings.main_menu_alignment == 'center' or section.settings.main_menu_alignment == 'center-split' %}
+                  {% if section.settings.header_search_enable %}
+                    <div class="site-nav small--hide">
+                     <!--  <a href="/search" class="site-nav__link site-nav__link--icon js-search-header js-no-transition">
+                        {% include 'icon-search' %}
+                        <span class="icon__fallback-text">{{ 'general.search.title' | t }}</span>
+                      </a> -->
+                      <div class="search_new_div">
+                        <form action="/search" method="get" class="site-header__search-form" role="search">
+                          <input type="search" name="q" value="" placeholder="Search our store" class="site-header__search-input site-nav__link--icon js-search-header" aria-label="Search our store">
+                          <input type="hidden" id="search_text" value="">
+                           <button type="submit" class="text-link site-header__search-btn">
+                            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-search" viewBox="0 0 64 64"><path d="M47.16 28.58A18.58 18.58 0 1 1 28.58 10a18.58 18.58 0 0 1 18.58 18.58zM54 54L41.94 42"></path></svg>
+                            <span class="icon__fallback-text">Search</span>
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endif %}
+
+                {% if section.settings.main_menu_alignment == 'center-left' %}
+                  {% include 'header-desktop-nav' %}
+                {% endif %}
+
+                <div class="site-nav{% unless section.settings.main_menu_alignment == 'center-drawer' %} medium-up--hide{% endunless %}">
+                  <button
+                    type="button"
+                    class="site-nav__link site-nav__link--icon js-drawer-open-nav"
+                    aria-controls="NavDrawer">
+                    {% include 'icon-hamburger' %}
+                    <span class="icon__fallback-text">{{ 'general.drawers.navigation' | t }}</span>
+                  </button>
+                  <button type="button" class="drawer__close-button js-drawer-close">
+                    {% include 'icon-close-bold' %}
+                  </button>
+                </div>
+              </div>
+
+              {% if section.settings.main_menu_alignment == 'center-split' %}
+                {% include 'header-split-nav' %}
+              {% endif %}
+
+              {% if section.settings.main_menu_alignment != 'center-split' %}
+                <div class="header-item header-item--logo">
+                  {% include 'header-logo-block' %}
+                </div>
+              {% endif %}
+            {% endif %}
+
+            <div class="header-item header-item--icons">
+              {% include 'header-icons' %}
+            </div>
+          </div>
+
+          {% if section.settings.main_menu_alignment == 'center' %}
+            <div class="text-center top_menu_section">
+              {% include 'header-desktop-nav-1' %}
+            </div>
+          {% endif %}
+        </div>
+        {% comment %}
+        <div class="site-header__search-container">
+          <div class="site-header__search">
+            <div class="page-width">
+              <form action="/search" method="get" class="site-header__search-form" role="search">
+                {% if settings.search_results == 'products' %}
+                  <input type="hidden" name="type" value="product">
+                {% endif %}
+                <button type="submit" class="text-link site-header__search-btn">
+                  {% include 'icon-search' %}
+                  <span class="icon__fallback-text">{{ 'general.search.submit' | t }}</span>
+                </button>
+                <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" class="site-header__search-input" aria-label="{{ 'general.search.placeholder' | t }}">
+              </form>
+              <button type="button" class="js-search-header-close text-link site-header__search-btn">
+                {% include 'icon-close' %}
+                <span class="icon__fallback-text">{{ 'general.accessibility.close_modal' | t | json }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        {% endcomment %}
+
+           <div class="site-header__search-container">
+          <div class="site-header__search">
+            <div class="page-width">
+              <form  action="/search" method="get" class="site-header__search-form" role="search">
+                {% if settings.search_results == 'products' %}
+                  <input type="hidden" name="type" value="product">
+                {% endif %}
+                <button type="submit" class="text-link site-header__search-btn">
+                  {% include 'icon-search' %}
+                  <span class="icon__fallback-text">{{ 'general.search.submit' | t }}</span>
+                </button>
+                <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" class="site-header__search-input" aria-label="{{ 'general.search.placeholder' | t }}">
+                <input type="hidden" id="search_text" value="">
+              </form>
+              <button type="button" class="js-search-header-close text-link site-header__search-btn">
+                {% include 'icon-close' %}
+                <span class="icon__fallback-text">{{ 'general.accessibility.close_modal' | t | json }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="search-result  predictive-search-results"> 
+            <div class="load_nf">
+             <div class="loader"></div>
+            <div class="nrf"></div>
+            </div>
+            <div class="results_wrapper_outer">
+            <div class="results_wrapper"> 
+            <div id="collections"></div>
+            <div id="products"></div>
+            
+            <!-- <div id="pages"></div> -->
+            <div id="articles"></div>
+            </div>
+            <div class="collection_menu" style="display:flex">
+              <div class="best_seller_div">
+              
+              {%- assign min = 7 -%}
+                {%- assign max = 20 -%}
+                {%- assign diff = max | minus: min -%}
+                {%- assign random_number = "now" | date: "%N" | modulo: diff | plus: min -%}
+
+              {% for product in collections[section.settings.bestseller_collection].products limit:7 %}
+                 {% if forloop.first == true %}
+                <div id="best_seller_title_label">BestSellers</div>
+                {% endif %}
+              <div class="best_seller_item">
+               <div class="best_seller_item_image">
+                <a href="{{product.url}}"><img src="{{ product.featured_image|img_url:'70x70' }}"alter="image"/></a>
+                </div>
+                <div class="best_seller_item_title">
+                  <p><a href="{{product.url}}">{{ product.title }}</a></p>
+                </div>
+              </div>
+              
+              {% endfor %}
+              </div>
+               <div class="tainding_div">
+              
+              {%- assign min = 7 -%}
+                {%- assign max = 20 -%}
+                {%- assign diff = max | minus: min -%}
+                {%- assign random_number = "now" | date: "%N" | modulo: diff | plus: min -%}
+
+              {% for product in collections[section.settings.trending_collection].products limit: 7 %}
+                     {% if forloop.first == true %}
+                 <div id="best_seller_title_labell">New Arrivals</div>
+                 {% endif %}
+              <div class="best_seller_item">
+               <div class="best_seller_item_image">
+                  <img src="{{ product.featured_image|img_url:'70x70' }}"alter="image"/>
+                </div>
+                <div class="best_seller_item_title">
+                  <p>{{ product.title }}</p>
+                </div>
+              </div>
+              
+              {% endfor %}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+<div class="bottom_menu_nav">
+  {% include 'header-desktop-nav' , show_menu_png: section.settings.show_menu_png %}
+</div>
+      </header>
+    </div>
+  </div>
+
+  
+</div>
+<style>
+
+  .bottom_menu_nav .grid__item.medium-up--one-quarter .nav-seprator {
+    margin: 15px 0 15px 0;
+}
+.bottom_menu_nav {
+  background: #455360;
+  text-align: center;
+}
+ .bottom_menu_nav .site-nav--has-dropdown:hover > a{
+    background-color: unset;
+   color: #fff !important;
+  }
+  .bottom_menu_nav .site-nav .site-nav__link {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 26px;
+  text-align: center;
+  color: #FFFFFF;
+  }
+.site-nav__link.site-nav__link--icon.india_make_india #india_make_india_icon {
+  height: 27px;
+}
+.search_new_div .site-header__search-input {
+  border: 1px solid;
+  width: 100%;
+}
+.search_new_div .text-link.site-header__search-btn {
+  border: 1px solid;
+    border-left-color: currentcolor;
+    border-left-style: solid;
+    border-left-width: 1px;
+  border-left: 0px;
+  width: 60px;
+}
+  .search_new_div .site-header__search-input {
+  border: 1px solid;
+    border-right-color: currentcolor;
+    border-right-style: solid;
+    border-right-width: 1px;
+  width: 100%;
+  border-right: 0px;
+}
+  .social_media {
+    display: none;
+}
+  .mobile-nav__social-item {
+    -ms-flex: 0 1 15.33%;
+    flex: 0 1 15.33%!important;
+    text-align: center;
+    border: 1px solid #e8e8e1;
+    margin: 0 4px 3px!important;
+}
+.mobile-nav__social a {
+    display: block;
+    padding: 6px 3px!important;
+}
+.bottom_menu_nav .site-nav__link--underline:after {
+    bottom: 0px;
+    border-bottom: 6px solid #545454;
+}  
+ 
+
+/*   .bottom_menu_nav .grid__item.medium-up--one-quarter {
+    flex: 1 0 25%;
+    margin-bottom: 25px;
+}
+   .bottom_menu_nav .grid.grid--center{
+         display: flex;
+    flex-wrap: wrap;
+   } */
+  </style>
+
+{% schema %}
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "select",
+        "id": "main_menu_alignment",
+        "label": "Header layout",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Logo left, menu left"
+          },
+          {
+            "value": "left-center",
+            "label": "Logo left, menu center"
+          },
+          {
+            "value": "left-drawer",
+            "label": "Logo left, menu drawer"
+          },
+          {
+            "value": "center-left",
+            "label": "Logo center, menu left"
+          },
+          {
+            "value": "center-split",
+            "label": "Logo center, menu split"
+          },
+          {
+            "value": "center",
+            "label": "Logo center, menu below"
+          },
+          {
+            "value": "center-drawer",
+            "label": "Logo center, menu drawer"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "header_style",
+        "label": "Header style",
+        "default": "normal",
+        "options": [
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "sticky",
+            "label": "Sticky"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "sticky_index",
+        "label": "Overlay header over home page",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "sticky_collection",
+        "label": "Overlay header over collection",
+        "info": "(if collection image is enabled)",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "header_search_enable",
+        "label": "Show search icon"
+      },
+      {
+        "type": "header",
+        "content": "Toolbar"
+      },
+      {
+        "type": "link_list",
+        "id": "toolbar_menu",
+        "label": "Navigation",
+        "info": "This menu won't show dropdown items"
+      },
+      {
+        "type": "header",
+        "content": "Top menu"
+      },
+      {
+        "type": "link_list",
+        "id": "toolbar_menu_top",
+        "label": "Top Navigation",
+        "info": "Top Menu"
+      },
+      {
+        "type": "header",
+        "content": "buttom menu"
+      },
+      {
+        "type": "link_list",
+        "id": "toolbar_menu_buttom",
+        "label": "Buttom Navigation",
+        "info": "Buttom Menu"
+      },
+      {
+        "type": "checkbox",
+        "id": "toolbar_social",
+        "label": "Show social icons"
+      },
+      {
+        "type": "checkbox",
+        "id": "toolbar_currencies",
+        "label": "Show currency converter",
+        "info": "Must be enabled in 'Cart and currencies'"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_menu_png",
+        "label": "Show menu png",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "menu_link_title",
+        "label": "Menu link title",
+        "info": "Enter the title for the menu link on which the menu png will be displayed"
+      },
+      {
+        "type": "image_picker",
+        "id": "menu_png",
+        "label": "Menu png",
+        "info": "Upload the menu png for the menu link"
+      },
+      {
+        "type": "header",
+        "content": "Announcement bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "announcement_compact",
+        "label": "Use compact style"
+      },
+            {
+        "type": "collection",
+        "id": "bestseller_collection",
+        "label": "Best Seller Collection menu"
+      },
+      {
+        "type": "collection",
+        "id": "trending_collection",
+        "label": "Traindng Collection menu"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "logo",
+        "name": "Logo",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Logo"
+          },
+          {
+            "type": "image_picker",
+            "id": "logo-inverted",
+            "label": "White logo",
+            "info": "Used when on top of an image"
+          },
+          {
+            "type": "range",
+            "id": "desktop_logo_width",
+            "label": "Desktop logo width",
+            "default": 200,
+            "min": 100,
+            "max": 400,
+            "step": 10,
+            "unit": "px"
+          },
+          {
+            "type": "range",
+            "id": "mobile_logo_width",
+            "label": "Mobile logo width",
+            "default": 140,
+            "min": 60,
+            "max": 200,
+            "step": 10,
+            "unit": "px",
+            "info": "Set as a max-width, may appear smaller"
+          }
+        ]
+      },
+      {
+        "type": "announcement",
+        "name": "Announcement",
+        "limit": 3,
+        "settings": [
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Heading",
+            "default": "Hassle-free returns"
+          },
+          {
+            "type": "text",
+            "id": "link_text",
+            "label": "Text",
+            "default": "30-day postage paid returns"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Link"
+          }
+        ]
+      },
+      {
+      "type": "megamenu",
+        "name": "Megamenu",
+        "settings": [
+          {
+            "id": "title",
+            "label": "Navigation title",
+            "type": "text"
+          },
+          {
+            "type": "header",
+            "content": "Image section"
+          },
+          {
+            "id": "first_menu_img",
+            "label": "Image 1",
+            "type": "image_picker"
+          },
+          {
+            "id": "first_image_link",
+            "label": "URL 1",
+            "type": "url"
+          },
+          {
+            "id": "first_image_title",
+            "label": "Title 1",
+            "type": "text"
+          },
+          {
+            "id": "second_menu_img",
+            "label": "Image 2",
+            "type": "image_picker"
+          },
+          {
+            "id": "second_image_link",
+            "label": "URL 2",
+            "type": "url"
+          },
+          {
+            "id": "second_image_title",
+            "label": "Title 2",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "default": {
+      "settings": {}
+    }
+  }
+{% endschema %}
+
+
+<style>
+  
+/*  new code  */
+.rwo_full .results_wrapper {
+    padding: 0 30px 0 0;
+    display: flex;
+    width:100% !important;
+}
+
+.rwo_full #products,.rwo_full #collections,.rwo_full #pages, #articles {
+    
+    margin: 0px 10px 0 0;
+}
+.rwo_full #collections {
+    margin: 0px 20px 0 20px;
+}
+.rwo_full #products_title_label,.rwo_full #collections_title_label,.rwo_full #pages_title_label {
+    margin: 0px 0px 0px 0px;
+}
+.rwo_full #collections .image_search_product {
+    display: none;
+}
+.rwo_full #collections p#title_search_product_text {
+    padding: 0px;
+} 
+  
+/* end new   */
+  
+.nrf p {
+    text-align: center;
+    font-size: 25px;
+    margin: 25px;
+}  
+ #title_search_product_text {
+    margin: 0px;
+}
+  .is-active .site-header__search {
+    height: 115px;
+}
+.search-result.predictive-search-results{
+   display:none;
+}
+.site-header__search-container.is-active .search-result.predictive-search-results {
+/*     background-color: #fff;
+    border-top: 1px solid #90909021;
+    padding-top: 25px;
+    height: 400px;
+    overflow-y: scroll;
+    display: block;
+    padding: 10px 40px 0 40px; */
+    background-color: #fff;
+    border-top: 1px solid #90909021;
+    height: 490px;
+    display: block;
+    overflow: scroll;
+    padding: 10px 40px 0 40px;
+}
+  #products ,#collections,#pages,#articles{
+    width: 100%;
+}
+  .search_res_products {
+    min-height: 80px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    border-bottom: 1px solid #efefef;
+}
+  .image_search_product img,#collections img,#pages img,#articles img {
+    width: 70px;
+  //  height: 70px;
+    max-width: unset;
+}
+  .title_search_product #title_search_product_text {
+    padding-left: 30px;
+}
+  .site-header-sticky .site-header__search-container {
+    overflow: visible;
+}
+ #products_title_label,#best_seller_title_label {
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+ #collections_title_label,#pages_title_label,#best_seller_title_labell {
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    margin-top: 0px;
+}
+.loader img {
+    width: 30%;
+    margin: 0 auto;
+    text-align: center;
+}
+ .loader {
+    text-align: center;
+}
+  
+.tainding_div {
+    margin: 0px 0px 0 50px;
+}
+  
+.best_seller_item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    border-bottom: 1px solid #efefef;
+}
+  .best_seller_item_image img {
+  width: 70px;
+  //  height: 70px; 
+  max-width: unset;
+}
+  
+.best_seller_item_title p {
+    padding-left: 30px;
+}
+
+.best_seller_item_title p {
+    margin: 0px;
+}
+  .results_wrapper_outer {
+/*     display: flex;
+    justify-content: center; */
+}
+  .results_wrapper {
+    width: 50%;
+}
+  .collection_menu {
+    width: 100%;
+}
+  .collection_menu.hide_cat {
+    display: none !important;
+}
+  .results_wrapper {
+    padding: 0 30px 0 0;
+}
+#collections a#search_url .search_res_products {
+/*     min-height: 80px; */
+    padding: 10px 0 10px 0;
+} 
+/* .site-header__search-input,#products_title_label, #best_seller_title_label {
+    font-family: 'poppin';
+} */
+ .site-header-sticky .site-header {
+    padding: 0px 0;
+}
+.bottom_menu_nav .nav-seprator {
+    height: 100%;
+}
+.top_menu_section .site-nav--has-dropdown>.site-nav__link {
+    font-weight: 400;
+    font-size: 15px;
+    line-height:0px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000000;
+    border-right: 1px solid #000;
+} 
+.top_menu_section .nav-seprator {
+    height: 100%;
+}
+.bottom_menu_nav .site-nav--has-dropdown>.site-nav__link{
+  border-right:unset;
+  position: relative !important;
+}
+
+.bottom_menu_nav .site-nav--has-dropdown>.site-nav__link .menu-png-wrapper {
+  width: 20px;
+  position: absolute;
+  top: 6px;
+  right: 0;
+}
+
+.bottom_menu_nav .site-nav--has-dropdown>.site-nav__link .menu-png-wrapper img {
+  height: auto !important;
+}
+
+.top_menu_section  .site-nav__dropdown {
+    z-index: 99999999;
+}
+.top_menu_section .site-nav__link--underline:after {
+    bottom: -5px;
+}
+.top_menu_section {
+    margin-bottom: 11px;
+   margin-top: 22px;
+} 
+  .top_menu_section .site-nav__item:last-child a {
+    border-right: unset;
+    
+}
+.top_sale_top{
+   border-right: unset;
+}
+.bottom_menu_nav .site-nav--has-dropdown .site-nav__link--underline:after {
+    border-bottom-color: #fff;
+} 
+.bottom_menu_nav .site-nav__dropdown a {
+    margin-left: 0px;
+}  
+.bottom_menu_nav .site-nav__dropdown .h5 span,.bottom_menu_nav .site-nav__dropdown .h5 a {
+    padding: 13px;
+    font-size: 16px !important;
+    display: block;
+    margin-left: 0;
+    font-weight: 500;
+    text-decoration: underline;
+} 
+   @media only screen and (max-width:600px) {
+ 
+ .site-header__search-container.is-active .search-result.predictive-search-results {
+    background-color: #fff;
+    border-top: 1px solid #90909021;
+    height: 505px;
+    display: block;
+    overflow: scroll;
+    padding: 10px 40px 0 40px;
+}
+   }
+  
+ @media only screen and (max-width: 768px) {
+   .header-layout.header-layout--center {
+    margin: 0px 0 0 0;
+}
+   .top_menu_section {
+    display: none;
+}
+   #collections a:nth-of-type(1n+6) {
+    display: none;
+}
+ 
+ .site-header__search-container.is-active .search-result.predictive-search-results {
+    background-color: #fff;
+    border-top: 1px solid #90909021;
+    height: 505px;
+    display: block;
+    overflow: scroll;
+    padding: 10px 40px 0 40px;
+}
+   
+   
+ .results_wrapper_outer {
+    display: block !important;
+    justify-content: unset !important;
+}
+.results_wrapper {
+    padding: 0px !important;
+}
+
+.results_wrapper {
+    width: 100% !important;
+}
+.collection_menu {
+    width: 100% !important;
+}
+.collection_menu,.rwo_full .results_wrapper {
+    display: flex;
+    flex-direction: column;
+}
+.tainding_div,.rwo_full #collections {
+    margin: 0px !important;
+} 
+  .is-active .site-header__search {
+    height: 90px;
+}   
+   
+} 
+</style> 

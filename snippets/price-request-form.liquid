@@ -1,0 +1,43 @@
+<div class="price-req-form-layout hide">
+    <div class="price-req-form-wrap">
+        <h3 class="title">Let’s get in touch
+            <span class="close-price-req-form">
+                <svg data-aid="icon-cancel" width="16" height="16" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg" class="no-touch-hover:group-hover:[transform:scale(1.125)] transition-transform duration-200">
+                <path class="fill-current" fill-rule="evenodd" clip-rule="evenodd" d="M0.0732422 5.3765C-0.0244141 5.47416 -0.0244141 5.63242 0.0732422 5.73008C0.170898 5.82771 0.329224 5.82771 0.426758 5.73008L2.90173 3.25517L5.37659 5.73008C5.43066 5.78413 5.5033 5.80827 5.57397 5.8025C5.63098 5.79783 5.68665 5.77369 5.73022 5.73008C5.82788 5.63245 5.82788 5.47416 5.73022 5.37653L3.25525 2.90159L5.7301 0.426765C5.82776 0.32914 5.82776 0.170845 5.7301 0.0732193C5.63245 -0.0244064 5.47424 -0.0244064 5.37659 0.0732193L2.90173 2.54807L0.42688 0.0732498C0.329224 -0.0244064 0.171021 -0.0244064 0.0733643 0.0732498C-0.024292 0.170876 -0.024292 0.32917 0.0733643 0.426796L2.54822 2.90162L0.0732422 5.3765Z"></path>
+                </svg>
+            </span>
+        </h3>
+        
+        <form class="price-req-form">
+            <input type="hidden" name="Product id" value="{{product.id}}">
+            <input type="hidden" name="Product Title" value="{{product.title}}">
+            <div class="form-input">
+                <input type="text" placeholder="First Name" name="First name"/>
+                <span class="error-text hide" data-error="Please enter first name!"></span>
+            </div>
+            <div class="form-input">
+                <input type="text" placeholder="Last Name" name="Last name"/>
+                <span class="error-text hide" data-error="Please enter last name!"></span>
+            </div>
+            <div class="form-input">
+                <input type="email" data-name="email" placeholder="Email Address" name="Email"/>
+                <span class="error-text hide" data-error="Please enter Email!"></span>
+            </div>
+            <div class="form-input">
+                <input type="text" data-name="phone" placeholder="Mobile number" name="Mobile number"/>
+                <span class="error-text hide" data-error="Please enter mobile number!"></span>
+            </div>
+            <p class="form-error-msg hide">Something went wrong! Please try again later.</p>
+            <button type="submit" class="btn button">Submit
+            <span class="btn-loader">
+                {% render 'spinner' %}
+            </span>
+            </button>
+        </form>
+        <div class="success-msg">
+        <p>Thanks for being awesome!</p><p>First of all, thank you for contacting us. We received your message and our team has already started working on it. If the inquiry is urgent, it’s best to use the number listed below to talk to our team. Otherwise, we’ll reply by email asap.</p>
+        Talk to you soon, and thanks again for being awesome!</p>
+        </div>
+    </div>
+    
+</div>

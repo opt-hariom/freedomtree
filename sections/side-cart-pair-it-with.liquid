@@ -1,0 +1,80 @@
+<div class="extra-product-wrapper side-cart-recommendations-js">
+    <span class="extra-container-title">Pair with these</span>
+    {% assign upsell = '' %}
+      {% paginate recommendations.products %}
+        {% for product in recommendations.products %}
+        {% capture upsell %}
+        {{upsell}}
+        
+        {% assign variant = product.selected_or_first_available_variant %}
+        {% assign productExist = false %}
+        {% for item in cart.items %}
+            {% if item.variant_id == variant.id %}
+                {% assign productExist = true %}
+                {%- break -%}
+            {% endif %}
+        {% endfor %}
+        {% unless checkoutUpsell %}
+            {% assign productExist = false %}
+            {% for item in cart.items %}
+                {% if item.variant_id == variant.id %}
+                {% assign productExist = true %}
+                {%- break -%}
+                {% endif %}
+            {% endfor %}
+            {% if productExist %}
+            {% continue %}
+            {% endif %}
+            {% if variant.available == false %}
+            {% continue %}
+            {% endif %}
+        {% endunless %}
+
+        <div class="swiper-slide">
+            <div class="item-wrapper">
+            <div class="extra-product-item">
+                <div class="extra-product-image">
+                {% if variant.image %}
+                    <img src="{{variant.image.src | img_url:'master'}}" width="" height="">
+                {% else %}
+                    <img src="{{product.featured_image | img_url:'master'}}" width="" height="">
+                {% endif %}
+                </div>
+                <div class="extra-product-description">
+                <div class="extra-product-name">
+                    <a href="{{product.url}}">{{product.title}}</a>
+                    <p class="product-topion-text">{{ variant.option1 }}</p>
+                </div>
+                <div class="extra-product-price-button-wrappper">
+                    <span class="final-price">{{variant.price | money_without_trailing_zeros }}</span>
+                    <div class="extra-product-button">
+                    {% if productExist %}
+                    <a  data-id="{{variant.id}}" class="upsell-added-btn button">Added</a>
+                    {% else %}
+                    {% unless product.selected_or_first_available_variant.available %}
+                        <a  data-id="{{variant.id}}" class="upsell-added-btn button" disabled>SOLD OUT</a>
+                    {% else %}
+                        <a  data-id="{{variant.id}}" class="upsell-add-btn button">ADD TO CART</a>
+                    {% endunless %}
+                    {% endif %}
+                </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        {% endcapture %}
+        {% endfor %}
+        {% unless upsell == blank %}
+        <div class="swiper cart-extra-product side-cart-recommendations-products-js">
+        <div class="swiper-wrapper">
+            {{upsell}}
+        </div>
+        <div class="swiper-button-prev"><img src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/back.png?v=1721129744" width="15px" height="15px" /></div>
+        <div class="swiper-button-next"><img src="https://cdn.shopify.com/s/files/1/0258/1394/2371/files/forward.png?v=1721130112" width="15px" height="15px" /></div>
+        </div> 
+        {% endunless %}
+      {% endpaginate %}
+
+</div>

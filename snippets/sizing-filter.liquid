@@ -1,0 +1,16 @@
+<div class="sizing-filter-wrapper">
+  <div class="sizing-filter-inner">
+    <div class="sizing-filter-title xs-show">
+      {% if collection.metafields.custom.sizing_filter_title_for_mobile %}
+        <span>{{ collection.metafields.custom.sizing_filter_title_for_mobile }}</span>
+      {% endif %}
+    </div>
+    <div class="sizing-filter-tag swiper">
+      <div class="swiper-wrapper">
+        {{ filter_tags }}
+      </div>
+      <div class="swiper-buttons swiper-button-next"><span>></span></div>
+      <div class="swiper-buttons swiper-button-prev"><span><</span></div>
+    </div>
+  </div>
+</div>

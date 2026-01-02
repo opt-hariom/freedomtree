@@ -1,0 +1,354 @@
+/* PageFly Element Styles */
+						.jakOsZ { display: inline-block; vertical-align: middle; }
+.jakOsZ img { width: 100%; border-radius: inherit; }
+.jklmHY { padding: var(--pf-s-lg); }
+@media (max-width: 1199px) and (min-width: 992px) {
+  .jklmHY { padding: var(--pf-s-md); }
+}
+@media (max-width: 991px) and (min-width: 768px) {
+  .jklmHY { padding: var(--pf-s-sm); }
+}
+@media (max-width: 767px) {
+  .jklmHY { padding: var(--pf-s-xs); }
+}
+.fTyjzF { position: relative; }
+.eYzxUD { margin: 0 calc(-1 * var(--pf-s-lg)); }
+@media (max-width: 1199px) and (min-width: 992px) {
+  .eYzxUD { margin: 0 calc(-1 * var(--pf-s-md)); }
+}
+@media (max-width: 991px) and (min-width: 768px) {
+  .eYzxUD { margin: 0 calc(-1 * var(--pf-s-sm)); }
+}
+@media (max-width: 767px) {
+  .eYzxUD { margin: 0 calc(-1 * var(--pf-s-xs)); }
+}
+.bjKdkd__parallax { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.bjKdkd { padding: 15px 0px; position: relative; }
+.cbrLgP > span:last-child { line-height: inherit; display: block; margin-right: 0px !important; }
+#editor-dnd-wrapper .cbrLgP span + span[contenteditable] { display: block; }
+#editor-dnd-wrapper .cbrLgP span + span[contenteditable]:empty::after { display: inline; }
+.cbrLgP ol, .cbrLgP ul { list-style-position: inside; }
+.cbrLgP blockquote { font-size: inherit; }
+.fnmilh { display: inline-block; }
+.fnmilh[contenteditable="true"] { user-select: text; }
+.fnmilh { vertical-align: baseline; word-break: break-word; }
+.fnmilh:focus { outline: none; }
+.fnmilh::after { display: inline; }
+						/* PageFly Styles */
+						
+@media all {
+	.__pf .pf-d101d136 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-44dc2dcd {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-139c8f23 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+	}
+	.__pf .pf-2cab4e9c {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+	}
+	.__pf .pf-7f03a1fe {
+		padding-left: 160px;
+		 padding-right: 160px;
+	}
+	.__pf .pf-8ca333e9 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 font-size: 28px;
+		 font-style: italic;
+		 text-align: center;
+	}
+	.__pf .pf-cd87c003 {
+		padding-left: 160px;
+		 padding-right: 160px;
+	}
+	.__pf .pf-c0038238 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-38fe2b2a {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-54edad90 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 40px;
+	}
+	.__pf .pf-0682f1a3 {
+		padding-left: 160px;
+		 padding-right: 160px;
+	}
+	.__pf .pf-f1a309d7 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-85af797b {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 20px;
+	}
+	.__pf .pf-7bf75147 {
+		width: 100%;
+		 height: auto;
+		 padding-top: 60px;
+	}
+	.__pf .pf-6731d9ef {
+		padding-left: 160px;
+		 padding-right: 160px;
+	}
+	.__pf .pf-d9efa3df {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-75982276 {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-22764b71 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-fb2c108f {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-9dedd582 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+	}
+	.__pf .pf-d5826d8a {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-8a452edc {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-479a03df {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+	}
+	.__pf .pf-c88001b9 {
+		padding-left: 160px;
+		 padding-right: 160px;
+	}
+	.__pf .pf-01b9ae77 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-bd490a7d {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-0a7d3a37 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-ad0fe1fd {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-e1fd09e6 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-19ec2399 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 20px;
+	}
+	.__pf .pf-23993145 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-1495442f {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 20px;
+	}
+	.__pf .pf-442f392d {
+		width: 100%;
+		 height: auto;
+		 padding-top: 20px;
+	}
+	.__pf .pf-605103da {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-03dabae4 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-54976581 {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-6581123f {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-53306e57 {
+		padding-right: 160px;
+		 padding-left: 160px;
+	}
+	.__pf .pf-d481978c {
+		font-family: "Nunito Sans";
+		 padding: 20px 0px 10px;
+	}
+	.__pf .pf-9bc08050 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 0px;
+	}
+	.__pf .pf-4364ac4b {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 0px;
+	}
+	.__pf .pf-4faa3753 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-eea366ec {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 0px;
+		 font-size: 28px;
+		 text-align: center;
+		 font-weight: 700;
+		 font-style: italic;
+	}
+	.__pf .pf-66ec69f6 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 0px;
+	}
+	.__pf .pf-28d59052 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-664fc03b {
+		font-family: "Nunito Sans";
+		 padding-right: 10px;
+		 padding-bottom: 10px;
+		 padding-left: 10px;
+	}
+	.__pf .pf-ce478df1 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-8df16f67 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-c03b0508 {
+		font-family: "Nunito Sans";
+		 padding-left: 10px;
+		 padding-right: 10px;
+		 padding-top: 50px;
+	}
+	.__pf .pf-0d81664f {
+		width: 100%;
+		 height: auto;
+		 padding-top: 60px;
+	}
+	.__pf .pf-ae880409 {
+		padding-left: 160px;
+		 padding-right: 160px;
+	}
+	.__pf .pf-1d8fc97c {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-12e154bc {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-01b434f8 {
+		width: 100%;
+		 height: auto;
+	}
+}
+@media only screen and (max-width: 767px) {
+	.__pf .pf-7f03a1fe {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-cd87c003 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-0682f1a3 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-6731d9ef {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-d9efa3df {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-75982276 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-22764b71 {
+		width: 100%;
+		 height: auto;
+	}
+	.__pf .pf-fb2c108f {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-c88001b9 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-bd490a7d {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-ad0fe1fd {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-605103da {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-54976581 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-53306e57 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+	.__pf .pf-ae880409 {
+		padding-left: 0px;
+		 padding-right: 0px;
+	}
+}
+						

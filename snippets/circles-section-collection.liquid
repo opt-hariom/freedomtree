@@ -1,0 +1,41 @@
+{% if collection.metafields.custom.circle_background_colour %}
+  <div class="inner-content">
+    <div class="circles-section-wrapper circles-section-wrapper-js">
+      <div class="circles-section-inner">
+        {% if collection.metafields.custom.circle_section_title %}
+          <div class="banner-title">
+            <p>{{ collection.metafields.custom.circle_section_title }}</p>
+          </div>
+        {% endif %}
+        {% if collection.metafields.custom.circle_background_colour %}
+          <div class="colour-circles-wrapper">
+            <div class="swiper-wrapper">
+              {% for colour in collection.metafields.custom.circle_background_colour.value %}
+                {% assign url = true %}
+                {% if collection.metafields.custom.circle_link.value[forloop.index0] == 'blank' or collection.metafields.custom.circle_link.value[forloop.index0] == 'Blank' %}
+                  {% assign url = false %}
+                {% endif %}
+                {% assign circle_text = true %}
+                {% if collection.metafields.custom.circle_text.value[forloop.index0] == 'blank' or collection.metafields.custom.circle_text.value[forloop.index0] == 'Blank' %}
+                  {% assign circle_text = false %}
+                {% endif %}
+                <div class="circle-slider-item swiper-slide swiper-slide-js">
+                  <a
+                    href="{% if url == true %}{{ collection.metafields.custom.circle_link.value[forloop.index0] }}{% endif %}"
+                    class="colour-circle-inner"
+                  >
+                    {% if circle_text == true %}
+                      <span class="colour-text">{{ collection.metafields.custom.circle_text.value[forloop.index0] }}</span>
+                    {% endif %}
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="swiper-buttons swiper-button-next"><span>></span></div>
+            <div class="swiper-buttons swiper-button-prev"><span><</span></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

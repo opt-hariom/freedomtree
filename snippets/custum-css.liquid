@@ -1,0 +1,93 @@
+<style>
+    @media (min-width: 767px) {
+    * Collection Grid with Banners */
+.template-collection .collection-products-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.template-collection .grid-banner.banner-3 {
+    width: 75%;
+    padding-bottom: 20px;
+    padding-left: 22px;
+}
+
+ 
+/* Grid Banner Styles */
+.template-collection .grid-banner {
+  display: block;
+  overflow: hidden;
+  
+}
+ 
+.template-collection .grid-banner .banner-inner {
+  width: 100%;
+  height: 100%;
+}
+ 
+.template-collection .grid-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+ 
+/* 2-image banner - takes 2 columns */
+.template-collection .banner-2 {
+  grid-column: span 2;
+  height: 465px;
+  width: 50%;
+  padding-left: 22px;
+}
+ 
+/* 4-image banner - takes full width */
+.template-collection .banner-4 {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 20px;
+  margin-right: 0px;
+}
+ 
+/* Product grid items */
+.product-grid-item {
+  /* Your existing product grid styles */
+}
+}
+
+ 
+/* Tablet Responsive */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .template-collection .collection-products-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .template-collection .banner-2 {
+    grid-column: span 2;
+  }
+  .template-collection .banner-4 {
+    grid-column: 1 / -1;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+.grid-banner.banner-4.desktop-only 
+{
+    width: 50%;
+    padding-left: 10px;
+}
+ .template-collection .grid-banner {
+    padding-left: 10px !important;
+}
+}
+
+<style>
+.desktop-view { display: block; }
+.mobile-view { display: none; }
+@media (max-width: 767px) {
+  .desktop-view { display: none; }
+  .mobile-view { display: block; }
+}
+</style>

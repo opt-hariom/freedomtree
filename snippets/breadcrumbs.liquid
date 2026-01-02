@@ -1,0 +1,105 @@
+<style>
+.breadcrumb a{
+color: #0db269;
+}
+.main-collection .breadcrumb{
+    text-align: left;
+}
+.page-content--product .breadcrumb{
+    text-align: left;
+    padding-left: 15px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+@media(max-width:767px){
+  .page-content--product .breadcrumb{
+    padding-left: 0;
+    margin-bottom: 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;  
+  }
+}
+</style>
+{% if settings.show_breadcrumbs %}
+
+  {% unless template.name == 'index' or template.name == 'cart' %}
+  <nav class="breadcrumb" role="navigation" aria-label="breadcrumbs">
+    <a href="/" title="{{ 'general.breadcrumbs.home_link_title' | t }}">{{ 'general.breadcrumbs.home' | t }}</a>
+
+    {% if template.name == 'product' %}
+      {% if collection %}
+          <span class="divider" aria-hidden="true">/</span>
+        
+          {{ collection.title | link_to: collection.url }}
+        {% else %}
+        {% comment %}
+          {% if product.metafields.custom.l1_category_new and product.metafields.custom.l1_category_link %} 
+            <span class="divider" aria-hidden="true">/</span>
+            <a href="{{product.metafields.custom.l1_category_link}}" title="">{{product.metafields.custom.l1_category_new}}</a>
+          {% endif %}
+        {% endcomment %}
+          {% if product.metafields.custom.l2_subcategory_New and product.metafields.custom.l2_category_link %} 
+            <span class="divider" aria-hidden="true">/</span>
+            {% assign prod_metafield_title = product.metafields.custom.l2_subcategory_New | capitalize %}
+            <a href="{{product.metafields.custom.l2_category_link}}" title="">{{prod_metafield_title}}</a>
+          {% endif %}
+
+      {% endif %}
+      <span class="divider" aria-hidden="true">/</span>
+    <span class="product-title">{{ product.title }}</span>
+    {% elsif template.name == 'collection' and collection.handle %}
+
+ <span class="divider" aria-hidden="true">/</span> {{ collection.title | link_to: url }}
+      {% if current_tags %}
+
+    {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
+        {{ collection.title | link_to: url }}
+
+        <span class="divider" aria-hidden="true">/</span>
+
+        {% for tag in current_tags %}
+          {% include 'filter-out-custom-tags' %}
+
+          {%- assign tag_name = tag | strip -%}
+          {%- assign tag_text = tag_name | capitalize -%}
+          <span>{{ tag_text | split: "_" | last | split: "_" | last  }}</span>
+
+          {% unless forloop.last %}
+            <span>+</span>
+          {% endunless %}
+
+        {% endfor %}
+      {% endif %}
+
+    {% elsif template.name == 'blog' %}
+
+      <span class="divider" aria-hidden="true">/</span>
+      {% if current_tags %}
+        {{ blog.title | link_to: blog.url }}
+        <span class="divider" aria-hidden="true">/</span>
+        <span>{{ current_tags | join: " + " }}</span>
+      {% endif %}
+
+    {% elsif template.name == 'article' %}
+
+      <span class="divider" aria-hidden="true">/</span>
+      {{ blog.title | link_to: blog.url }}
+      <span class="divider" aria-hidden="true">/</span>
+
+    {% elsif template.name == 'page' %}
+
+      <span class="divider" aria-hidden="true">/</span>
+
+    {% else %}
+
+      <span class="divider" aria-hidden="true">/</span>
+      <span>{{ page_title }}</span>
+
+    {% endif %}
+  </nav>
+  {% endunless %}
+
+{% endif %}
